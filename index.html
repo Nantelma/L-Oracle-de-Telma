@@ -1,0 +1,1452 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L'oracle de Telma</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#356064">
+<link rel="icon" href="icon-192.png">
+<style>
+  :root{--teal:#356064;--teal2:#2b4f53;--sage:#939b93;--cream:#f6f1ea;--blush:#eccec5;--rose:#b98f88;--ink:#111;--line:rgba(147,155,147,.75);--panel:rgba(246,241,234,.96);--logo:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAQQAAAEECAMAAAD51ro4AAAB4FBMVEU1YGQ1YGQyXWNKaGuPk4xRdHBoeXZJWmp4hoKFjIdLZ1pugnkxWlw4dGxoaW84ZVzKtq5PhXFNdltLWVq4pZrt19GzmI759vP16eU1YGRueIU1YGQ1YGQ1YGSNeG9uaYfpy8U1YGQ1YGRShVo3dFu4q6TKqqNrdlmMhHWph3ry4tyui4NXaYNoZ1hlW27EpptZdYJTk3SJeItzV1DlxLzZwrprlHWLa2Y6g3JMTG+5sqvImJWke3JKi4FOl4ZnhFuJZltylYfjuraZpaZTNzFpS0baycVZlFg1TWptW4c6h4FQWYGDbYuIk3Svkn48XIJVSVNPoYuGc1k6ZoM4eIA9k3Voo4SHhVjBiow9SltILSheQzhrkVvTnqDc09PkrKzsv8BkRTxhTn5ko1VgonOEXlOEYaCYoJ6nb2QAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD7EJTjAAAAoHRSTlP+AP7/////////////////////////////z/8ujW////9Msv////////////////////////////////////////////////////////////////////////////////////////////8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAtoqlSgAAP8lJREFUeNrdfQdDI0myZnamMivLqEolCU0jQHgPDU3T0N6O3Vlz+949787f/f9fcGEyy8ghR8/u0+60ARqUX0V8YTNCPPn2r93drc3NvfX1dVF5wV/3Nje3dnd/gzckvuUP29jd2tsTD7729rZ2N/4zggDHXxdzvdYBiv88IGxsbc55/goSm1sbf/0g7JYASHgtBsTuXzEIG1slASAA2hgtFsJB7D2qQDwaCBs1ERBKx7HRSiz+Wt/c+OsCYRgBYxGABdXh8XF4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)}
+  body{margin:0;font-family:Georgia,serif;background:linear-gradient(180deg,#356064 0%,#2b4f53 100%) fixed;color:var(--cream);text-align:center;min-height:100vh;padding-bottom:40px}
+  .logo{width:130px;height:130px;margin:20px auto 0;border-radius:50%;background:var(--logo) center/cover no-repeat}
+  h1{margin:8px 10px 4px;font-weight:normal;letter-spacing:2px;color:var(--cream)}
+  p.sub{opacity:.85;margin:0 10px 16px}
+  #userbar{font-size:.85rem;opacity:.9;margin:4px}
+  #userbar button{padding:3px 12px;font-size:.8rem}
+  #form{margin:10px}
+  #form label{display:inline-block;margin:4px 8px}
+  input[type=date],input[type=text],input[type=time],input[type=month],input[type=number],input[type=email],input[type=password],select{padding:8px 11px;border-radius:10px;border:1px solid var(--line);background:#fff;color:var(--ink);font-size:1rem;font-family:inherit}
+  button{background:var(--blush);border:1px solid var(--line);color:var(--ink);padding:9px 17px;margin:4px;border-radius:20px;font-size:1rem;cursor:pointer;font-family:inherit}
+  button:hover{background:#f6e2dc}
+  details{margin:6px auto;max-width:720px;font-size:.9rem}
+  summary{cursor:pointer;opacity:.85}
+  #profile{max-width:620px;margin:14px auto;padding:12px 16px;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:14px;display:none}
+  #table{display:flex;flex-wrap:wrap;justify-content:center;gap:22px;padding:24px;align-items:flex-start}
+  .slot{display:flex;flex-direction:column;align-items:center;width:250px}
+  .pos{color:var(--blush);letter-spacing:1px;text-transform:uppercase;border-bottom:1px solid var(--line)}
+  .hint{font-size:.75rem;opacity:.8;margin-bottom:8px;min-height:18px}
+  .card{width:170px;height:260px;perspective:900px;cursor:pointer}
+  .inner{position:relative;width:100%;height:100%;transition:transform .8s;transform-style:preserve-3d}
+  .card.flip .inner{transform:rotateY(180deg)}
+  .face{position:absolute;inset:0;border-radius:14px;backface-visibility:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:12px;box-sizing:border-box;box-shadow:0 6px 18px rgba(0,0,0,.35)}
+  .back{background:var(--logo) center/82% no-repeat,#2b4f53;border:2px solid var(--sage)}
+  .front{background:var(--cream);color:var(--ink);transform:rotateY(180deg);border:2px solid var(--sage)}
+  .front .ico{font-size:3rem}.front h3{margin:8px 0 6px}.front p{font-size:.85rem;margin:0}
+  .interp{font-size:.88rem;line-height:1.45;text-align:left;margin-top:12px;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:10px 12px;opacity:0;transition:opacity .8s}
+  .interp.show{opacity:1}
+  #synth{max-width:700px;margin:10px auto;padding:16px 20px;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:14px;text-align:left;display:none;line-height:1.5}
+  #synth h2{margin-top:0;text-align:center;font-weight:normal;color:var(--ink)}
+  #msg{min-height:24px;margin:8px;color:#ffd9d0}
+  #astro{max-width:760px;margin:16px auto;padding:16px 22px;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:14px;text-align:left;line-height:1.5;display:none}
+  #astro h2{font-weight:normal;color:var(--ink);border-bottom:1px solid var(--line);padding-bottom:4px}
+  #astro table{border-collapse:collapse;width:100%;margin:8px 0}
+  #astro th,#astro td{padding:4px 8px;border-bottom:1px solid rgba(0,0,0,.1);text-align:left}
+  #astro th{color:var(--ink);font-weight:bold}
+  #cal{max-width:860px;margin:16px auto;padding:16px 18px;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:14px;text-align:left;line-height:1.5;display:none}
+  #cal h2{font-weight:normal;color:var(--ink);margin:8px 0;border-bottom:1px solid var(--line)}
+  .calhead{display:flex;align-items:center;justify-content:space-between}
+  .calhead h2{text-transform:capitalize;margin:0;border:0}
+  .calgrid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:10px}
+  .dow{text-align:center;color:var(--ink);font-size:.8rem;font-weight:bold}
+  .cell{background:#fff;border:1px solid rgba(147,155,147,.4);border-radius:8px;padding:4px 5px;min-height:62px;cursor:pointer;font-size:.72rem;display:flex;flex-direction:column;justify-content:space-between}
+  .cell.empty{background:none;border:0;cursor:default}
+  .cell b{font-size:.9rem}.cell i{font-style:normal;color:var(--ink);min-height:14px}
+  .cell.today{outline:2px solid var(--teal)}.cell.sel{background:var(--blush)}
+  #cal table{border-collapse:collapse;width:100%;margin:8px 0}
+  #cal th,#cal td{padding:4px 8px;border-bottom:1px solid rgba(0,0,0,.1);text-align:left}#cal th{color:var(--ink);font-weight:bold}
+  @media(max-width:520px){.cell{min-height:52px;font-size:.62rem}}
+  #astro .pl{margin:12px 0;padding:8px 14px;background:rgba(53,96,100,.07);border-left:3px solid var(--rose);border-radius:8px}
+  #astro h3,#cal h3{margin:6px 0;color:var(--teal2);font-weight:bold;font-size:1.05rem}
+  .dayblock{margin:10px 0;padding:8px 14px;background:rgba(53,96,100,.07);border:1px solid rgba(147,155,147,.4);border-radius:10px}
+  .dayblock.today{outline:2px solid var(--teal)}.dayblock p{margin:6px 0}
+  .posline{font-size:.78rem;opacity:.8}
+  tr.hl td{background:var(--blush)}
+  #auth{display:none;position:fixed;inset:0;z-index:50;background:linear-gradient(180deg,#356064 0%,#2b4f53 100%);overflow:auto;align-items:center;justify-content:center;padding:20px;box-sizing:border-box}
+  body.locked #auth{display:flex}
+  body.locked #app{display:none}
+  .authbox{width:100%;max-width:380px;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:18px;padding:22px 24px;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+  .authbox h1{color:var(--teal2);font-size:1.5rem;margin:6px 0 2px}
+  .authbox .logo{width:110px;height:110px;margin:0 auto}
+  .authbox input{width:100%;box-sizing:border-box;margin:5px 0}
+  .tabs{display:flex;gap:6px;margin:12px 0 6px}
+  .tabs button{flex:1;margin:0;padding:8px}
+  .tabs button.on{background:var(--teal);color:var(--cream);border-color:var(--teal)}
+  .authbox .go{width:100%;margin:10px 0 4px;background:var(--teal);color:var(--cream);border-color:var(--teal)}
+  .authbox small{display:block;opacity:.75;line-height:1.4;margin-top:8px}
+  #authMsg{min-height:20px;font-size:.9rem;margin-top:6px}
+
+  @media print{
+    @page{margin:14mm}
+    body{background:#fff!important;color:#000!important;min-height:0;padding:0}
+    #auth,.logo,h1,.sub,#userbar,#profbar,#form,#controls,#sharebar,#msg,#profile,#table,#synth,.noprint,.calhead button,details{display:none!important}
+    #astro,#cal{display:block;max-width:none!important;margin:0!important;padding:0!important;border:0!important;background:none!important;color:#000!important;font-size:11pt}
+    #astro *,#cal *{color:#000!important;background:none!important;opacity:1!important}
+    #astro h2,#cal h2{border-bottom:1px solid #8aa;break-after:avoid;margin-top:14px}
+    #astro h3,#cal h3{break-after:avoid}
+    #astro .pl,.dayblock{break-inside:avoid;border:1px solid #ccc!important;border-left:3px solid #b98f88!important;padding:4px 10px}
+    #astro table,#cal table{width:100%;border-collapse:collapse}
+    #astro th,#astro td,#cal th,#cal td{border-bottom:1px solid #ccc!important}
+    #astro tr,#cal tr{break-inside:avoid}
+    .calgrid .cell{border:1px solid #ccc!important;break-inside:avoid}
+    #calday{display:none}
+  }
+</style>
+</head>
+<body class="locked">
+<div id="auth"><div class="authbox">
+  <div class="logo"></div>
+  <h1>L'oracle de Telma</h1>
+  <div class="tabs"><button type="button" id="tabLogin" class="on" onclick="authTab('login')">Se connecter</button><button type="button" id="tabSignup" onclick="authTab('signup')">Créer un compte</button></div>
+  <form onsubmit="authSubmit();return false" autocomplete="on">
+    <input type="email" id="aemail" placeholder="Adresse e-mail" autocomplete="email" required>
+    <input type="password" id="apass" placeholder="Mot de passe (8 caractères minimum)" autocomplete="current-password" required>
+    <input type="password" id="apass2" placeholder="Confirmer le mot de passe" autocomplete="new-password" style="display:none">
+    <button type="submit" class="go" id="agb">Se connecter</button>
+  </form>
+  <div id="authMsg"></div>
+  <small>Le compte est enregistré uniquement sur cet appareil : aucun e-mail n'est envoyé, l'adresse n'est pas vérifiée et le mot de passe ne peut pas être récupéré s'il est perdu. Vos profils sont chiffrés avec votre mot de passe.</small>
+</div></div>
+<div id="app">
+<div class="logo"></div>
+<h1>L'oracle de Telma</h1>
+<div id="userbar"><span id="whoami"></span> <button type="button" onclick="logout()">Se déconnecter</button> <button type="button" onclick="deleteAccount()">Supprimer mon compte</button></div>
+<p class="sub">Entrez votre date de naissance : les cartes en affinité avec votre chemin de vie sortent plus souvent (★). Fonctionne aussi hors ligne.</p>
+
+<div id="profbar" style="margin:8px">
+  <select id="profSel" onchange="profLoad()" style="padding:8px;border-radius:10px;max-width:220px"><option value="">— profils enregistrés —</option></select>
+  <button type="button" onclick="profSave()">💾 Enregistrer</button>
+  <button type="button" onclick="profDelete()">🗑️ Supprimer</button>
+  <button type="button" onclick="profExport()">⬇️ Exporter</button>
+  <button type="button" onclick="document.getElementById('profFile').click()">⬆️ Importer</button>
+  <input type="file" id="profFile" accept=".json,application/json" style="display:none" onchange="profImport(this)">
+  <div id="profMsg" style="font-size:.85rem;color:#cfe9d6;min-height:18px;margin:4px"></div>
+</div>
+<div id="form">
+  <label>Prénom / nom complet <input type="text" id="name" placeholder="facultatif (numérologie)" size="22"></label>
+  <label>Naissance <input type="date" id="birth"></label>
+  <label><input type="checkbox" id="daily"> Tirage du jour (identique toute la journée)</label>
+  <br>
+  <label>Heure de naissance <input type="time" id="btime"></label>
+  <label>Ville <input type="text" id="city" placeholder="ex. Nîmes" size="14"></label>
+  <label>Code postal <input type="text" id="cp" placeholder="ex. 30000" size="7" maxlength="10"></label>
+  <label><select id="country"><option value="FR">France</option><option value="">Autre pays (ville, pays)</option></select></label>
+  <button type="button" onclick="locate()">📍 Localiser</button>
+  <div id="placeStatus" style="min-height:20px;margin:4px;font-size:.9rem;color:#f6f1ea"></div>
+  <select id="places" style="display:none;padding:6px;border-radius:8px" onchange="pickPlace()"></select>
+  <details id="manual"><summary>Lieu introuvable ou hors ligne ? Saisie manuelle</summary>
+    <label>Latitude <input type="text" id="lat" placeholder="43.837" style="width:110px" oninput="PLACE=null"></label>
+    <label>Longitude <input type="text" id="lon" placeholder="4.36" style="width:110px" oninput="PLACE=null"></label>
+    <label>Décalage UTC <input type="number" step="0.5" id="tz" placeholder="auto" style="width:70px"></label>
+    <br><small>Formats acceptés : 43.837, 4,36, -1.55 ou 43°50′N, 4°21′E. Laissez le décalage vide pour un calcul automatique (heure d'été comprise en France).</small>
+  </details>
+  <small style="opacity:.85">L'heure et le lieu de naissance sont facultatifs : ils servent à calculer l'ascendant et les maisons.</small>
+  <br><label>Transits à partir du <input type="date" id="tdate"></label>
+  <label>Mois du calendrier <input type="month" id="cmonth"></label>
+</div>
+<div id="controls">
+  <button onclick="draw('un')">1 carte</button>
+  <button onclick="draw('trois')">Tirage à 3 cartes</button>
+  <button onclick="draw('cinq')">Tirage à 5 cartes</button>
+  <button onclick="astro()">🔭 Thème astral &amp; transits</button>
+  <button onclick="numero()">🔢 Numérologie</button>
+  <button onclick="calendar()">📅 Calendrier du mois</button>
+  <button onclick="savePDF()">📄 Télécharger en PDF</button>
+</div>
+<div id="sharebar" style="margin:6px"><button onclick="shareLink()">🔗 Partager le lien</button> <label style="font-size:.85rem"><input type="checkbox" id="incl"> inclure mes données de naissance dans le lien</label><div id="shareMsg" style="font-size:.85rem;color:#cfe9d6;min-height:18px;margin:4px 10px"></div></div>
+<div id="msg"></div>
+<div id="profile"></div>
+<div id="table"></div>
+<div id="synth"></div>
+<div id="astro"></div>
+<div id="cal"></div>
+</div>
+
+<script>
+const deck=[
+ {i:"🌙",t:"La Lune",k:"l'intuition",m:"Écoutez votre intuition : elle sait déjà.",
+  g:"Vous traversez une période où les choses se ressentent avant de se comprendre. Tout n'est pas encore clair, et ce flou est normal : il demande de la douceur, pas de la précipitation.",
+  p:"Une intuition ou un doute que vous avez ignoré a laissé une trace. Il vous a peut-être appris à vous méfier d'un signal que vous perceviez pourtant juste.",
+  o:"Le brouillard des peurs et des scénarios imaginés vous freine. Vous prêtez à l'avenir des menaces qui n'existent peut-être pas.",
+  c:"Prenez du temps seul(e), notez vos rêves et vos ressentis. Évitez les décisions importantes à chaud : attendez que l'émotion retombe.",
+  f:"La clarté viendra par étapes. Ce qui paraît obscur aujourd'hui se révélera quand vous cesserez de forcer la réponse.",
+  n:"Une personne ou un contexte vous rend très réceptif(ve). Protégez votre énergie et choisissez bien qui vous écoutez."},
+ {i:"🌱",t:"La Graine",k:"les débuts",m:"Un petit début porte un grand potentiel.",
+  g:"Un projet, une relation ou une idée est à ses tout débuts. Rien de spectaculaire pour l'instant, mais tout le potentiel est déjà là.",
+  p:"Vous avez planté quelque chose, parfois sans le savoir. Un petit geste ou une décision de départ continue de produire ses effets.",
+  o:"L'impatience vous freine. Vous voulez voir des résultats alors que la racine n'a pas fini de se former.",
+  c:"Arrosez régulièrement, sans vous comparer. Un petit pas quotidien vaut mieux qu'un grand élan sans suite.",
+  f:"Si vous persévérez, une croissance visible apparaîtra. Le premier fruit n'est pas loin, même s'il demande encore quelques saisons.",
+  n:"Votre entourage est fertile : une rencontre ou une opportunité peut nourrir votre projet. Acceptez l'aide proposée."},
+ {i:"🗝️",t:"La Clé",k:"l'ouverture",m:"Une porte s'ouvre quand vous osez la pousser.",
+  g:"Vous détenez déjà la solution ou l'information qui manquait. Il s'agit surtout d'oser l'utiliser et de franchir le seuil.",
+  p:"Une porte s'est ouverte ou refermée derrière vous. Cette expérience vous a donné un savoir dont vous disposez toujours.",
+  o:"Vous hésitez devant une porte entrouverte, par peur de l'inconnu ou de ne pas être à la hauteur. L'attente prolonge l'inconfort.",
+  c:"Posez la question que vous évitez, faites la demande que vous repoussez. Une action simple et franche débloque la situation.",
+  f:"Une opportunité, une réponse ou une explication arrive. Elle vous ouvrira un espace plus large que celui que vous connaissez.",
+  n:"Quelqu'un autour de vous détient une partie de la réponse. Une conversation sincère peut tout débloquer."},
+ {i:"🦋",t:"Le Papillon",k:"la transformation",m:"Une transformation douce est en cours.",
+  g:"Vous êtes en pleine métamorphose. Vos habitudes, vos envies ou vos priorités évoluent, même si le changement ne se voit pas encore de l'extérieur.",
+  p:"Une étape de mue vous a profondément changé(e). Vous n'êtes plus la personne d'avant, et c'est une réussite.",
+  o:"Vous vous accrochez à l'ancienne version de vous-même, à une identité ou une routine qui ne vous correspond plus.",
+  c:"Accueillez l'inconfort du changement comme un signe de croissance. Accordez-vous du repos : on ne se transforme pas en courant.",
+  f:"Une forme plus légère et plus fidèle à vous-même émerge. Une période d'élan et de liberté s'annonce.",
+  n:"Votre entourage remarque ou subit votre changement. Expliquez-vous avec bienveillance et gardez ceux qui vous soutiennent."},
+ {i:"🔥",t:"La Flamme",k:"la passion",m:"Votre passion est votre meilleure boussole.",
+  g:"Une énergie vive vous traverse : désir, motivation, envie de créer ou d'aimer. C'est un moment propice pour agir avec enthousiasme.",
+  p:"Une passion, une colère ou un élan fort a marqué votre histoire récente. Il vous a donné du courage, mais parfois de l'épuisement.",
+  o:"Le feu peut brûler trop vite : impulsivité, irritation, dispersion. Vous risquez de vous consumer ou de blesser sans le vouloir.",
+  c:"Canalisez votre énergie vers une seule chose qui compte vraiment. Faites du sport ou créez : le feu aime avoir un foyer.",
+  f:"Votre enthousiasme va s'amplifier et attirer du soutien. Un projet porté avec constance pourra rayonner.",
+  n:"Quelqu'un ou quelque chose ravive votre envie. Entourez-vous de personnes qui vous stimulent plutôt que de celles qui éteignent."},
+ {i:"🌊",t:"L'Océan",k:"le lâcher-prise",m:"Laissez couler ce qui ne vous appartient plus.",
+  g:"Les émotions circulent et demandent à être ressenties. Il est temps de relâcher une tension, un contrôle ou une rancune.",
+  p:"Une vague émotionnelle, un deuil ou une séparation a emporté quelque chose. Ce qui est parti a laissé de la place.",
+  o:"Vous retenez ce qui devrait s'écouler : une peine, une attente, une situation figée. Cette rétention vous pèse.",
+  c:"Laissez venir les larmes ou les mots. Ne cherchez pas à tout maîtriser : fiez-vous au mouvement naturel des choses.",
+  f:"Le calme revient après la houle. Vous retrouverez un équilibre émotionnel plus profond et plus stable.",
+  n:"Un climat émotionnel fort vous entoure. Gardez votre propre cap sans absorber toutes les émotions des autres."},
+ {i:"⭐",t:"L'Étoile",k:"l'espoir",m:"L'espoir revient, gardez les yeux levés.",
+  g:"Après une période difficile, une lueur d'espoir s'installe. Vous retrouvez confiance dans l'avenir et dans vos capacités.",
+  p:"Vous avez traversé une épreuve et vous en êtes sorti(e) plus lucide. Cette expérience a nourri votre foi dans la vie.",
+  o:"Le découragement ou le doute vous fait perdre de vue votre but. Vous attendez un signe plutôt que de voir ceux qui existent déjà.",
+  c:"Formulez un vœu clair et nourrissez-le par de petites actions. Prenez soin de vous : le repos aussi est une forme de confiance.",
+  f:"Un vœu ou un projet se rapproche. La guidance que vous cherchiez apparaîtra si vous restez ouvert(e).",
+  n:"Une personne inspirante ou un message encourageant vous soutient. Laissez-vous porter par cette bienveillance."},
+ {i:"🕊️",t:"La Paix",k:"le pardon",m:"Il est temps de pardonner, à vous aussi.",
+  g:"Une réconciliation intérieure ou extérieure est possible. Vous aspirez à la sérénité et à la fin d'un conflit.",
+  p:"Un conflit ou un regret a longtemps pesé. Vous en portez encore une trace, même si l'événement est derrière vous.",
+  o:"Une rancune, une culpabilité ou un besoin d'avoir raison empêche l'apaisement. Vous vous punissez peut-être plus que les autres.",
+  c:"Faites un geste d'apaisement : un message, une excuse ou une lettre que vous n'enverrez pas. Pardonnez sans oublier ce que vous avez appris.",
+  f:"Une période plus calme s'ouvre, avec des relations plus sincères. La paix intérieure deviendra votre base.",
+  n:"Une personne proche aspire elle aussi à la paix. Une main tendue de votre côté peut changer l'atmosphère."},
+ {i:"🌳",t:"L'Arbre",k:"l'ancrage",m:"Votre force vient de vos racines.",
+  g:"Vous êtes dans une phase de stabilité et de solidité. Vos valeurs, votre histoire et vos fondations vous soutiennent.",
+  p:"Votre famille, votre histoire ou un long travail vous a donné des bases solides. Elles vous servent aujourd'hui.",
+  o:"La rigidité vous guette : vous refusez de plier ou de changer. Une racine trop figée peut devenir un frein.",
+  c:"Revenez à l'essentiel : routines saines, nature, liens fidèles. Avancez lentement mais sûrement, sans vous disperser.",
+  f:"Votre patience portera des fruits durables. Vous deviendrez un repère pour les autres.",
+  n:"Des gens stables et fiables vous entourent. Appuyez-vous sur eux et soyez, à votre tour, un abri."},
+ {i:"🪞",t:"Le Miroir",k:"la lucidité",m:"La réponse se trouve en vous.",
+  g:"Une situation vous renvoie à vous-même. Ce que vous voyez chez les autres éclaire souvent quelque chose de votre propre fonctionnement.",
+  p:"Une prise de conscience passée vous a obligé(e) à vous regarder en face. Elle reste une base de votre évolution.",
+  o:"Vous évitez de vous regarder honnêtement, ou vous vous jugez trop sévèrement. Dans les deux cas, l'image est déformée.",
+  c:"Posez-vous la vraie question, puis répondez sans vous justifier. Demandez-vous : qu'est-ce que cela me montre de moi ?",
+  f:"Une clarté nouvelle sur vous-même transformera vos choix. Vous gagnerez en authenticité.",
+  n:"Quelqu'un vous sert de miroir. Son comportement, positif ou non, vous révèle quelque chose d'important."},
+ {i:"☀️",t:"Le Soleil",k:"la joie",m:"Joie et clarté arrivent. Accueillez-les.",
+  g:"Une phase lumineuse s'installe : vitalité, réussite, simplicité. Les choses deviennent plus claires et plus faciles.",
+  p:"Un moment de joie ou de succès a laissé un souvenir lumineux. Il reste une ressource à laquelle revenir.",
+  o:"Vous avez du mal à accepter le bonheur, par peur qu'il ne dure pas ou par modestie excessive. Vous vous privez de lumière.",
+  c:"Savourez et partagez votre joie. Dites merci, montrez-vous, et laissez-vous célébrer.",
+  f:"Une réussite, une bonne nouvelle ou une période d'épanouissement approche. Elle vous donnera de l'élan.",
+  n:"Un climat chaleureux ou une personne positive vous entoure. Profitez de cette énergie pour avancer."},
+ {i:"🧭",t:"La Boussole",k:"le cap",m:"Choisissez la direction qui résonne avec vos valeurs.",
+  g:"Vous êtes à un moment de choix ou de réorientation. L'important est de savoir ce qui compte vraiment pour vous.",
+  p:"Une décision passée a fixé votre direction actuelle. Elle mérite d'être relue à la lumière de vos valeurs d'aujourd'hui.",
+  o:"Vous vous dispersez ou suivez des chemins qui ne sont pas les vôtres. Les attentes des autres brouillent votre cap.",
+  c:"Écrivez vos trois valeurs essentielles et testez chaque option dessus. Faites un petit pas dans la direction choisie.",
+  f:"Un cap plus net se dessine. Les décisions deviendront plus simples et plus cohérentes.",
+  n:"Des avis contradictoires vous entourent. Écoutez-les, mais décidez en fonction de votre propre sens."},
+ {i:"🌹",t:"La Rose",k:"l'ouverture du cœur",m:"Ouvrez votre cœur sans craindre les épines.",
+  g:"Les sentiments, la tendresse et la beauté sont au premier plan. Vous êtes invité(e) à aimer et à vous laisser aimer.",
+  p:"Une histoire de cœur ou une blessure affective vous a marqué(e). Elle a affiné votre sensibilité et vos limites.",
+  o:"Vous vous protégez au point de vous couper des autres. Les épines sont devenues une armure.",
+  c:"Exprimez ce que vous ressentez avec simplicité. Posez aussi vos limites : on peut être tendre et ferme.",
+  f:"Une relation plus sincère et plus douce peut éclore, avec les autres comme avec vous-même.",
+  n:"Une présence affectueuse vous entoure. Accueillez-la sans chercher à tout contrôler."},
+ {i:"🪽",t:"L'Aile",k:"le recul",m:"Osez prendre de la hauteur sur la situation.",
+  g:"Vous avez besoin de recul pour voir l'ensemble. Ce qui semblait énorme devient plus petit vu d'en haut.",
+  p:"Vous avez déjà su vous élever au-dessus d'une difficulté. Cette capacité reste disponible.",
+  o:"Vous êtes trop dans le détail, pris(e) dans le tourbillon des soucis. À force de regarder de près, vous perdez la vue d'ensemble.",
+  c:"Faites une pause, changez de décor, marchez ou voyagez même brièvement. Demandez-vous ce que vous penserez de ceci dans un an.",
+  f:"Une perspective plus libre s'ouvre, parfois un déplacement ou un changement d'horizon. Vous gagnerez en légèreté.",
+  n:"Un conseil extérieur ou une rencontre élargit votre point de vue. Restez curieux(se) de ce qui vient d'ailleurs."},
+ {i:"🌌",t:"Le Cosmos",k:"l'unité",m:"Vous faites partie d'un tout plus grand.",
+  g:"Vous sentez le lien avec quelque chose de plus vaste que vous : la nature, les autres, le sens de la vie. Vos soucis prennent leur juste place.",
+  p:"Une expérience marquante, un voyage ou un moment de silence vous a donné le sentiment d'appartenir à un ensemble.",
+  o:"Vous vous sentez isolé(e) ou insignifiant(e), ou au contraire vous portez tout le poids du monde. Les deux vous déconnectent.",
+  c:"Sortez, regardez le ciel, rejoignez un groupe ou une cause. Rappelez-vous que vous n'avez pas à tout porter seul(e).",
+  f:"Un sentiment d'unité et de sens grandit. Vos actions s'inscriront dans quelque chose de plus large que vous.",
+  n:"Une communauté ou un cadre plus vaste vous soutient. Reconnaissez ce que vous recevez et ce que vous donnez."},
+ {i:"🐺",t:"Le Loup",k:"l'instinct libre",m:"Faites confiance à votre instinct et à votre liberté.",
+  g:"Un besoin d'indépendance et d'authenticité se fait sentir. Votre instinct est aiguisé et vous guide mieux que les conventions.",
+  p:"Vous avez dû vous débrouiller seul(e) ou vous affirmer face au groupe. Cette expérience a forgé votre autonomie.",
+  o:"Vous vous isolez par méfiance ou par peur de dépendre des autres. La solitude choisie devient un repli.",
+  c:"Écoutez vos signaux intérieurs et posez vos limites. Autonome ne veut pas dire seul : retrouvez votre meute.",
+  f:"Vous gagnerez en liberté et en affirmation de soi. Un chemin plus fidèle à votre nature s'ouvre.",
+  n:"Une personne ou un groupe vous pousse à vous conformer. Gardez votre singularité sans rompre le lien."},
+ {i:"🏠",t:"La Maison",k:"le foyer",m:"Votre refuge commence par un sentiment de sécurité.",
+  g:"Le besoin de sécurité, de foyer et d'intimité est au premier plan. Prendre soin de votre espace intérieur est une priorité.",
+  p:"Votre famille, votre lieu de vie ou vos origines ont façonné votre sentiment de sécurité, pour le meilleur comme pour le plus difficile.",
+  o:"Un inconfort dans votre foyer ou une instabilité vous pèse. Vous manquez d'un endroit où vous poser vraiment.",
+  c:"Rangez, embellissez, retrouvez des rituels doux chez vous. Créez un coin à vous, calme et rassurant.",
+  f:"Un lieu ou un cercle plus apaisant se dessine. Vous vous sentirez bientôt vraiment chez vous.",
+  n:"Les gens proches, famille ou colocataires, influencent votre humeur. Choisissez qui entre dans votre refuge."},
+ {i:"🌉",t:"Le Pont",k:"la réconciliation",m:"Un lien se construit entre deux rives.",
+  g:"Vous êtes entre deux situations, deux personnes ou deux étapes. Votre rôle est de relier plutôt que d'opposer.",
+  p:"Vous avez servi de médiateur(trice) ou traversé une transition. Elle vous a appris à faire le lien entre des mondes différents.",
+  o:"Un fossé d'incompréhension ou un silence s'est installé. Chacun attend que l'autre fasse le premier pas.",
+  c:"Faites le premier pas, même modeste. Cherchez ce qui vous unit avant ce qui vous sépare.",
+  f:"Une transition réussie vous mènera vers une nouvelle rive. Un rapprochement devient possible.",
+  n:"Quelqu'un joue un rôle de passeur dans votre vie. Acceptez son aide pour franchir ce passage."},
+ {i:"⚖️",t:"La Balance",k:"l'équilibre",m:"L'équilibre se trouve dans la juste mesure.",
+  g:"Il est temps de peser le pour et le contre. Vous cherchez la justice et l'équilibre entre donner et recevoir.",
+  p:"Une décision ou un conflit passé vous a obligé(e) à trancher. Vous en gardez le sens de l'équité.",
+  o:"Un déséquilibre vous use : trop de travail, trop de don, trop d'attentes. Vous hésitez à rééquilibrer.",
+  c:"Redistribuez votre temps et votre énergie. Dites non à une chose pour dire oui à ce qui compte.",
+  f:"Une situation plus juste et plus équilibrée s'installe. Une décision claire vous soulagera.",
+  n:"Votre entourage attend de vous de la neutralité. Gardez votre propre équilibre avant d'arbitrer pour les autres."},
+ {i:"🎭",t:"Le Masque",k:"les apparences",m:"Ce que l'on montre n'est pas toujours ce que l'on est.",
+  g:"Vous jouez ou croisez un rôle. Les apparences masquent une réalité plus nuancée, chez vous comme chez les autres.",
+  p:"Vous avez longtemps montré une image de vous qui vous protégeait, mais vous éloignait de vous-même.",
+  o:"Vous craignez d'être jugé(e) et gardez le masque. Cette fatigue de paraître vous épuise.",
+  c:"Choisissez un lieu ou une personne avec qui vous pouvez être vous-même. Montrez un peu plus de vérité chaque jour.",
+  f:"La vérité va apparaître, la vôtre ou celle d'une situation. Le soulagement viendra avec elle.",
+  n:"Quelqu'un ne se montre pas tel qu'il est. Observez les actes plutôt que les discours."},
+ {i:"📖",t:"Le Livre",k:"la connaissance",m:"Apprendre est une manière de se libérer.",
+  g:"C'est le moment d'apprendre, d'étudier ou de comprendre. Un savoir nouveau enrichit votre regard.",
+  p:"Une formation, une lecture ou un enseignement a changé votre manière de penser. Il continue de nourrir vos choix.",
+  o:"Vous restez dans la théorie sans passer à l'action, ou vous refusez d'apprendre. Le manque d'information vous bloque.",
+  c:"Lisez, renseignez-vous, demandez conseil à quelqu'un d'expérimenté. Puis appliquez ce que vous apprenez.",
+  f:"Un nouveau savoir ou une compétence ouvrira des portes. Votre expertise sera reconnue.",
+  n:"Un mentor, un livre ou un enseignement croise votre route. Soyez attentif(ve) à qui vous transmet."},
+ {i:"🕯️",t:"La Bougie",k:"la lumière intérieure",m:"Une petite flamme suffit à éclairer un chemin.",
+  g:"Une douce lumière intérieure vous guide, même dans une période incertaine. Votre foi et votre calme sont des forces discrètes.",
+  p:"Dans une période sombre, un geste ou un mot a gardé votre flamme allumée. Vous avez su tenir.",
+  o:"Votre énergie vacille. Vous vous donnez aux autres au point d'oublier de protéger votre propre flamme.",
+  c:"Faites une pause rituelle : silence, respiration, bougie allumée. Protégez votre énergie des courants d'air.",
+  f:"Votre lumière gagnera en force et inspirera votre entourage. Un moment de sérénité arrive.",
+  n:"Quelqu'un veille sur vous avec discrétion. Une présence calme vous réconforte."},
+ {i:"⛰️",t:"La Montagne",k:"le défi",m:"Chaque pas vous rapproche du sommet.",
+  g:"Vous faites face à un défi de taille, qui demande de l'endurance. La vue depuis le haut sera à la hauteur de l'effort.",
+  p:"Vous avez gravi une pente difficile et vous en gardez de la force. Rappelez-vous ce que vous avez déjà surmonté.",
+  o:"L'ampleur de la tâche vous écrase. En regardant le sommet, vous oubliez que seul le prochain pas compte.",
+  c:"Découpez l'objectif en étapes, avancez à votre rythme et reposez-vous sans culpabilité.",
+  f:"Vous atteindrez un palier important. La persévérance sera récompensée.",
+  n:"Des compagnons de cordée peuvent vous aider. Ne montez pas seul(e) si vous pouvez l'éviter."},
+ {i:"🌧️",t:"La Pluie",k:"la purification",m:"Après la pluie, la terre respire à nouveau.",
+  g:"Une période de tristesse ou de nettoyage émotionnel est en cours. Elle prépare quelque chose de plus clair.",
+  p:"Une période grise a lavé des illusions. Elle vous a rendu(e) plus sincère avec vous-même.",
+  o:"Vous résistez à la tristesse ou à la fatigue. Refuser de la ressentir la prolonge.",
+  c:"Pleurez, parlez, reposez-vous. Accordez-vous des gestes de réconfort sans chercher à tout résoudre.",
+  f:"Le ciel s'éclaircira. Ce qui a été arrosé donnera de nouvelles pousses.",
+  n:"Une ambiance mélancolique vous entoure. Prenez soin de vous et laissez-vous consoler."},
+ {i:"🦉",t:"La Chouette",k:"la sagesse",m:"La clarté vient du calme et de l'observation.",
+  g:"Vous voyez clair dans la pénombre. Observer et réfléchir vaut mieux qu'agir dans l'urgence.",
+  p:"Une leçon de vie, parfois tardive, vous a rendu(e) plus sage. Vous savez désormais ce qui compte.",
+  o:"Vous réfléchissez trop et vous agissez peu. L'analyse devient une façon d'éviter la décision.",
+  c:"Prenez du recul le soir ou au calme, puis décidez. Consultez une personne de confiance et plus âgée.",
+  f:"Une compréhension profonde éclaire votre avenir. Vos décisions seront plus mûres.",
+  n:"Un conseiller discret ou une voix d'expérience vous entoure. Écoutez avant de répondre."},
+ {i:"🎁",t:"Le Cadeau",k:"la gratitude",m:"Ce que vous recevez mérite d'être reconnu.",
+  g:"Quelque chose de bon vous est offert : une aide, une opportunité ou un moment de grâce. Accueillez-le sans culpabilité.",
+  p:"Vous avez reçu plus que vous ne l'avez réalisé, et un geste généreux a compté dans votre parcours.",
+  o:"Vous avez du mal à recevoir ou à demander. Vous refusez des mains tendues par fierté ou par peur de devoir quelque chose.",
+  c:"Dites merci, simplement. Notez trois choses positives chaque jour, et donnez à votre tour.",
+  f:"Une bonne surprise ou une abondance se profile. La gratitude en attirera d'autres.",
+  n:"Quelqu'un de généreux vous entoure. Offrez-lui en retour de l'attention sincère."},
+ {i:"⏳",t:"Le Sablier",k:"le temps",m:"Tout vient à point à qui sait attendre.",
+  g:"Le temps est l'enjeu du moment : une attente, un délai ou une échéance. Chaque chose a son rythme.",
+  p:"Une longue attente ou une période révolue a façonné votre patience. Le temps a déjà fait son œuvre.",
+  o:"Vous avez l'impression de perdre du temps, ou au contraire de manquer de temps. Le stress de l'horloge vous pèse.",
+  c:"Fixez des priorités et des délais réalistes. Acceptez que certaines choses ne se précipitent pas.",
+  f:"Le bon moment approche. Une échéance se dénoue et libère de la place pour la suite.",
+  n:"Le rythme des autres influence le vôtre. Gardez votre cadence."},
+ {i:"🌾",t:"La Moisson",k:"la récolte",m:"Le temps des fruits est venu.",
+  g:"Vous récoltez ce que vous avez semé. Vos efforts passés prennent forme et sont reconnus.",
+  p:"Un travail ou un investissement de longue haleine a porté ses fruits. Vous en êtes fier(ère).",
+  o:"Vous ne voyez pas encore vos résultats ou vous minimisez vos acquis. La comparaison vous fait douter.",
+  c:"Faites le bilan de ce qui a marché. Récoltez, partagez, puis préparez les prochaines semences.",
+  f:"Une récompense ou une réussite concrète se dessine. Vous aurez de quoi vous réjouir.",
+  n:"Vous profitez du travail d'autres ou ils profitent du vôtre. Rendez à chacun ce qui lui revient."},
+ {i:"🐝",t:"L'Abeille",k:"l'entraide",m:"Ensemble, chacun apporte sa part au miel.",
+  g:"La coopération et le travail collectif sont à l'honneur. Chacun a sa place dans l'ensemble.",
+  p:"Un projet de groupe ou une équipe vous a appris la valeur de l'entraide, et aussi de votre contribution.",
+  o:"Vous portez trop sur vos épaules ou vous peinez à déléguer. L'agitation remplace l'efficacité.",
+  c:"Répartissez les tâches, demandez de l'aide, reconnaissez le travail des autres. Revenez à l'essentiel.",
+  f:"Un travail collectif aboutira à un résultat doux et fructueux. Votre place sera reconnue.",
+  n:"Une équipe, une famille ou une communauté compte sur vous. Trouvez votre juste contribution."},
+ {i:"🧳",t:"Le Voyage",k:"le départ",m:"Il est temps de se mettre en route.",
+  g:"Un déplacement, réel ou intérieur, se prépare. Vous êtes prêt(e) à quitter le connu pour explorer.",
+  p:"Un départ ou un voyage a élargi votre horizon. Il a changé votre manière de voir les choses.",
+  o:"Vous remettez toujours le départ à plus tard. La peur de l'inconnu vous retient sur le quai.",
+  c:"Préparez l'essentiel et allégez votre bagage. Faites le premier pas, même modeste.",
+  f:"Un changement de lieu, de rythme ou de vie arrive. Il vous apportera des rencontres.",
+  n:"Quelqu'un vous encourage à partir ou à bouger. Une invitation peut tout changer."},
+ {i:"🔔",t:"La Cloche",k:"l'appel",m:"Un message arrive, tendez l'oreille.",
+  g:"Une nouvelle, un signe ou un appel intérieur se fait entendre. Quelque chose demande votre attention.",
+  p:"Un événement vous a réveillé(e) et fait prendre conscience d'une réalité. Vous avez entendu l'appel.",
+  o:"Vous ignorez un signal ou vous repoussez une réponse. Le bruit autour de vous couvre le message.",
+  c:"Faites silence et répondez à ce qui revient sans cesse : un message, une décision, une envie.",
+  f:"Une annonce ou une réponse importante est proche. Elle mettra fin à une incertitude.",
+  n:"Quelqu'un cherche à vous joindre ou à vous alerter. Soyez disponible à l'écoute."},
+ {i:"🌈",t:"L'Arc-en-ciel",k:"le renouveau",m:"Après l'orage, les couleurs reviennent.",
+  g:"Une période difficile se termine et les couleurs reviennent. Vous retrouvez de la légèreté et de la diversité.",
+  p:"Vous avez traversé un orage, et la sérénité qui a suivi vous a rendu(e) plus reconnaissant(e).",
+  o:"Vous n'osez pas croire que le beau temps revient. La méfiance vous prive de la joie présente.",
+  c:"Autorisez-vous à vous réjouir. Mettez de la couleur et de la fantaisie dans votre quotidien.",
+  f:"Une promesse se réalise. Une période plus joyeuse et plus harmonieuse arrive.",
+  n:"Une atmosphère plus légère s'installe autour de vous. Profitez-en pour renouer des liens."},
+ {i:"🛡️",t:"Le Bouclier",k:"la protection",m:"Vous avez le droit de vous protéger.",
+  g:"Vous avez besoin de protéger votre énergie, votre temps ou votre cœur. Poser des limites est un acte de respect.",
+  p:"Vous avez dû vous défendre ou vous protéger. Cela vous a rendu(e) fort(e), parfois un peu méfiant(e).",
+  o:"Votre protection est devenue un mur. Vous vous fermez même à ceux qui vous veulent du bien.",
+  c:"Dites non clairement et sans vous justifier. Choisissez à qui vous ouvrez la porte.",
+  f:"Vous serez à l'abri de ce qui vous épuisait. Votre sécurité intérieure se renforce.",
+  n:"Une présence protectrice vous entoure, ou au contraire une personne teste vos limites. Soyez clair(e)."},
+ {i:"🎶",t:"La Musique",k:"l'harmonie",m:"Votre vie a son propre rythme.",
+  g:"L'harmonie et l'expression de soi sont favorisées. Chanter, danser ou créer vous remet en phase.",
+  p:"Une période joyeuse ou une expression créative a marqué votre parcours. Elle a laissé une mélodie en vous.",
+  o:"Vous vous taisez ou vous êtes en désaccord avec votre propre rythme. Une fausse note persiste.",
+  c:"Mettez de la musique, chantez, bougez. Exprimez par la création ce que vous ne savez pas dire.",
+  f:"Une période plus fluide et plus joyeuse se profile. Une collaboration harmonieuse est possible.",
+  n:"Une ambiance de fête ou de partage vous entoure. Accordez-vous aux personnes qui vous font vibrer."},
+ {i:"🍃",t:"Le Vent",k:"le changement léger",m:"Laissez le vent emporter ce qui est lourd.",
+  g:"Un souffle de changement passe. Les idées circulent et les situations bougent plus vite que prévu.",
+  p:"Un changement rapide ou un imprévu a bousculé vos plans. Il a ouvert des possibilités inattendues.",
+  o:"Vous vous dispersez ou vous cherchez à retenir ce qui bouge. L'instabilité vous inquiète.",
+  c:"Restez souple. Faites le tri dans vos idées et gardez ce qui est essentiel.",
+  f:"Une nouvelle arrive et change la donne. Vous aurez de la légèreté et de la liberté.",
+  n:"Les circonstances et les avis changent autour de vous. Ne vous accrochez pas à ce qui est volatil."},
+ {i:"🧩",t:"Le Puzzle",k:"les pièces manquantes",m:"Chaque pièce trouve sa place en son temps.",
+  g:"Vous assemblez les éléments d'une situation. Il manque encore une pièce, mais l'image se précise.",
+  p:"Des événements qui semblaient sans rapport prennent maintenant du sens. Vous comprenez mieux votre parcours.",
+  o:"Vous cherchez une explication parfaite. Il manque une information, ou vous forcez des pièces qui ne vont pas.",
+  c:"Prenez les éléments un par un. Demandez l'information qui vous manque plutôt que de supposer.",
+  f:"Une compréhension globale arrive. Vous verrez bientôt comment tout s'emboîte.",
+  n:"Une personne détient une pièce du puzzle. Échanger avec elle vous éclairera."},
+ {i:"🦌",t:"Le Cerf",k:"la douceur noble",m:"La vraie force sait rester douce.",
+  g:"La douceur et la dignité sont vos alliées. Vous avancez avec grâce, sans avoir besoin de forcer.",
+  p:"Vous avez fait preuve de délicatesse dans une situation difficile. Cela vous a valu du respect.",
+  o:"Vous vous montrez trop sensible ou trop réservé(e). Vous craignez que la douceur soit prise pour de la faiblesse.",
+  c:"Restez doux(ce) mais ferme. Avancez avec calme et gardez votre dignité.",
+  f:"Votre sérénité attirera le respect et des opportunités paisibles. Un chemin harmonieux s'ouvre.",
+  n:"Une personne bienveillante et calme croise votre route. Laissez-vous apaiser."},
+ {i:"🪷",t:"Le Lotus",k:"la renaissance",m:"Même dans la boue, une fleur peut éclore.",
+  g:"Vous émergez d'une période difficile avec plus de beauté intérieure. Votre épreuve devient une force.",
+  p:"Une épreuve a nourri votre croissance. Vous en êtes sorti(e) plus lumineux(se).",
+  o:"Vous ne voyez que la boue et oubliez la fleur en train de naître. Vous vous jugez trop sévèrement.",
+  c:"Prenez soin de vous avec patience. Reconnaissez ce que vous avez traversé et ce que vous êtes devenu(e).",
+  f:"Un épanouissement se prépare. Vous vous sentirez plus pur(e) et plus ouvert(e).",
+  n:"Un environnement qui favorise votre croissance se met en place. Entourez-vous de ce qui vous élève."},
+ {i:"🔗",t:"Le Lien",k:"l'attachement",m:"Les liens qui comptent se cultivent chaque jour.",
+  g:"Un lien important est en jeu : amitié, amour, famille. Il demande de l'attention et de la sincérité.",
+  p:"Une relation marquante a laissé son empreinte. Elle vous a appris ce que vous cherchez dans les liens.",
+  o:"Un lien vous étouffe ou se distend. Vous hésitez entre l'attachement et la liberté.",
+  c:"Prenez des nouvelles, exprimez votre gratitude, ou clarifiez ce qui doit l'être. Coupez ce qui vous pèse avec respect.",
+  f:"Une relation se consolidera, ou un lien se transformera pour être plus juste.",
+  n:"Votre cercle proche influence vos décisions. Choisissez les liens qui vous nourrissent."},
+ {i:"🌄",t:"L'Aube",k:"le nouveau départ",m:"Chaque jour est une page blanche.",
+  g:"Un nouveau chapitre commence. Après la nuit, la lumière revient et vous offre un nouveau départ.",
+  p:"Un tournant a marqué le début d'une nouvelle étape. Vous en ressentez encore l'élan.",
+  o:"Vous restez accroché(e) à la nuit et n'osez pas voir le jour. La peur de recommencer vous retient.",
+  c:"Commencez petit, dès aujourd'hui. Faites un geste symbolique qui marque le nouveau départ.",
+  f:"Une période pleine de promesses s'ouvre. Vous retrouverez de l'énergie et de l'enthousiasme.",
+  n:"Une atmosphère de renouveau vous entoure. Saisissez les invitations à recommencer."},
+ {i:"🎲",t:"Le Hasard",k:"la chance",m:"Laissez une place à l'imprévu.",
+  g:"La chance et l'imprévu jouent leur rôle. Tout ne se planifie pas, et la vie sait vous surprendre.",
+  p:"Un heureux hasard ou un coup du sort a changé votre trajectoire. Vous avez su saisir l'occasion.",
+  o:"Vous voulez tout contrôler ou, à l'inverse, tout laisser au hasard. Les deux extrêmes vous freinent.",
+  c:"Gardez de la place pour l'inattendu. Osez tenter, tout en restant prudent(e).",
+  f:"Une opportunité inattendue se présente. Soyez prêt(e) à dire oui.",
+  n:"Les circonstances jouent en votre faveur ou changent vite. Restez flexible."},
+ {i:"🌿",t:"La Guérison",k:"le soin",m:"Prendre soin de soi est un acte de courage.",
+  g:"Vous êtes en phase de réparation. Le corps et le cœur demandent du soin, du repos et de la douceur.",
+  p:"Une blessure, physique ou émotionnelle, a demandé du temps. Vous vous en remettez peu à peu.",
+  o:"Vous négligez vos besoins ou vous minimisez votre fatigue. Vous repoussez le moment de vous soigner.",
+  c:"Dormez, mangez bien, bougez doucement, demandez de l'aide si besoin. Si un problème de santé persiste, consultez un professionnel.",
+  f:"Un mieux-être s'installe progressivement. Vous retrouverez de l'énergie et de la sérénité.",
+  n:"Des personnes ou des lieux apaisants vous entourent. Laissez-vous soigner et accompagner."},
+ {i:"🏹",t:"La Flèche",k:"le but",m:"Visez juste et lâchez la corde.",
+  g:"Vous avez un objectif clair et l'énergie de l'atteindre. C'est le moment de passer à l'action.",
+  p:"Une décision nette ou un objectif atteint a donné une direction à votre parcours. Cette précision vous a servi.",
+  o:"Vous visez sans cesse sans tirer, ou vous tirez sans viser. L'indécision ou la précipitation vous éloigne de la cible.",
+  c:"Définissez une cible précise, respirez, puis passez à l'acte. Acceptez de ne pas viser la perfection.",
+  f:"Votre objectif sera atteint si vous restez concentré(e). Une action décisive porte ses fruits.",
+  n:"Un défi ou une compétition vous stimule. Gardez les yeux sur votre propre cible."},
+ {i:"🌑",t:"La Nuit",k:"le repos",m:"Le repos prépare la lumière.",
+  g:"Une pause est nécessaire. La nuit n'est pas une absence de vie : c'est le temps où tout se régénère.",
+  p:"Une période de retrait ou de silence vous a permis de vous retrouver. Elle a été nécessaire.",
+  o:"Vous refusez de vous arrêter, même si votre corps et votre esprit réclament du repos. L'épuisement guette.",
+  c:"Ralentissez, dormez, déconnectez-vous. Ne prenez pas de grande décision dans la fatigue.",
+  f:"Après ce repos, une nouvelle énergie reviendra. L'aube suivra cette pause.",
+  n:"Un climat calme ou retiré vous entoure. Respectez ce besoin de silence, le vôtre comme celui des autres."}
+];
+
+const spreads={
+ un:[{p:"Message du jour",h:"Ce que vous devez entendre",r:"jour"}],
+ trois:[
+  {p:"Passé",h:"Ce qui vous a menés ici",r:"p"},
+  {p:"Présent",h:"Ce que vous vivez maintenant",r:"g"},
+  {p:"Futur",h:"Ce qui se prépare",r:"f"}],
+ cinq:[
+  {p:"Situation",h:"Où vous en êtes",r:"g"},
+  {p:"Obstacle",h:"Ce qui vous freine",r:"o"},
+  {p:"Conseil",h:"L'attitude à adopter",r:"c"},
+  {p:"Influence",h:"Ce qui vous entoure",r:"n"},
+  {p:"Issue",h:"Là où cela peut mener",r:"f"}]
+};
+const txt=(c,r)=>r==='jour'?c.g+" "+c.c:c[r];
+
+const signs=[
+ ["Capricorne","terre",[12,22],[1,19]],["Verseau","air",[1,20],[2,18]],["Poissons","eau",[2,19],[3,20]],
+ ["Bélier","feu",[3,21],[4,19]],["Taureau","terre",[4,20],[5,20]],["Gémeaux","air",[5,21],[6,20]],
+ ["Cancer","eau",[6,21],[7,22]],["Lion","feu",[7,23],[8,22]],["Vierge","terre",[8,23],[9,22]],
+ ["Balance","air",[9,23],[10,22]],["Scorpion","eau",[10,23],[11,21]],["Sagittaire","feu",[11,22],[12,21]]
+];
+function getSign(mo,d){
+  for(const [n,e,a,b] of signs){
+    if((mo===a[0]&&d>=a[1])||(mo===b[0]&&d<=b[1]))return{n,e};
+  }
+  return{n:"Capricorne",e:"terre"};
+}
+function lifePath(y,mo,d){
+  const red=n=>{while(n>9&&![11,22,33].includes(n))n=String(n).split('').reduce((s,c)=>s+ +c,0);return n};
+  return red(red(y)+red(mo)+red(d));
+}
+const lpText={
+ 1:"Vous êtes un pionnier : l'indépendance et l'initiative vous guident.",
+ 2:"Vous avez le sens de l'écoute et de l'harmonie ; la coopération est votre force.",
+ 3:"Créatif et expressif, vous avancez par la communication et la joie.",
+ 4:"Fiable et méthodique, vous construisez dans la durée.",
+ 5:"Libre et curieux, le changement nourrit votre énergie.",
+ 6:"Attentionné, vous placez la famille et les responsabilités au centre.",
+ 7:"Chercheur de sens, vous avez besoin de recul et d'introspection.",
+ 8:"Ambitieux, vous cherchez à concrétiser et à réussir avec équilibre.",
+ 9:"Généreux et humaniste, vous savez tourner les pages et donner.",
+ 11:"Très intuitif(ve), vous inspirez les autres par votre sensibilité.",
+ 22:"Bâtisseur(se) de grands projets, vous alliez vision et pragmatisme.",
+ 33:"Vous portez un élan de service et de bienveillance envers les autres."
+};
+const elText={
+ feu:"Élément Feu : agissez, mais veillez à ne pas vous épuiser.",
+ terre:"Élément Terre : avancez pas à pas, concrètement, sans vous presser.",
+ air:"Élément Air : parlez, échangez, clarifiez vos idées avant de décider.",
+ eau:"Élément Eau : faites confiance à vos ressentis et prenez soin de vos émotions."
+};
+
+function seedFrom(s){let h=1779033703^s.length;for(let i=0;i<s.length;i++){h=Math.imul(h^s.charCodeAt(i),3432918353);h=h<<13|h>>>19}return()=>{h=Math.imul(h^h>>>16,2246822507);h=Math.imul(h^h>>>13,3266489909);return((h^=h>>>16)>>>0)/4294967296}}
+function shuffle(a,rnd){a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function esc(s){return s.replace(/[&<>"]/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch]))}
+
+const affinity={
+ 1:["Le Loup","La Flèche","La Flamme","La Clé","L'Aube","La Boussole"],
+ 2:["Le Pont","Le Lien","La Paix","La Rose","L'Abeille","La Balance"],
+ 3:["La Musique","Le Soleil","Le Papillon","Le Cadeau","L'Arc-en-ciel","Le Vent"],
+ 4:["L'Arbre","La Maison","La Montagne","La Moisson","Le Bouclier","Le Sablier"],
+ 5:["Le Voyage","Le Vent","Le Hasard","Le Papillon","L'Aile","La Cloche"],
+ 6:["La Maison","La Rose","La Guérison","Le Lien","Le Cerf","Le Cadeau"],
+ 7:["La Lune","La Chouette","Le Miroir","Le Livre","La Bougie","La Nuit"],
+ 8:["La Montagne","La Moisson","La Balance","La Flèche","Le Soleil","Le Bouclier"],
+ 9:["La Paix","L'Océan","Le Lotus","Le Cosmos","L'Étoile","Le Cadeau"],
+ 11:["La Lune","L'Étoile","La Bougie","Le Cosmos","La Cloche","Le Miroir"],
+ 22:["La Boussole","L'Arbre","Le Pont","La Montagne","Le Puzzle","L'Abeille"],
+ 33:["La Guérison","La Paix","Le Cadeau","Le Lotus","La Rose","L'Abeille"]
+};
+const AFF_WEIGHT=3;
+function weightedPick(cards,n,rnd,lp){
+  const fav=new Set(affinity[lp]||[]);
+  const pool=cards.map(c=>({c,w:fav.has(c.t)?AFF_WEIGHT:1}));
+  const out=[];
+  while(out.length<n&&pool.length){
+    const tot=pool.reduce((s,x)=>s+x.w,0);
+    let r=rnd()*tot,idx=0;
+    for(;idx<pool.length;idx++){r-=pool[idx].w;if(r<0)break}
+    idx=Math.min(idx,pool.length-1);
+    out.push(pool.splice(idx,1)[0].c);
+  }
+  return out;
+}
+
+const SIGNES=["Bélier","Taureau","Gémeaux","Cancer","Lion","Vierge","Balance","Scorpion","Sagittaire","Capricorne","Verseau","Poissons"];
+const RAD=Math.PI/180,DEG=180/Math.PI;
+const mod=(x,m=360)=>((x%m)+m)%m;
+const sind=x=>Math.sin(x*RAD),cosd=x=>Math.cos(x*RAD);
+const EL={
+ lune:{N:[125.1228,-0.0529538083],i:[5.1454,0],w:[318.0634,0.1643573223],a:[60.2666,0],e:[0.0549,0],M:[115.3654,13.0649929509]},
+ mercure:{N:[48.3313,3.24587e-5],i:[7.0047,5.00e-8],w:[29.1241,1.01444e-5],a:[0.387098,0],e:[0.205635,5.59e-10],M:[168.6562,4.0923344368]},
+ venus:{N:[76.6799,2.46590e-5],i:[3.3946,2.75e-8],w:[54.8910,1.38374e-5],a:[0.723330,0],e:[0.006773,-1.302e-9],M:[48.0052,1.6021302244]},
+ mars:{N:[49.5574,2.11081e-5],i:[1.8497,-1.78e-8],w:[286.5016,2.92961e-5],a:[1.523688,0],e:[0.093405,2.516e-9],M:[18.6021,0.5240207766]},
+ jupiter:{N:[100.4542,2.76854e-5],i:[1.3030,-1.557e-7],w:[273.8777,1.64505e-5],a:[5.20256,0],e:[0.048498,4.469e-9],M:[19.8950,0.0830853001]},
+ saturne:{N:[113.6634,2.38980e-5],i:[2.4886,-1.081e-7],w:[339.3939,2.97661e-5],a:[9.55475,0],e:[0.055546,-9.499e-9],M:[316.9670,0.0334442282]},
+ uranus:{N:[74.0005,1.3978e-5],i:[0.7733,1.9e-8],w:[96.6612,3.0565e-5],a:[19.18171,-1.55e-8],e:[0.047318,7.45e-9],M:[142.5905,0.011725806]},
+ neptune:{N:[131.7806,3.0173e-5],i:[1.7700,-2.55e-7],w:[272.8461,-6.027e-6],a:[30.05826,3.313e-8],e:[0.008606,2.15e-9],M:[260.2471,0.005995147]}
+};
+const elems=(p,d)=>{const o={};for(const k in EL[p])o[k]=EL[p][k][0]+EL[p][k][1]*d;return o};
+function kepler(Mdeg,e){const M=mod(Mdeg)*RAD;let E=M+e*Math.sin(M)*(1+e*Math.cos(M));for(let k=0;k<12;k++){const dE=(E-e*Math.sin(E)-M)/(1-e*Math.cos(E));E-=dE;if(Math.abs(dE)<1e-10)break}return E}
+function helio(el){
+  const E=kepler(el.M,el.e),xv=el.a*(Math.cos(E)-el.e),yv=el.a*Math.sqrt(1-el.e*el.e)*Math.sin(E);
+  const v=Math.atan2(yv,xv),r=Math.hypot(xv,yv),N=el.N*RAD,i=el.i*RAD,u=v+el.w*RAD;
+  return{x:r*(Math.cos(N)*Math.cos(u)-Math.sin(N)*Math.sin(u)*Math.cos(i)),y:r*(Math.sin(N)*Math.cos(u)+Math.cos(N)*Math.sin(u)*Math.cos(i))};
+}
+function sunPos(d){
+  const w=282.9404+4.70935e-5*d,e=0.016709-1.151e-9*d,M=356.0470+0.9856002585*d;
+  const E=kepler(M,e),xv=Math.cos(E)-e,yv=Math.sqrt(1-e*e)*Math.sin(E);
+  const lon=mod(Math.atan2(yv,xv)*DEG+w),r=Math.hypot(xv,yv);
+  return{lon,M,w,x:r*cosd(lon),y:r*sind(lon)};
+}
+function moonLon(d,sun){
+  const el=elems('lune',d),Ms=sun.M,Mm=el.M,Lm=el.N+el.w+el.M,Ls=sun.w+sun.M,D=Lm-Ls,F=Lm-el.N,h=helio(el);
+  let lon=Math.atan2(h.y,h.x)*DEG;
+  lon+=-1.274*sind(Mm-2*D)+0.658*sind(2*D)-0.186*sind(Ms)-0.059*sind(2*Mm-2*D)-0.057*sind(Mm-2*D+Ms)+0.053*sind(Mm+2*D)+0.046*sind(2*D-Ms)+0.041*sind(Mm-Ms)-0.035*sind(D)-0.031*sind(Mm+Ms)-0.015*sind(2*F-2*D)+0.011*sind(Mm-4*D);
+  return mod(lon);
+}
+function planetLon(p,d,sun){
+  const el=elems(p,d),h=helio(el);
+  let lon=Math.atan2(h.y+sun.y,h.x+sun.x)*DEG;
+  const Mj=elems('jupiter',d).M,Msa=elems('saturne',d).M,Mu=elems('uranus',d).M;
+  if(p==='jupiter')lon+=-0.332*sind(2*Mj-5*Msa-67.6)-0.056*sind(2*Mj-2*Msa+21)+0.042*sind(3*Mj-5*Msa+21)-0.036*sind(Mj-2*Msa)+0.022*cosd(Mj-Msa)+0.023*sind(2*Mj-3*Msa+52)-0.016*sind(Mj-5*Msa-69);
+  if(p==='saturne')lon+=0.812*sind(2*Mj-5*Msa-67.6)-0.229*cosd(2*Mj-4*Msa-2)+0.119*sind(Mj-2*Msa-3)+0.046*sind(2*Mj-6*Msa-69)+0.014*sind(Mj-3*Msa+32);
+  if(p==='uranus')lon+=0.040*sind(Msa-2*Mu+6)+0.035*sind(Msa-3*Mu+33)-0.015*sind(Mj-Mu+20);
+  return mod(lon);
+}
+function plutoLon(d,sun){
+  const S=50.03+0.033459652*d,P=238.95+0.003968789*d;
+  const lon=238.9508+0.00400703*d-19.799*sind(P)+19.848*cosd(P)+0.897*sind(2*P)-4.956*cosd(2*P)+0.610*sind(3*P)+1.211*cosd(3*P)-0.341*sind(4*P)-0.190*cosd(4*P)+0.128*sind(5*P)-0.034*cosd(5*P)-0.038*sind(6*P)+0.031*cosd(6*P)+0.020*sind(S-P)-0.010*cosd(S-P);
+  const lat=-3.9082-5.453*sind(P)-14.975*cosd(P)+3.527*sind(2*P)+1.673*cosd(2*P)-1.051*sind(3*P)+0.328*cosd(3*P)+0.179*sind(4*P)-0.292*cosd(4*P)+0.019*sind(5*P)+0.100*cosd(5*P)-0.031*sind(6*P)-0.026*cosd(6*P);
+  const r=40.72+6.68*sind(P)+6.90*cosd(P)-1.18*sind(2*P)-0.03*cosd(2*P)+0.15*sind(3*P)-0.14*cosd(3*P);
+  return mod(Math.atan2(r*sind(lon)*cosd(lat)+sun.y,r*cosd(lon)*cosd(lat)+sun.x)*DEG);
+}
+const BODIES=["soleil","lune","mercure","venus","mars","jupiter","saturne","uranus","neptune","pluton"];
+const ALLB=[...BODIES,"noeud","noeudS"];
+function skyAt(jdv){
+  const d=jdv-2451543.5,sun=sunPos(d),o={soleil:sun.lon,lune:moonLon(d,sun)};
+  for(const p of BODIES.slice(2))o[p]=p==='pluton'?plutoLon(d,sun):planetLon(p,d,sun);
+  o.noeud=mod(elems('lune',d).N);o.noeudS=mod(o.noeud+180);
+  return o;
+}
+const toJD=ms=>ms/86400000+2440587.5;
+function retro(p,jdv){if(p==='soleil'||p==='lune'||p==='noeud'||p==='noeudS')return false;const a=skyAt(jdv-0.5)[p],b=skyAt(jdv+0.5)[p];return mod(b-a+180)-180<0}
+function midheaven(jdv,lon){
+  const d=jdv-2451545.0,ramc=mod(280.46061837+360.98564736629*d+lon),eps=23.4393-3.563e-7*(jdv-2451543.5);
+  return mod(Math.atan2(sind(ramc),cosd(ramc)*cosd(eps))*DEG);
+}
+function ascendant(jdv,lat,lon){
+  const d=jdv-2451545.0,gmst=mod(280.46061837+360.98564736629*d),ramc=mod(gmst+lon),eps=23.4393-3.563e-7*(jdv-2451543.5);
+  return mod(Math.atan2(cosd(ramc),-(sind(ramc)*cosd(eps)+Math.tan(lat*RAD)*sind(eps)))*DEG);
+}
+
+const PNAME={soleil:"Soleil",lune:"Lune",mercure:"Mercure",venus:"Vénus",mars:"Mars",jupiter:"Jupiter",saturne:"Saturne",uranus:"Uranus",neptune:"Neptune",pluton:"Pluton",noeud:"Nœud nord",noeudS:"Nœud sud",asc:"Ascendant"};
+const SIGN_TXT=[
+ ["direct(e), courageux(se) et fait(e) pour lancer les choses","Vos émotions sont vives et rapides ; l'action vous aide à vous sentir bien.","énergique, franc(he) et spontané(e)"],
+ ["stable, sensuel(le), fidèle et persévérant(e)","Vous avez besoin de calme, de confort et de routines rassurantes.","posé(e), rassurant(e) et élégant(e)"],
+ ["curieux(se), vif(ve) d'esprit et communicatif(ve)","Vous digérez vos émotions en en parlant et en bougeant.","enjoué(e), mobile et sociable"],
+ ["protecteur(trice), sensible et attaché(e) à vos proches","Vos émotions sont profondes ; un cocon sûr vous est indispensable.","doux(ce), réservé(e) et attentionné(e)"],
+ ["généreux(se), rayonnant(e) et fier(ère)","Vous avez besoin de reconnaissance et de chaleur humaine.","charismatique et sûr(e) de vous"],
+ ["analytique, serviable et soucieux(se) du détail","Vous vous apaisez en étant utile et en mettant de l'ordre.","discret(e), soigné(e) et réfléchi(e)"],
+ ["diplomate, esthète et épris(e) d'équité","Vous avez besoin d'harmonie et de relations équilibrées.","aimable, élégant(e) et conciliant(e)"],
+ ["intense, déterminé(e) et profond(e)","Vos émotions sont fortes et secrètes ; vous cherchez la sincérité totale.","magnétique, réservé(e) et intense"],
+ ["optimiste, aventurier(ère) et épris(e) de liberté","Vous avez besoin d'espace, de mouvement et de sens.","enthousiaste, ouvert(e) et franc(he)"],
+ ["ambitieux(se), responsable et persévérant(e)","Vous gardez vos émotions sous contrôle et vous vous rassurez par l'accomplissement.","sérieux(se), fiable et réservé(e)"],
+ ["original(e), indépendant(e) et humaniste","Vous avez besoin de liberté et de recul pour vous sentir bien.","singulier(ère), cordial(e) et un peu à part"],
+ ["rêveur(se), empathique et intuitif(ve)","Vous absorbez les ambiances ; le calme et l'évasion vous ressourcent.","doux(ce), insaisissable et sensible"]
+];
+const ASP=[{n:"conjonction",a:0,k:"c"},{n:"sextile",a:60,k:"h"},{n:"carré",a:90,k:"t"},{n:"trigone",a:120,k:"h"},{n:"opposition",a:180,k:"t"}];
+const TRANSIT_TXT={
+ soleil:{c:"Un regain d'énergie et d'attention se concentre sur ce domaine ; c'est le moment de vous affirmer.",h:"Les choses y coulent facilement : l'énergie circule, profitez-en pour avancer.",t:"Une tension ponctuelle vous pousse à vous affirmer ; évitez les bras de fer."},
+ mercure:{c:"Idées, échanges et messages se multiplient ; clarifiez et communiquez.",h:"Les discussions sont fluides ; bon moment pour écrire, négocier ou apprendre.",t:"Risque de malentendus ou d'agitation mentale ; relisez avant d'envoyer."},
+ venus:{c:"Douceur, séduction et plaisir sont mis en avant ; un lien ou un goût nouveau peut apparaître.",h:"L'harmonie facilite les rencontres et les réconciliations.",t:"Attention aux excès, aux susceptibilités et aux attentes affectives trop fortes."},
+ mars:{c:"Une poussée d'énergie vous donne envie d'agir vite et fort ; canalisez-la.",h:"Courage et endurance sont au rendez-vous ; agissez avec décision.",t:"Impatience, irritabilité ou conflit possibles ; ralentissez avant de réagir."},
+ jupiter:{c:"Une période d'expansion, de chance et d'optimisme s'ouvre dans ce domaine.",h:"Des opportunités et du soutien arrivent ; osez demander et proposer.",t:"Excès de confiance ou promesses trop larges ; gardez le sens de la mesure."},
+ saturne:{c:"Une phase de responsabilité et de structuration demande rigueur et patience ; ce que vous bâtissez maintenant durera.",h:"Votre persévérance est récompensée ; un cadre solide vous soutient.",t:"Une épreuve ou une limite vous oblige à faire le tri ; exigeante, elle est formatrice."},
+ uranus:{c:"Un besoin de liberté et de changement s'impose ; l'imprévu bouscule les routines.",h:"Une idée nouvelle ou une opportunité inattendue arrive en douceur.",t:"Surprises et ruptures peuvent déstabiliser ; restez souple."},
+ pluton:{c:"Une transformation profonde et lente touche ce domaine ; des fins et des renaissances s'y jouent.",h:"Un pouvoir de régénération vous soutient ; vous pouvez changer en profondeur, avec calme.",t:"Des enjeux de pouvoir, de contrôle ou de crise peuvent surgir ; ne luttez pas contre ce qui doit évoluer."},
+ neptune:{c:"Intuition et sensibilité sont accrues, mais les contours deviennent flous ; l'inspiration est forte.",h:"L'inspiration et la compassion vous portent ; la créativité est favorisée.",t:"Risque de confusion, d'illusions ou de fatigue ; vérifiez les faits avant de vous engager."}
+};
+const DOMAIN={soleil:"votre identité et votre vitalité",lune:"vos émotions et votre sécurité intérieure",mercure:"votre façon de penser et de communiquer",venus:"vos relations et vos valeurs",mars:"votre énergie et votre manière d'agir",asc:"votre image et vos nouveaux départs"};
+const ORB={soleil:3,mercure:2,venus:2,mars:3,jupiter:3,saturne:3,uranus:2,neptune:2,pluton:2};
+const WT={soleil:2,mercure:1,venus:1,mars:2,jupiter:3,saturne:3,uranus:3,neptune:3,pluton:3};
+const WN={soleil:3,lune:3,asc:3,mercure:1,venus:2,mars:2};
+const TRANSITERS=["soleil","mercure","venus","mars","jupiter","saturne","uranus","neptune","pluton"];
+const NODE_TXT=["l'affirmation de soi et de l'initiative","la stabilité, la patience et la valeur personnelle","la curiosité et la communication","l'accueil, le soin et l'écoute des émotions","la créativité, le cœur et l'expression personnelle","le service, la méthode et le discernement","la coopération, l'équité et la relation à l'autre","la profondeur, la confiance et la transformation","la quête de sens, l'ouverture et la foi","la responsabilité, la maturité et la construction durable","l'originalité, le collectif et la liberté de penser","la compassion, l'intuition et le lâcher-prise"];
+Object.assign(PNAME,{mc:"Milieu du Ciel",dsc:"Descendant",ic:"Fond du Ciel"});
+Object.assign(DOMAIN,{jupiter:"votre chance et votre expansion",saturne:"vos responsabilités et vos limites",uranus:"votre besoin de liberté et de changement",neptune:"votre intuition et vos idéaux",pluton:"vos transformations profondes",noeud:"votre chemin d'évolution",mc:"votre vocation et votre place dans le monde"});
+Object.assign(WN,{jupiter:2,saturne:2,uranus:1,neptune:1,pluton:1,noeud:1,mc:3});
+Object.assign(ORB,{lune:4});Object.assign(WT,{lune:1});
+const DGROUP={soleil:"Vitalité et projets personnels",lune:"Émotions et vie intérieure",mercure:"Communication et études",venus:"Amour, relations et argent",mars:"Énergie, action et santé",jupiter:"Chance et opportunités",saturne:"Travail et responsabilités",uranus:"Changements et liberté",neptune:"Intuition et inspiration",pluton:"Transformations profondes",noeud:"Chemin de vie",asc:"Image de soi et nouveaux départs",mc:"Carrière et vocation"};
+const LUNE_TXT={c:"Vos émotions sont à fleur de peau sur ce sujet aujourd'hui.",h:"Humeur douce et facilité relationnelle dans ce domaine pour la journée.",t:"Une sensibilité à vif ou une réaction vive aujourd'hui ; respirez avant de répondre."};
+TRANSIT_TXT.lune=LUNE_TXT;
+const HOUSE_TXT=["votre personnalité et votre apparence","vos ressources et vos valeurs","vos échanges, vos études et votre entourage proche","votre foyer et vos racines","vos plaisirs, votre créativité et vos amours","votre quotidien, votre travail et votre santé","vos relations de couple et vos associations","les transformations, l'intimité et les ressources partagées","vos voyages, vos études supérieures et votre quête de sens","votre carrière et votre place dans la société","vos amis, vos projets collectifs et vos espoirs","votre vie intérieure, le repos et ce qui est caché"];
+const DSC_TXT=["directs, indépendants et dynamiques","stables, sensuels et fidèles","vifs, curieux et bavards","protecteurs, sensibles et attachés au foyer","chaleureux, fiers et généreux","sérieux, serviables et organisés","diplomates, élégants et sociables","intenses, passionnés et secrets","aventuriers, optimistes et libres","ambitieux, mûrs et fiables","originaux, indépendants et ouverts d'esprit","doux, rêveurs et empathiques"];
+const MC_TXT=["des rôles où vous lancez, dirigez ou ouvrez la voie","des métiers concrets et stables, liés aux ressources ou à la beauté","la communication, l'enseignement, l'écriture ou le commerce","le soin, l'accompagnement, la maison ou l'alimentation","la création, la scène, le leadership ou la transmission","l'analyse, la santé, l'artisanat ou le service précis","le conseil, le droit, l'art ou la médiation","la recherche, la psychologie, la finance ou la gestion de crise","l'enseignement, le voyage, l'édition ou l'international","la direction, l'organisation et les responsabilités durables","l'innovation, la technologie, le collectif ou l'associatif","l'art, le soin, la spiritualité ou l'aide aux autres"];
+const NAT=p=>PNAME[p]+((p==='lune'||p==='venus')?' natale':' natal');
+const sg=l=>Math.floor(l/30);
+const fmt=l=>`${Math.floor(l%30)}°${String(Math.floor((l%1)*60)).padStart(2,'0')}′ ${SIGNES[sg(l)]}`;
+const aspOrb=(t,n,a)=>{const x=Math.abs(mod(t-n+180)-180);return Math.abs(x-a)};
+
+const LOCAL_CITIES={
+ "paris":[48.8566,2.3522,"Europe/Paris","Paris, France"],"marseille":[43.2965,5.3698,"Europe/Paris","Marseille, France"],
+ "lyon":[45.7640,4.8357,"Europe/Paris","Lyon, France"],"toulouse":[43.6047,1.4442,"Europe/Paris","Toulouse, France"],
+ "nice":[43.7102,7.2620,"Europe/Paris","Nice, France"],"nantes":[47.2184,-1.5536,"Europe/Paris","Nantes, France"],
+ "montpellier":[43.6108,3.8767,"Europe/Paris","Montpellier, France"],"strasbourg":[48.5734,7.7521,"Europe/Paris","Strasbourg, France"],
+ "bordeaux":[44.8378,-0.5792,"Europe/Paris","Bordeaux, France"],"lille":[50.6292,3.0573,"Europe/Paris","Lille, France"],
+ "rennes":[48.1173,-1.6778,"Europe/Paris","Rennes, France"],"reims":[49.2583,4.0317,"Europe/Paris","Reims, France"],
+ "nimes":[43.8367,4.3601,"Europe/Paris","Nîmes, France"],"grenoble":[45.1885,5.7245,"Europe/Paris","Grenoble, France"],
+ "dijon":[47.3220,5.0415,"Europe/Paris","Dijon, France"],"angers":[47.4784,-0.5632,"Europe/Paris","Angers, France"],
+ "avignon":[43.9493,4.8055,"Europe/Paris","Avignon, France"],"perpignan":[42.6887,2.8948,"Europe/Paris","Perpignan, France"],
+ "ajaccio":[41.9192,8.7386,"Europe/Paris","Ajaccio, France"],"bruxelles":[50.8503,4.3517,"Europe/Brussels","Bruxelles, Belgique"],
+ "geneve":[46.2044,6.1432,"Europe/Zurich","Genève, Suisse"],"montreal":[45.5017,-73.5673,"America/Toronto","Montréal, Canada"],
+ "casablanca":[33.5731,-7.5898,"Africa/Casablanca","Casablanca, Maroc"],"alger":[36.7538,3.0588,"Africa/Algiers","Alger, Algérie"],
+ "tunis":[36.8065,10.1815,"Africa/Tunis","Tunis, Tunisie"],"dakar":[14.6937,-17.4441,"Africa/Dakar","Dakar, Sénégal"],
+ "londres":[51.5074,-0.1278,"Europe/London","Londres, Royaume-Uni"],"london":[51.5074,-0.1278,"Europe/London","Londres, Royaume-Uni"]
+};
+const normName=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
+function parseCoord(s,isLat){
+  s=String(s||'').trim().toUpperCase().replace(/,/g,'.');
+  if(!s)return NaN;
+  const ns=/[NS]/.test(s),ew=/[EW]/.test(s);
+  if((isLat&&ew)||(!isLat&&ns))return NaN;
+  const nums=s.match(/\d+(?:\.\d+)?/g);
+  if(!nums||nums.length>3)return NaN;
+  let v=parseFloat(nums[0])+(nums[1]?parseFloat(nums[1])/60:0)+(nums[2]?parseFloat(nums[2])/3600:0);
+  if(nums[1]&&parseFloat(nums[1])>=60)return NaN;
+  if(/^-/.test(s)||/[SW]/.test(s))v=-v;
+  return Math.abs(v)<=(isLat?90:180)?v:NaN;
+}
+function offlineFallback(city,reason){
+  const st=document.getElementById('placeStatus'),sel=document.getElementById('places');
+  const c=LOCAL_CITIES[normName(city.split(',')[0])];
+  if(c){
+    PLACES=[{lat:c[0],lon:c[1],tz:c[2],label:c[3]+' (liste intégrée)'}];
+    sel.innerHTML='<option value="0"></option>';sel.style.display='none';sel.value='0';pickPlace();
+    st.textContent+=' — '+reason;
+  }else{
+    PLACE=null;
+    st.textContent=reason+'. Ouvrez « Saisie manuelle » ci-dessous pour indiquer les coordonnées du lieu.';
+    const mn=document.getElementById('manual');if(mn)mn.open=true;
+  }
+}
+let PLACE=null,PLACES=[];
+function tzOffset(tz,y,mo,d,h,mi){
+  const fm=new Intl.DateTimeFormat('en-US',{timeZone:tz,hourCycle:'h23',year:'numeric',month:'numeric',day:'numeric',hour:'numeric',minute:'numeric'});
+  const off=ms=>{const p=fm.formatToParts(new Date(ms)).reduce((o,x)=>(o[x.type]=+x.value,o),{});return(Date.UTC(p.year,p.month-1,p.day,p.hour,p.minute)-ms)/3600000};
+  const local=Date.UTC(y,mo-1,d,h,mi);
+  let o=off(local);o=off(local-o*3600000);
+  return o;
+}
+function pickPlace(){
+  const p=PLACES[document.getElementById('places').value];if(!p)return;
+  PLACE=p;document.getElementById('lat').value=p.lat.toFixed(4);document.getElementById('lon').value=p.lon.toFixed(4);
+  document.getElementById('placeStatus').textContent='📍 '+p.label+(p.tz?'':' — outre-mer : indiquez le décalage UTC');
+}
+async function locate(){
+  const city=document.getElementById('city').value.trim(),cp=document.getElementById('cp').value.trim(),country=document.getElementById('country').value;
+  const st=document.getElementById('placeStatus'),sel=document.getElementById('places');
+  sel.style.display='none';
+  if(!city&&!cp){st.textContent='Saisissez une ville et/ou un code postal.';return}
+  if(navigator.onLine===false){offlineFallback(city,'hors ligne');return}
+  st.textContent='Recherche…';
+  try{
+    let list=[];
+    if(country==='FR'){
+      const q=new URLSearchParams({fields:'nom,centre,codesPostaux,codeDepartement',limit:'10'});
+      if(city)q.set('nom',city);
+      if(cp)q.set('codePostal',cp);
+      if(city&&!cp)q.set('boost','population');
+      const r=await fetch('https://geo.api.gouv.fr/communes?'+q);
+      if(!r.ok)throw new Error(r.status);
+      const j=await r.json();
+      list=j.filter(c=>c.centre).map(c=>({lat:c.centre.coordinates[1],lon:c.centre.coordinates[0],
+        tz:/^9[78]/.test(c.codeDepartement||'')?null:'Europe/Paris',
+        label:`${c.nom} (${(c.codesPostaux||[]).includes(cp)?cp:(c.codesPostaux||[])[0]||''}), France`}));
+    }else{
+      const r=await fetch('https://geocoding-api.open-meteo.com/v1/search?'+new URLSearchParams({name:city||cp,count:'10',language:'fr',format:'json'}));
+      if(!r.ok)throw new Error(r.status);
+      const j=await r.json();
+      list=(j.results||[]).map(c=>({lat:c.latitude,lon:c.longitude,tz:c.timezone||null,
+        label:`${c.name}${c.admin1?', '+c.admin1:''}${c.country?', '+c.country:''}`}));
+    }
+    if(!list.length){st.textContent='Aucun lieu trouvé : vérifiez l\'orthographe ou le code postal.';PLACE=null;return}
+    PLACES=list;
+    sel.innerHTML=list.map((p,i)=>`<option value="${i}">${esc(p.label)}</option>`).join('');
+    sel.style.display=list.length>1?'inline-block':'none';
+    sel.value='0';pickPlace();
+  }catch(e){
+    offlineFallback(city,'recherche en ligne indisponible');
+  }
+}
+function astro(){
+  const b=document.getElementById('birth').value;
+  if(!b){msg.textContent="Veuillez saisir votre date de naissance.";return}
+  msg.textContent='';table.innerHTML='';synth.style.display='none';prof.style.display='none';document.getElementById('cal').style.display='none';
+  const [y,mo,d]=b.split('-').map(Number);
+  const tval=document.getElementById('btime').value;
+  const hasTime=!!tval;
+  const [hh,mm]=hasTime?tval.split(':').map(Number):[12,0];
+  const latRaw=document.getElementById('lat').value.trim(),lonRaw=document.getElementById('lon').value.trim();
+  const lat=parseCoord(latRaw,true),lon=parseCoord(lonRaw,false);
+  if((latRaw&&isNaN(lat))||(lonRaw&&isNaN(lon))||(!!latRaw!==!!lonRaw)){
+    msg.textContent="Coordonnées invalides ou incomplètes : renseignez les deux (ex. 43.837 et 4.36, ou 43°50′N et 4°21′E ; latitude entre -90 et 90, longitude entre -180 et 180).";return}
+  const hasPlace=!isNaN(lat)&&!isNaN(lon);
+  let tz=parseFloat(document.getElementById('tz').value),tzNote='saisi';
+  if(isNaN(tz)){
+    if(PLACE&&PLACE.tz){tz=tzOffset(PLACE.tz,y,mo,d,hh,mm);tzNote='fuseau '+PLACE.tz}
+    else if(hasPlace&&lat>=41&&lat<=51.5&&lon>=-5.5&&lon<=9.8){tz=tzOffset('Europe/Paris',y,mo,d,hh,mm);tzNote='France métropolitaine, heure légale automatique'}
+    else if(hasPlace){tz=Math.round(lon/15);tzNote='estimé d\'après la longitude ; saisissez le décalage exact si vous le connaissez'}
+    else{tz=1;tzNote='par défaut'}
+  }
+  const name=esc(document.getElementById('name').value.trim());
+  const jb=toJD(Date.UTC(y,mo-1,d,hh-tz,mm));
+  const nat=skyAt(jb);
+  let asc=null;
+  if(hasTime&&hasPlace){asc=ascendant(jb,lat,lon);nat.asc=asc;nat.mc=midheaven(jb,lon);nat.dsc=mod(asc+180);nat.ic=mod(nat.mc+180)}
+  const tdate=document.getElementById('tdate').value;
+  const [ty,tm,td]=tdate?tdate.split('-').map(Number):(()=>{const n=new Date();return[n.getFullYear(),n.getMonth()+1,n.getDate()]})();
+  const jt=toJD(Date.UTC(ty,tm-1,td,12));
+  const sky=skyAt(jt);
+  const house=l=>asc===null?'':((sg(l)-sg(asc)+12)%12)+1;
+  const dateFr=new Date(Date.UTC(ty,tm-1,td,12)).toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'});
+
+  let h=`<div class="noprint"><button onclick="savePDF()">📄 Télécharger en PDF</button></div><h2>Thème astral${name?' de '+name:''}</h2>`;
+  if(hasPlace&&hasTime)h+=`<p><small>${PLACE?esc(PLACE.label)+' · ':''}décalage UTC${tz>=0?'+':''}${tz} (${tzNote})</small></p>`;
+  const sS=sg(nat.soleil),sL=sg(nat.lune);
+  h+=`<p><b>Soleil en ${SIGNES[sS]}</b>${asc!==null?' (maison '+house(nat.soleil)+')':''} : vous êtes ${SIGN_TXT[sS][0]}.${asc!==null?' Il éclaire '+HOUSE_TXT[house(nat.soleil)-1]+'.':''}</p>`;
+  h+=`<p><b>Lune en ${SIGNES[sL]}</b>${asc!==null?' (maison '+house(nat.lune)+')':''} : ${SIGN_TXT[sL][1]}${asc!==null?' Vos besoins affectifs se jouent surtout dans '+HOUSE_TXT[house(nat.lune)-1]+'.':''}${hasTime?'':' <small>(sans heure de naissance, la Lune est approximative)</small>'}</p>`;
+  if(asc!==null){
+    const sd=sg(nat.dsc),sm=sg(nat.mc);
+    h+=`<p><b>Ascendant ${SIGNES[sg(asc)]}</b> (${fmt(asc)}) : vous paraissez ${SIGN_TXT[sg(asc)][2]}.</p>`;
+    h+=`<p><b>Descendant ${SIGNES[sd]}</b> (${fmt(nat.dsc)}) : vous attirez ou recherchez des partenaires ${DSC_TXT[sd]}.</p>`;
+    h+=`<p><b>Milieu du Ciel ${SIGNES[sm]}</b> (${fmt(nat.mc)}) : votre vocation s'oriente vers ${MC_TXT[sm]}.</p>`;
+  }
+  else h+=`<p><small>Ajoutez l'heure et le lieu de naissance pour calculer l'ascendant et les maisons.</small></p>`;
+  { const nn=sg(nat.noeud),ns=sg(nat.noeudS);
+    h+=`<p><b>Nœud nord en ${SIGNES[nn]}</b>${asc!==null?' (maison '+house(nat.noeud)+')':''} : votre évolution passe par ${NODE_TXT[nn]}. <b>Nœud sud en ${SIGNES[ns]}</b> : ${NODE_TXT[ns]} vous sont familiers ; ne vous y enfermez pas. <small>(nœud moyen)</small></p>`; }
+  h+=`<table><tr><th>Astre</th><th>Position natale</th>${asc!==null?'<th>Maison</th>':''}</tr>`;
+  const rowsN=[...ALLB,...(asc!==null?['asc','dsc','mc','ic']:[])];
+  rowsN.forEach(p=>{h+=`<tr><td>${PNAME[p]}${!['asc','dsc','mc','ic'].includes(p)&&retro(p,jb)?' ℞':''}</td><td>${fmt(nat[p])}</td>${asc!==null?`<td>${house(nat[p])}</td>`:''}</tr>`});
+  h+=`</table>`;
+  h+=natalDetail(nat,asc,house,jb);
+
+  h+=`<h2>Ciel du ${dateFr}</h2><table><tr><th>Astre</th><th>Position</th></tr>`;
+  ALLB.forEach(p=>{h+=`<tr><td>${PNAME[p]}${retro(p,jt)?' ℞':''}</td><td>${fmt(sky[p])}</td></tr>`});
+  h+=`</table><small>℞ = rétrograde</small>`;
+
+  const natPts=["soleil","lune","mercure","venus","mars","jupiter","saturne","uranus","neptune","pluton","noeud",...(asc!==null?['asc','mc']:[])];
+  const SK=[];for(let i=-60;i<=90;i++)SK.push(skyAt(jt+i));
+  const baseMs=Date.UTC(ty,tm-1,td,12);
+  const fmtD=i=>new Date(baseMs+i*864e5).toLocaleDateString('fr-FR',{day:'numeric',month:'short',timeZone:'UTC'});
+  const fmtL=i=>new Date(baseMs+i*864e5).toLocaleDateString('fr-FR',{weekday:'short',day:'numeric',month:'long',timeZone:'UTC'});
+  const orbAt=(T,N,A,i)=>aspOrb(SK[i+60][T],nat[N],A.a);
+  const win=x=>{
+    if(x.T==='lune')return "aujourd'hui";
+    let lo=0,hi=0;
+    while(lo>-60&&orbAt(x.T,x.N,x.A,lo-1)<=ORB[x.T])lo--;
+    while(hi<90&&orbAt(x.T,x.N,x.A,hi+1)<=ORB[x.T])hi++;
+    if(lo===-60&&hi===90)return 'pendant plusieurs mois';
+    if(lo===-60)return "jusqu'au "+fmtD(hi);
+    if(hi===90)return 'à partir du '+fmtD(lo)+', pour plusieurs mois';
+    return 'du '+fmtD(lo)+' au '+fmtD(hi);
+  };
+  const active=[];
+  ["lune",...TRANSITERS].forEach(T=>natPts.forEach(N=>ASP.forEach(A=>{
+    const o=aspOrb(sky[T],nat[N],A.a);
+    if(o<=ORB[T])active.push({T,N,A,o,sc:WT[T]*WN[N]/(0.5+o)});
+  })));
+  active.sort((a,b)=>b.sc-a.sc);
+  const top=active.slice(0,10);
+  h+=`<h2>Interférences avec le ciel du jour</h2>`;
+  if(!top.length)h+=`<p>Aucun transit marquant : période calme, idéale pour avancer à votre rythme.</p>`;
+  top.forEach(x=>{
+    const inten=x.o<1?'très forte':x.o<2?'forte':'modérée';
+    h+=`<p><b>${PNAME[x.T]} en ${x.A.n} à votre ${NAT(x.N)}</b> <small>(${inten} · ${win(x)})</small><br>Domaine : ${DOMAIN[x.N]}. ${TRANSIT_TXT[x.T][x.A.k]}</p>`;
+  });
+  const nh=active.filter(x=>x.A.k==='h'||x.A.k==='c').length,nt=active.filter(x=>x.A.k==='t').length;
+  h+=`<p><i>${nh>nt?"Tendance générale : plutôt porteuse et fluide.":nt>nh?"Tendance générale : période exigeante qui demande patience et adaptation.":"Tendance générale : équilibrée, entre élan et défis."}</i></p>`;
+
+  const events=[];
+  const angles=[];ASP.forEach(A=>{angles.push({A,s:A.a});if(A.a!==0&&A.a!==180)angles.push({A,s:-A.a})});
+  TRANSITERS.forEach(T=>natPts.forEach(N=>angles.forEach(g=>{
+    let prev=null;
+    for(let i=0;i<=30;i++){
+      const s=mod(SK[i+60][T]-nat[N]-g.s+180)-180;
+      if(prev!==null&&prev*s<=0&&Math.abs(prev)+Math.abs(s)<15&&prev!==s){
+        const fr=Math.abs(prev)/(Math.abs(prev)+Math.abs(s));
+        events.push({T,N,A:g.A,day:i-1+fr,sc:WT[T]*WN[N]});
+      }
+      prev=s;
+    }
+  })));
+  events.sort((a,b)=>b.sc-a.sc||a.day-b.day);
+  const keyEv=events.slice(0,10).sort((a,b)=>a.day-b.day);
+  h+=`<h2>Dates clés des 30 prochains jours</h2>`;
+  if(!keyEv.length)h+=`<p>Pas d'aspect exact majeur sur cette période.</p>`;
+  keyEv.forEach(e=>{
+    h+=`<p><b>${fmtL(e.day)}</b> : ${PNAME[e.T]} ${e.A.n} ${NAT(e.N)}. ${TRANSIT_TXT[e.T][e.A.k]}</p>`;
+  });
+
+  h+=`<h2>Ce qui peut vous arriver</h2>`;
+  const grp={};
+  top.filter(x=>x.T!=='lune').forEach(x=>{(grp[DGROUP[x.N]]=grp[DGROUP[x.N]]||[]).push(x)});
+  const gk=Object.keys(grp);
+  if(!gk.length)h+=`<p>Pas de grande tendance de fond en ce moment : le quotidien suit son cours, et vos initiatives personnelles pèsent plus que le ciel.</p>`;
+  gk.forEach(k=>{
+    h+=`<p><b>${k}</b><br>`+grp[k].map(x=>`${PNAME[x.T]} ${x.A.n} ${NAT(x.N)} (${win(x)}) : ${TRANSIT_TXT[x.T][x.A.k]}`).join('<br>')+'</p>';
+  });
+  const lunes=top.filter(x=>x.T==='lune');
+  if(lunes.length)h+=`<p><b>Aujourd'hui</b><br>`+lunes.slice(0,2).map(x=>`Lune ${x.A.n} ${NAT(x.N)} : ${LUNE_TXT[x.A.k]}`).join('<br>')+`</p>`;
+  const isFav=e=>e.A.k==='h'||(e.A.k==='c'&&['soleil','venus','jupiter','mercure'].includes(e.T));
+  const bySc=events.slice().sort((a,b)=>b.sc-a.sc);
+  const fav=bySc.filter(isFav).slice(0,4).sort((a,b)=>a.day-b.day),vig=bySc.filter(e=>!isFav(e)).slice(0,4).sort((a,b)=>a.day-b.day);
+  if(fav.length)h+=`<p><b>Jours plutôt favorables</b><br>`+fav.map(e=>`${fmtL(e.day)} : ${PNAME[e.T]} ${e.A.n} ${NAT(e.N)}`).join('<br>')+`</p>`;
+  if(vig.length)h+=`<p><b>Jours de vigilance</b><br>`+vig.map(e=>`${fmtL(e.day)} : ${PNAME[e.T]} ${e.A.n} ${NAT(e.N)}`).join('<br>')+`</p>`;
+  h+=numerologyHTML(b,document.getElementById('name').value,{y:ty,m:tm,d:td},true);
+  h+=`<p><small>Positions calculées hors ligne par une méthode simplifiée (précision d'environ 1° pour les planètes, un peu moins pour la Lune ; nœuds lunaires moyens). L'astrologie relève du divertissement et de la réflexion personnelle : ces tendances décrivent des climats possibles, pas des événements certains, et ne remplacent pas un avis médical, juridique ou financier.</small></p>`;
+  const el=document.getElementById('astro');el.innerHTML=h;el.style.display='block';
+  el.scrollIntoView({behavior:'smooth'});
+}
+
+const NUM={
+ 1:{k:"l'indépendance et l'initiative",f:"Vous avez du leadership, du courage et le goût d'ouvrir de nouvelles voies.",d:"Apprendre à coopérer sans vous imposer, et à demander de l'aide.",c:"Lancez vos projets vous-même, mais écoutez l'avis des autres avant de trancher.",s:"Vous aspirez à l'autonomie et à réaliser quelque chose qui vous ressemble.",p:"Vous paraissez déterminé(e), direct(e) et sûr(e) de vous."},
+ 2:{k:"la coopération et la sensibilité",f:"Vous savez écouter, apaiser et créer des liens durables.",d:"Ne pas vous effacer ni dépendre de l'approbation des autres.",c:"Exprimez vos besoins avec douceur : la patience est votre alliée.",s:"Vous désirez l'harmonie, la complicité et un climat de confiance.",p:"Vous paraissez doux(ce), diplomate et accessible."},
+ 3:{k:"la créativité et l'expression",f:"Vous communiquez avec aisance, humour et imagination.",d:"Éviter de vous disperser ou de masquer vos inquiétudes derrière la légèreté.",c:"Donnez une forme à vos idées : écrire, parler, créer régulièrement.",s:"Vous désirez vous exprimer, partager de la joie et être entendu(e).",p:"Vous paraissez enjoué(e), chaleureux(se) et sociable."},
+ 4:{k:"la structure et la persévérance",f:"Vous êtes fiable, méthodique et capable de bâtir dans la durée.",d:"Assouplir votre rigidité et accepter l'imprévu.",c:"Avancez par étapes concrètes et ménagez-vous des temps de repos.",s:"Vous désirez la sécurité, la stabilité et le travail bien fait.",p:"Vous paraissez sérieux(se), posé(e) et digne de confiance."},
+ 5:{k:"la liberté et le changement",f:"Vous vous adaptez vite, aimez l'aventure et saisissez les occasions.",d:"Savoir vous engager sans vous disperser ni fuir la routine.",c:"Cherchez la variété dans un cadre qui vous donne de la continuité.",s:"Vous désirez la liberté, l'expérience et le mouvement.",p:"Vous paraissez curieux(se), dynamique et magnétique."},
+ 6:{k:"l'amour et la responsabilité",f:"Vous prenez soin des autres, avec le sens de la famille et de l'harmonie.",d:"Ne pas tout porter sur vos épaules, ni vouloir contrôler par le soin.",c:"Prenez soin de vous autant que des autres, et posez des limites.",s:"Vous désirez un foyer harmonieux et des liens affectifs sincères.",p:"Vous paraissez bienveillant(e), rassurant(e) et fiable."},
+ 7:{k:"l'analyse et la quête de sens",f:"Vous avez l'esprit fin, intuitif et attiré par la connaissance.",d:"Sortir de l'isolement et accorder votre confiance plus facilement.",c:"Gardez du temps pour le silence, puis partagez ce que vous découvrez.",s:"Vous désirez comprendre, approfondir et vivre en accord avec vos convictions.",p:"Vous paraissez réservé(e), mystérieux(se) et réfléchi(e)."},
+ 8:{k:"l'ambition et la réalisation",f:"Vous avez le sens de l'organisation, de l'autorité et des affaires.",d:"Équilibrer pouvoir, argent et valeurs humaines.",c:"Visez grand, mais définissez ce que la réussite signifie pour vous.",s:"Vous désirez réussir, être reconnu(e) et avoir une influence concrète.",p:"Vous paraissez puissant(e), compétent(e) et déterminé(e)."},
+ 9:{k:"la générosité et l'achèvement",f:"Vous avez de la compassion, une vision large et le sens du don.",d:"Apprendre à lâcher le passé et à poser des limites.",c:"Terminez ce qui doit l'être pour faire de la place au nouveau.",s:"Vous désirez servir un idéal et contribuer à plus grand que vous.",p:"Vous paraissez humaniste, bienveillant(e) et inspirant(e)."},
+ 11:{k:"l'intuition et l'inspiration",f:"Vous êtes très intuitif(ve) et capable d'inspirer les autres.",d:"Gérer la nervosité et une grande sensibilité.",c:"Ancrez votre intuition par des routines stables et du repos.",s:"Vous désirez éveiller, guider et trouver un sens spirituel.",p:"Vous paraissez lumineux(se), sensible et singulier(ère)."},
+ 22:{k:"la construction à grande échelle",f:"Vous alliez vision et sens pratique pour concrétiser de grands projets.",d:"Ne pas vous laisser écraser par la pression ou la peur de décevoir.",c:"Découpez votre grand projet en étapes réalistes.",s:"Vous désirez bâtir quelque chose de durable qui serve le collectif.",p:"Vous paraissez solide, ambitieux(se) et visionnaire."},
+ 33:{k:"le dévouement et la guidance",f:"Vous portez un grand élan de bienveillance et de transmission.",d:"Ne pas vous sacrifier ni porter les peines des autres.",c:"Donnez à partir de votre équilibre, pas de votre épuisement.",s:"Vous désirez soulager, enseigner et faire grandir les autres.",p:"Vous paraissez doux(ce), chaleureux(se) et rassurant(e)."}
+};
+const PY_TXT={1:"Année de nouveau départ : lancez des projets, prenez des initiatives, posez de nouvelles bases.",2:"Année de patience et de relations : coopération, écoute et maturation des projets.",3:"Année d'expression et de sociabilité : créativité, rencontres et plaisir de communiquer.",4:"Année de construction : travail, organisation, finances et fondations solides.",5:"Année de changement : mouvement, voyages, libertés nouvelles et imprévus.",6:"Année de foyer et de responsabilités : famille, couple, engagements et soin des proches.",7:"Année d'introspection : repos, études, retour sur soi et quête de sens.",8:"Année de réalisation : carrière, argent, pouvoir d'action et récoltes concrètes.",9:"Année de bilan et d'achèvement : tourner des pages, lâcher prise, préparer un nouveau cycle."};
+const PTHEME={1:"l'initiative",2:"la coopération et l'écoute",3:"l'expression et la joie",4:"l'organisation et le travail",5:"le mouvement et le changement",6:"les proches et les responsabilités",7:"la réflexion et le repos",8:"l'action concrète et l'argent",9:"la clôture et la générosité"};
+const KARMA={13:"Dette 13 : transformer la tentation de l'effort évité en travail régulier et persévérant.",14:"Dette 14 : apprendre la modération face aux excès et aux envies de tout changer.",16:"Dette 16 : apprendre l'humilité ; ce qui s'effondre peut se rebâtir sur des bases plus vraies.",19:"Dette 19 : apprendre à accepter l'aide des autres plutôt que de tout porter seul(e)."};
+const redN=n=>{while(n>9&&![11,22,33].includes(n))n=String(n).split('').reduce((s,c)=>s+ +c,0);return n};
+const red1=n=>{while(n>9)n=String(n).split('').reduce((s,c)=>s+ +c,0);return n};
+const LV={A:1,J:1,S:1,B:2,K:2,T:2,C:3,L:3,U:3,D:4,M:4,V:4,E:5,N:5,W:5,F:6,O:6,X:6,G:7,P:7,Y:7,H:8,Q:8,Z:8,I:9,R:9};
+function nameNums(s){
+  const L=String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toUpperCase().replace(/[^A-Z]/g,'');
+  if(!L)return null;
+  let all=0,v=0,c=0;
+  for(const ch of L){const x=LV[ch];all+=x;if('AEIOU'.includes(ch))v+=x;else c+=x}
+  return{exp:redN(all),soul:v?redN(v):null,pers:c?redN(c):null};
+}
+function persNums(mo,d,ref){const py=red1(red1(d)+red1(mo)+red1(ref.y));const pm=red1(py+red1(ref.m));return{py,pm,pd:red1(pm+red1(ref.d))}}
+function numerologyHTML(b,nameRaw,ref,brief){
+  const [y,mo,d]=b.split('-').map(Number);
+  const lp=lifePath(y,mo,d),P=persNums(mo,d,ref),N=NUM[lp];
+  let h=`<h2>Numérologie</h2>`;
+  h+=`<p><b>Chemin de vie ${lp}</b> : ${lpText[lp]}${brief?'':`<br><b>Forces</b> : ${N.f}<br><b>Défi</b> : ${N.d}<br><b>Conseil</b> : ${N.c}`}</p>`;
+  if(!brief){
+    const bd=redN(d),att=redN(d+mo),nn=nameNums(nameRaw);
+    h+=`<table><tr><th>Nombre</th><th>Valeur</th><th>Signification</th></tr>`;
+    h+=`<tr><td>Jour de naissance</td><td>${bd}</td><td>Votre don naturel : ${NUM[bd].f}</td></tr>`;
+    h+=`<tr><td>Attitude (jour + mois)</td><td>${att}</td><td>Votre première réaction face aux événements : ${NUM[att].k}.</td></tr>`;
+    if(nn){
+      h+=`<tr><td>Expression (nom complet)</td><td>${nn.exp}</td><td>Vos talents et votre mission : ${NUM[nn.exp].f}</td></tr>`;
+      if(nn.soul)h+=`<tr><td>Élan intérieur (voyelles)</td><td>${nn.soul}</td><td>${NUM[nn.soul].s}</td></tr>`;
+      if(nn.pers)h+=`<tr><td>Image (consonnes)</td><td>${nn.pers}</td><td>${NUM[nn.pers].p}</td></tr>`;
+    }
+    h+=`</table>`;
+    if(!nn)h+=`<p><small>Saisissez votre nom complet de naissance (champ « Prénom / nom complet ») pour obtenir les nombres d'expression, d'élan intérieur et d'image.</small></p>`;
+    else h+=`<p><small>Calcul pythagoricien, accents ignorés, Y compté comme consonne. Les résultats complets demandent tous les prénoms et le nom de naissance.</small></p>`;
+    const S=redN(y)+redN(mo)+redN(d),T=[...(String(y)+String(mo)+String(d))].reduce((s,c)=>s+ +c,0);
+    const debts=[...new Set([S,d,T].filter(v=>KARMA[v]))];
+    if(debts.length)h+=`<p><b>Dette karmique possible</b> <small>(lecture indicative)</small><br>${debts.map(v=>KARMA[v]).join('<br>')}</p>`;
+  }
+  const dateFr=new Date(Date.UTC(ref.y,ref.m-1,ref.d,12)).toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'});
+  h+=`<p><b>Année personnelle ${P.py}</b> (${ref.y}) : ${PY_TXT[P.py]}<br><b>Mois personnel ${P.pm}</b> : le mois met l'accent sur ${PTHEME[P.pm]}.<br><b>Jour personnel ${P.pd}</b> (${dateFr}) : la journée met l'accent sur ${PTHEME[P.pd]}.</p>`;
+  if(!brief){
+    const nxt=red1(red1(d)+red1(mo)+red1(ref.y+1));
+    h+=`<table><tr><th>Mois (${ref.y})</th><th>N°</th><th>Thème</th></tr>`;
+    for(let m=1;m<=12;m++){
+      const pm=red1(P.py+red1(m)),nm=new Date(Date.UTC(ref.y,m-1,1)).toLocaleDateString('fr-FR',{month:'long',timeZone:'UTC'});
+      h+=`<tr${m===ref.m?' class="hl"':''}><td>${nm}</td><td>${pm}</td><td>${PTHEME[pm]}</td></tr>`;
+    }
+    h+=`</table><p><b>Année suivante (${ref.y+1}) : année personnelle ${nxt}.</b> ${PY_TXT[nxt]}</p>`;
+    h+=`<p><small>La numérologie est une pratique symbolique de divertissement et de réflexion, sans validation scientifique. L'année personnelle est calculée sur l'année civile.</small></p>`;
+  }
+  return h;
+}
+function numero(){
+  const b=document.getElementById('birth').value;
+  if(!b){msg.textContent="Veuillez saisir votre date de naissance.";return}
+  msg.textContent='';table.innerHTML='';synth.style.display='none';prof.style.display='none';document.getElementById('cal').style.display='none';
+  const tdate=document.getElementById('tdate').value,n=new Date();
+  const [ty,tm,td]=tdate?tdate.split('-').map(Number):[n.getFullYear(),n.getMonth()+1,n.getDate()];
+  const name=esc(document.getElementById('name').value.trim());
+  const el=document.getElementById('astro');
+  el.innerHTML=`<div class="noprint"><button onclick="savePDF()">📄 Télécharger en PDF</button></div><h1 style="font-size:1.3rem;margin:0">${name?name:'Votre profil'}</h1>`+numerologyHTML(b,document.getElementById('name').value,{y:ty,m:tm,d:td},false);
+  el.style.display='block';el.scrollIntoView({behavior:'smooth'});
+}
+
+const GL={soleil:"☉",lune:"☽",mercure:"☿",venus:"♀",mars:"♂",jupiter:"♃",saturne:"♄",uranus:"♅",neptune:"♆",pluton:"♇",noeud:"☊",asc:"↗",dsc:"↙",mc:"⬆"};
+const AB={soleil:"Sol",lune:"Lun",mercure:"Mer",venus:"Vén",mars:"Mar",jupiter:"Jup",saturne:"Sat",uranus:"Ura",neptune:"Nep",pluton:"Plu",noeud:"Nœ"};
+const PDEF={
+ soleil:"Le Soleil représente votre identité profonde, votre vitalité et ce qui vous fait briller. C'est le cœur du thème : ce que vous êtes appelé(e) à devenir.",
+ lune:"La Lune représente vos émotions, vos besoins de sécurité, vos habitudes et votre rapport au foyer. Elle décrit ce qui vous apaise et la façon dont vous réagissez instinctivement.",
+ mercure:"Mercure gouverne la pensée, la communication, l'apprentissage et la manière dont vous traitez l'information, parlez et échangez.",
+ venus:"Vénus symbolise l'amour, l'attirance, les valeurs, le goût du beau et la relation à l'argent. Elle dit comment vous aimez et ce que vous trouvez précieux.",
+ mars:"Mars représente l'énergie, le désir, le courage, l'action et la manière de réagir face aux obstacles et aux conflits.",
+ jupiter:"Jupiter représente la croissance, la chance, la confiance, les croyances et la quête de sens. Il montre où vous pouvez vous développer.",
+ saturne:"Saturne symbolise la structure, la discipline, les limites, le temps et les responsabilités. Il montre où vous devez apprendre et durer, souvent par l'effort.",
+ uranus:"Uranus représente l'indépendance, l'originalité, les ruptures et les éveils soudains. Il montre où vous refusez le conformisme.",
+ neptune:"Neptune représente l'imagination, l'intuition, les idéaux et la sensibilité spirituelle, mais aussi la confusion et les illusions.",
+ pluton:"Pluton représente les transformations profondes, le pouvoir, les crises et les renaissances. Il agit lentement et sur plusieurs générations.",
+ noeud:"Les nœuds lunaires indiquent un axe d'évolution : le nœud nord est la direction de croissance à cultiver, le nœud sud ce qui est déjà acquis et familier.",
+ asc:"L'ascendant est le signe qui se levait à l'horizon est à votre naissance : votre style, votre manière d'entrer en contact et vos premiers réflexes.",
+ dsc:"Le descendant est l'opposé de l'ascendant : ce que vous cherchez chez l'autre et la façon dont vous vivez les relations proches.",
+ mc:"Le Milieu du Ciel est le point le plus haut du thème : votre vocation, votre statut et ce que vous montrez au monde."
+};
+const PRACT={
+ soleil:"Cherchez les activités qui vous donnent le sentiment d'être pleinement vous-même et assumez-les.",
+ lune:"Repérez ce qui vous sécurise émotionnellement et respectez ce besoin sans culpabiliser.",
+ mercure:"Choisissez le mode d'expression (écrit, oral, visuel) qui correspond à votre façon de penser.",
+ venus:"Identifiez ce que vous aimez vraiment et ce que vous valorisez : ne vous contentez pas de moins en amour.",
+ mars:"Trouvez des exutoires physiques ou des défis concrets pour canaliser votre énergie plutôt que de la refouler.",
+ jupiter:"Osez la confiance et l'apprentissage : c'est là que votre chance se construit.",
+ saturne:"Voyez vos limites comme des maîtres : la patience et la régularité vous donneront une vraie solidité.",
+ uranus:"Accordez-vous des espaces de liberté ; les changements soudains sont des invitations à vous renouveler.",
+ neptune:"Nourrissez l'imagination et la compassion, mais vérifiez les faits pour ne pas vous perdre dans les illusions.",
+ pluton:"Accueillez les crises comme des passages de renaissance et lâchez le contrôle sur ce qui doit finir.",
+ noeud:"Faites de petits pas vers le nœud nord, et ne revenez au nœud sud que pour y puiser des forces."
+};
+const STYLE=["de façon directe, rapide et spontanée","de façon posée, concrète et persévérante","de façon vive, curieuse et variée","de façon sensible, protectrice et intuitive","de façon fière, généreuse et expressive","de façon précise, pratique et attentive aux détails","de façon diplomate, harmonieuse et tournée vers l'autre","de façon intense, profonde et passionnée","de façon enthousiaste, ouverte et optimiste","de façon sérieuse, disciplinée et ambitieuse","de façon originale, indépendante et détachée","de façon douce, intuitive et réceptive"];
+const HOUSE_ADV=["Vous vous affirmez en étant vous-même : l'image que vous renvoyez et votre manière d'aborder la vie comptent beaucoup.","Vous construisez votre sécurité par vos ressources, vos talents et vos valeurs ; l'argent et l'estime de soi sont des enjeux.","Vous vous exprimez par les échanges, l'apprentissage, la fratrie et l'entourage proche ; les déplacements courts comptent.","Votre équilibre passe par le foyer, la famille et vos racines ; le besoin d'un lieu sûr est fort.","Vous vous épanouissez par la création, le jeu, les amours et les enfants ; vous avez besoin de plaisir et de reconnaissance.","Vous vous réalisez par le travail du quotidien, le service, la santé et les routines ; la méthode est votre alliée.","Vous vous découvrez à travers le couple, les associés et les partenaires ; la relation à l'autre est un miroir.","Vous êtes concerné(e) par les transformations, l'intimité, les héritages et les ressources partagées ; les crises font grandir.","Vous avancez par les voyages, les études, la philosophie et l'ouverture ; vous cherchez un sens plus large.","Vous vous investissez dans la carrière, l'ambition et la place dans la société ; votre réussite publique compte.","Vous vous réalisez par les amitiés, les groupes, les projets collectifs et les idéaux ; vos réseaux sont essentiels.","Vous avez une riche vie intérieure : repos, retraite, spiritualité, ce qui est caché ; la solitude vous régénère."];
+const EL_TXT={feu:"Dominante Feu : énergie, enthousiasme et élan ; vous avez besoin d'agir et d'inspirer.",terre:"Dominante Terre : sens pratique, patience et besoin de concret ; vous aimez voir des résultats.",air:"Dominante Air : mental vif, goût des échanges et des idées ; vous avez besoin de communiquer.",eau:"Dominante Eau : sensibilité, intuition et profondeur émotionnelle ; vous ressentez avant de comprendre."};
+const MOD_TXT=["Dominante cardinale : vous aimez lancer, initier et prendre la tête.","Dominante fixe : vous êtes persévérant(e), loyal(e) et parfois têtu(e).","Dominante mutable : vous vous adaptez, vous évoluez et vous aimez la variété."];
+const ASP_PAIR={c:"ces deux domaines fonctionnent ensemble et se renforcent, et ils sont intimement liés chez vous.",h:"ces deux domaines se soutiennent naturellement, ce qui donne un talent facile à utiliser.",t:"ces deux domaines tirent dans deux directions, ce qui crée une tension féconde qui demande d'apprendre à les concilier."};
+const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
+function natalDetail(nat,asc,house,jb){
+  let h='<h2>Chaque astre en détail</h2>';
+  if(asc===null)h+='<p><small>Sans heure ni lieu de naissance, les maisons ne sont pas calculées : seules la définition et la lecture par signe sont proposées.</small></p>';
+  ["soleil","lune","mercure","venus","mars","jupiter","saturne","uranus","neptune","pluton","noeud"].forEach(p=>{
+    const l=nat[p],s=sg(l),hs=asc!==null?house(l):null,r=retro(p,jb);
+    h+=`<div class="pl"><h3>${GL[p]} ${PNAME[p]} en ${SIGNES[s]} · ${fmt(l)}${hs?' · maison '+hs:''}${r?' · ℞':''}</h3>`;
+    h+=`<p><b>Ce que c'est</b> : ${PDEF[p]}</p>`;
+    if(p==='noeud'){
+      const o=sg(nat.noeudS);
+      h+=`<p><b>En ${SIGNES[s]}</b> : votre évolution passe par ${NODE_TXT[s]}. Le nœud sud en ${SIGNES[o]} représente ${NODE_TXT[o]}, qui vous sont familiers : ne vous y enfermez pas.</p>`;
+    }else h+=`<p><b>En ${SIGNES[s]}</b> : vous vivez ${DOMAIN[p]} ${STYLE[s]}.</p>`;
+    if(hs)h+=`<p><b>En maison ${hs}</b> : dans cette maison, vous vivez ${DOMAIN[p]} surtout autour de ${HOUSE_TXT[hs-1]}. ${HOUSE_ADV[hs-1]}</p>`;
+    if(r)h+=`<p><b>Rétrograde ℞</b> : cette énergie est plus intérieure et réfléchie ; elle se développe avec du recul et mûrit avec le temps.</p>`;
+    h+=`<p><b>Pour vous</b> : ${PRACT[p]}</p></div>`;
+  });
+  if(asc!==null){
+    const sa=sg(asc),sd=sg(nat.dsc),sm=sg(nat.mc);
+    h+=`<div class="pl"><h3>${GL.asc} Ascendant en ${SIGNES[sa]} · ${fmt(asc)}</h3><p><b>Ce que c'est</b> : ${PDEF.asc}</p><p><b>En ${SIGNES[sa]}</b> : vous paraissez ${SIGN_TXT[sa][2]}, et vous abordez la vie ${STYLE[sa]}.</p></div>`;
+    h+=`<div class="pl"><h3>${GL.dsc} Descendant en ${SIGNES[sd]} · ${fmt(nat.dsc)}</h3><p><b>Ce que c'est</b> : ${PDEF.dsc}</p><p><b>En ${SIGNES[sd]}</b> : vous attirez ou recherchez des partenaires ${DSC_TXT[sd]}.</p></div>`;
+    h+=`<div class="pl"><h3>${GL.mc} Milieu du Ciel en ${SIGNES[sm]} · ${fmt(nat.mc)}</h3><p><b>Ce que c'est</b> : ${PDEF.mc}</p><p><b>En ${SIGNES[sm]}</b> : votre vocation s'oriente vers ${MC_TXT[sm]}.</p></div>`;
+  }
+  // équilibre
+  const body=["soleil","lune","mercure","venus","mars","jupiter","saturne","uranus","neptune","pluton"];
+  const el={feu:0,terre:0,air:0,eau:0},mo=[0,0,0],ELN=["feu","terre","air","eau"];
+  body.forEach(p=>{const s=sg(nat[p]);el[ELN[s%4]]++;mo[s%3]++});
+  const de=ELN.slice().sort((a,b)=>el[b]-el[a])[0],dm=[0,1,2].sort((a,b)=>mo[b]-mo[a])[0];
+  h+=`<h2>Équilibre du thème</h2><p>Feu ${el.feu} · Terre ${el.terre} · Air ${el.air} · Eau ${el.eau}<br>${EL_TXT[de]}<br>${MOD_TXT[dm]}</p>`;
+  const lack=ELN.filter(x=>el[x]===0);
+  if(lack.length)h+=`<p><small>Élément absent : ${lack.join(', ')}. Cultiver cette qualité demande un effort conscient.</small></p>`;
+  if(asc!==null){
+    const cnt={};body.forEach(p=>{const k=house(nat[p]);(cnt[k]=cnt[k]||[]).push(PNAME[p])});
+    Object.keys(cnt).filter(k=>cnt[k].length>=3).forEach(k=>{h+=`<p><b>Maison ${k} très investie</b> (${cnt[k].join(', ')}) : ${HOUSE_ADV[k-1]}</p>`});
+  }
+  // aspects natals
+  const pts=[...body,...(asc!==null?['asc','mc']:[])],pairs=[];
+  for(let i=0;i<pts.length;i++)for(let j=i+1;j<pts.length;j++){
+    const a=pts[i],b=pts[j];
+    if(['asc','mc'].includes(a)&&['asc','mc'].includes(b))continue;
+    ASP.forEach(A=>{
+      const lum=['soleil','lune'].includes(a)||['soleil','lune'].includes(b);
+      const lim=(lum?7:5)-(A.a===60?1.5:0),o=aspOrb(nat[a],nat[b],A.a);
+      if(o<=lim)pairs.push({a,b,A,o,sc:(lum?2:1)*(['asc','mc'].includes(a)||['asc','mc'].includes(b)?1.5:1)/(0.5+o)});
+    });
+  }
+  pairs.sort((x,y)=>y.sc-x.sc);
+  h+=`<h2>Aspects de naissance</h2>`;
+  if(!pairs.length)h+=`<p>Aucun aspect majeur serré.</p>`;
+  pairs.slice(0,10).forEach(x=>{h+=`<p><b>${PNAME[x.a]} ${x.A.n} ${PNAME[x.b]}</b> <small>(orbe ${x.o.toFixed(1)}°)</small><br>${cap(DOMAIN[x.a])} d'un côté, ${DOMAIN[x.b]} de l'autre : ${ASP_PAIR[x.A.k]}</p>`});
+  return h;
+}
+const table=document.getElementById('table'),msg=document.getElementById('msg'),
+      prof=document.getElementById('profile'),synth=document.getElementById('synth');
+
+function draw(type){
+  const b=document.getElementById('birth').value;
+  if(!b){msg.textContent="Veuillez saisir votre date de naissance.";return}
+  msg.textContent='';
+  const [y,mo,d]=b.split('-').map(Number);
+  const name=esc(document.getElementById('name').value.trim());
+  const sign=getSign(mo,d),lp=lifePath(y,mo,d);
+  prof.style.display='block';
+  prof.innerHTML=`<b>${name?name+' – ':''}${sign.n}</b> · Chemin de vie <b>${lp}</b><br>
+    <small>${lpText[lp]}<br>${elText[sign.e]}</small>`;
+
+  const today=new Date().toISOString().slice(0,10);
+  const daily=document.getElementById('daily').checked;
+  const rnd=daily?seedFrom(b+today+type):Math.random;
+  const spread=spreads[type];
+  const picks=weightedPick(deck,spread.length,rnd,lp);
+  const fav=new Set(affinity[lp]||[]);
+
+  table.innerHTML='';synth.style.display='none';document.getElementById('astro').style.display='none';document.getElementById('cal').style.display='none';
+  picks.forEach((c,k)=>{
+    const sp=spread[k];
+    const s=document.createElement('div');s.className='slot';
+    s.innerHTML=`<div class="pos">${sp.p}</div><div class="hint">${sp.h}</div>
+      <div class="card"><div class="inner"><div class="face back"></div>
+      <div class="face front"><div class="ico">${c.i}</div><h3>${fav.has(c.t)?"★ ":""}${c.t}</h3><p>${c.m}</p></div></div></div>
+      <div class="interp">${txt(c,sp.r)}</div>`;
+    const card=s.querySelector('.card');
+    card.onclick=()=>card.classList.toggle('flip');
+    table.appendChild(s);
+    setTimeout(()=>{card.classList.add('flip');s.querySelector('.interp').classList.add('show')},600+k*700);
+  });
+
+  setTimeout(()=>{
+    const first=picks[0],last=picks[picks.length-1];
+    const who=name||"vous";
+    synth.innerHTML=`<h2>Synthèse pour ${who}</h2>
+      <p>En tant que ${sign.n} (${sign.e}) avec un chemin de vie ${lp} : ${lpText[lp]}</p>
+      <p>Ce tirage met en avant <b>${picks.map(c=>c.t).join(', ')}</b>.
+      ${picks.length>1?`Il part de ${first.k} pour aller vers ${last.k}.`:`Le thème du jour est ${first.k}.`}</p>
+      <p>${picks.filter(c=>fav.has(c.t)).length?`Les cartes marquées ★ (${picks.filter(c=>fav.has(c.t)).map(c=>c.t).join(", ")}) résonnent particulièrement avec votre chemin de vie ${lp}.`:`Aucune carte en affinité directe avec votre chemin de vie ${lp} : ce tirage vous invite à sortir de vos habitudes.`}</p>
+      <p>${elText[sign.e]}</p>
+      <p><small>Tirage proposé pour le divertissement et la réflexion personnelle.</small></p>`;
+    synth.style.display='block';
+  },800+spread.length*700);
+}
+
+const MABBR=["Bél","Tau","Gém","Can","Lio","Vie","Bal","Sco","Sag","Cap","Ver","Poi"];
+const MPH=["🌑","🌒","🌓","🌔","🌕","🌖","🌗","🌘"];
+const PHN=["Nouvelle Lune","Premier croissant","Premier quartier","Lune gibbeuse croissante","Pleine Lune","Lune gibbeuse décroissante","Dernier quartier","Dernier croissant"];
+const MOON_DAY=["Journée d'élan et d'impatience : lancez, tranchez, mais surveillez les réactions vives.","Journée posée et sensuelle : le confort, la nourriture et les choses concrètes font du bien.","Journée vive et bavarde : échanges, messages et curiosité ; attention à la dispersion.","Journée sensible et domestique : le foyer, la famille et les émotions passent au premier plan.","Journée chaleureuse et expressive : envie de briller, de créer et d'être reconnu(e).","Journée d'ordre et de service : trier, ranger, soigner les détails et sa santé.","Journée de relations et d'harmonie : rencontres, négociations, esthétique ; évitez l'indécision.","Journée intense et profonde : émotions fortes, vérités à dire, enquêtes et intimité.","Journée optimiste et ouverte : sorties, projets, voyages et idées larges.","Journée sérieuse et efficace : travail, responsabilités et objectifs à long terme.","Journée originale et sociale : amis, projets collectifs, idées nouvelles et besoin de liberté.","Journée douce et rêveuse : intuition, repos, création ; protégez-vous de la fatigue émotionnelle."];
+let CALDATA=null;
+function readBirth(){
+  const b=document.getElementById('birth').value;if(!b)return null;
+  const [y,mo,d]=b.split('-').map(Number);
+  const tval=document.getElementById('btime').value,hasTime=!!tval;
+  const [hh,mm]=hasTime?tval.split(':').map(Number):[12,0];
+  const lat=parseCoord(document.getElementById('lat').value,true),lon=parseCoord(document.getElementById('lon').value,false);
+  const hasPlace=!isNaN(lat)&&!isNaN(lon);
+  let tz=parseFloat(document.getElementById('tz').value);
+  if(isNaN(tz)){
+    if(PLACE&&PLACE.tz)tz=tzOffset(PLACE.tz,y,mo,d,hh,mm);
+    else if(hasPlace&&lat>=41&&lat<=51.5&&lon>=-5.5&&lon<=9.8)tz=tzOffset('Europe/Paris',y,mo,d,hh,mm);
+    else if(hasPlace)tz=Math.round(lon/15);else tz=1;
+  }
+  const jb=toJD(Date.UTC(y,mo-1,d,hh-tz,mm)),nat=skyAt(jb);
+  if(hasTime&&hasPlace){nat.asc=ascendant(jb,lat,lon);nat.mc=midheaven(jb,lon)}
+  return nat;
+}
+
+function savePDF(){
+  const vis=['astro','cal'].find(id=>document.getElementById(id).style.display==='block');
+  if(!vis){msg.textContent="Générez d'abord un thème astral, une numérologie ou un calendrier, puis téléchargez-le en PDF.";return}
+  msg.textContent='';
+  const nm=(document.getElementById('name').value.trim()||'profil').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^\w\-]+/g,'_');
+  const old=document.title;
+  document.title=(vis==='cal'?'Calendrier-astral':'Theme-astral')+'-'+nm+'-'+new Date().toISOString().slice(0,10);
+  const restore=()=>{document.title=old};
+  if(window.addEventListener)window.addEventListener('afterprint',restore,{once:true});
+  document.getElementById('shareMsg').textContent="Dans la fenêtre d'impression, choisissez « Enregistrer au format PDF » (ou « Enregistrer dans Fichiers » sur téléphone).";
+  setTimeout(()=>window.print(),50);
+}
+function calShift(n){
+  const [y,m]=document.getElementById('cmonth').value.split('-').map(Number);
+  const dt=new Date(y,m-1+n,1);
+  document.getElementById('cmonth').value=dt.getFullYear()+'-'+String(dt.getMonth()+1).padStart(2,'0');
+  calendar();
+}
+function calendar(){
+  msg.textContent='';table.innerHTML='';synth.style.display='none';prof.style.display='none';
+  document.getElementById('astro').style.display='none';
+  let cm=document.getElementById('cmonth').value;
+  if(!cm){const n=new Date();cm=n.getFullYear()+'-'+String(n.getMonth()+1).padStart(2,'0');document.getElementById('cmonth').value=cm}
+  const [Y,M]=cm.split('-').map(Number),N=new Date(Y,M,0).getDate();
+  const T=[],sk=[];
+  for(let k=0;k<=N+1;k++){const ms=new Date(Y,M-1,k,12,0,0).getTime();T.push(ms);sk.push(skyAt(toJD(ms)))}
+  const EV={};
+  const tm=ms=>new Date(ms).toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'});
+  const addEv=(ms,txt,kind,extra)=>{const dt=new Date(ms);if(dt.getFullYear()!==Y||dt.getMonth()!==M-1)return;(EV[dt.getDate()]=EV[dt.getDate()]||[]).push({ms,txt,kind,extra})};
+  const at=(k,f)=>T[k]+f*(T[k+1]-T[k]);
+  ["soleil","mercure","venus","mars","jupiter","saturne","uranus","neptune","pluton","noeud"].forEach(p=>{
+    for(let k=0;k<=N;k++){
+      const a=sk[k][p],b=sk[k+1][p];
+      if(sg(a)===sg(b))continue;
+      const delta=mod(b-a+180)-180,bd=delta>=0?sg(b)*30:sg(a)*30,f=(mod(bd-a+180)-180)/delta;
+      addEv(at(k,f),`${PNAME[p]} ${delta<0?'repasse':'entre'} en ${SIGNES[sg(b)]} (vers ${tm(at(k,f))})`,'ing');
+    }
+  });
+  ["mercure","venus","mars","jupiter","saturne","uranus","neptune","pluton"].forEach(p=>{
+    const sp=[];for(let k=0;k<=N;k++)sp.push(mod(sk[k+1][p]-sk[k][p]+180)-180);
+    for(let k=1;k<=N;k++){
+      if(sp[k-1]>0&&sp[k]<0)addEv(T[k],`${PNAME[p]} stationne puis devient rétrograde ℞ (à ±1 jour)`,'sta');
+      if(sp[k-1]<0&&sp[k]>0)addEv(T[k],`${PNAME[p]} stationne puis redevient direct (à ±1 jour)`,'sta');
+    }
+  });
+  for(let k=0;k<=N;k++){
+    const e0=mod(sk[k].lune-sk[k].soleil),e1=mod(sk[k+1].lune-sk[k+1].soleil);
+    if(e0>270&&e1<90){const f=(360-e0)/((360-e0)+e1),ml=mod(sk[k].lune+f*(mod(sk[k+1].lune-sk[k].lune+180)-180));addEv(at(k,f),`Nouvelle Lune en ${SIGNES[sg(ml)]} (vers ${tm(at(k,f))})`,'lun')}
+    if(e0<180&&e1>=180){const f=(180-e0)/(e1-e0),ml=mod(sk[k].lune+f*(mod(sk[k+1].lune-sk[k].lune+180)-180));addEv(at(k,f),`Pleine Lune en ${SIGNES[sg(ml)]} (vers ${tm(at(k,f))})`,'lun')}
+  }
+  const B=readBirth();
+  if(B){
+    const natPts=["soleil","lune","mercure","venus","mars",...(B.asc!==undefined?['asc','mc']:[])];
+    const angles=[];ASP.forEach(A=>{angles.push({A,s:A.a});if(A.a!==0&&A.a!==180)angles.push({A,s:-A.a})});
+    const pers=[];
+    TRANSITERS.forEach(Tn=>natPts.forEach(Np=>angles.forEach(g=>{
+      let prev=null;
+      for(let k=0;k<=N+1;k++){
+        const s=mod(sk[k][Tn]-B[Np]-g.s+180)-180;
+        if(prev!==null&&prev*s<=0&&Math.abs(prev)+Math.abs(s)<15&&prev!==s){
+          const f=Math.abs(prev)/(Math.abs(prev)+Math.abs(s));
+          pers.push({ms:at(k-1,f),Tn,Np,A:g.A,sc:WT[Tn]*WN[Np]});
+        }
+        prev=s;
+      }
+    })));
+    pers.sort((a,b)=>b.sc-a.sc).slice(0,20).forEach(x=>addEv(x.ms,`Pour vous : ${PNAME[x.Tn]} ${x.A.n} ${NAT(x.Np)}`,'per',TRANSIT_TXT[x.Tn][x.A.k]));
+  }
+  CALDATA={Y,M,N,sk,EV};
+  const first=new Date(Y,M-1,1),lead=(first.getDay()+6)%7,today=new Date();
+  const isToday=d=>today.getFullYear()===Y&&today.getMonth()===M-1&&today.getDate()===d;
+  const monthName=first.toLocaleDateString('fr-FR',{month:'long',year:'numeric'});
+  let h=`<div class="noprint"><button onclick="savePDF()">📄 Télécharger en PDF</button></div><div class="calhead"><button onclick="calShift(-1)">◀</button><h2>${monthName}</h2><button onclick="calShift(1)">▶</button></div>`;
+  h+='<div class="calgrid">'+['lun','mar','mer','jeu','ven','sam','dim'].map(x=>`<div class="dow">${x}</div>`).join('');
+  for(let i=0;i<lead;i++)h+='<div class="cell empty"></div>';
+  for(let dd=1;dd<=N;dd++){
+    const s=sk[dd],e=mod(s.lune-s.soleil),ph=Math.floor(mod(e+22.5)/45)%8,evs=EV[dd]||[];
+    const bad=(evs.some(x=>x.kind==='ing')?'⇢':'')+(evs.some(x=>x.kind==='sta')?'℞':'')+(evs.some(x=>x.kind==='per')?'✦':'');
+    h+=`<div class="cell${isToday(dd)?' today':''}" id="cell${dd}" onclick="calDay(${dd})"><b>${dd}</b><span>${MPH[ph]} ${MABBR[sg(s.lune)]}</span><i>${bad}</i></div>`;
+  }
+  h+='</div><p class="legend"><small>☽ = signe de la Lune ce jour-là · ⇢ entrée d\'une planète dans un signe · ℞ changement de sens · ✦ transit exact sur votre thème natal (si date de naissance saisie). Heure locale de votre appareil.</small></p><div id="calday"></div><h2>Événements du mois</h2><div id="calev"></div><h2>Jour par jour</h2><div id="calall"></div>';
+  const el=document.getElementById('cal');el.innerHTML=h;el.style.display='block';
+  const all=[];Object.values(EV).forEach(a=>all.push(...a));all.sort((a,b)=>a.ms-b.ms);
+  document.getElementById('calev').innerHTML=all.length?all.map(x=>`<p><b>${new Date(x.ms).toLocaleDateString('fr-FR',{day:'numeric',month:'short'})}</b> · ${x.txt}${x.extra?'<br><small>'+x.extra+'</small>':''}</p>`).join(''):'<p>Aucun événement majeur ce mois-ci.</p>';
+
+  const bv=document.getElementById('birth').value,bp=bv?bv.split('-').map(Number):null;
+  const natD=B?["soleil","lune","mercure","venus","mars","jupiter","saturne",...(B.asc!==undefined?['asc','mc']:[])]:[];
+  let all2='';
+  for(let dd=1;dd<=N;dd++){
+    const s=sk[dd],e=mod(s.lune-s.soleil),ph=Math.floor(mod(e+22.5)/45)%8,illum=Math.round((1-cosd(e))/2*100);
+    const dt=new Date(Y,M-1,dd).toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'});
+    let b2=`<div class="dayblock${isToday(dd)?' today':''}" id="dblock${dd}"><h3>${dt}</h3>`;
+    b2+=`<p>${MPH[ph]} ${PHN[ph]} (${illum} %) · Lune en ${SIGNES[sg(s.lune)]}<br>${MOON_DAY[sg(s.lune)]}</p>`;
+    (EV[dd]||[]).forEach(x=>{b2+=`<p><b>${x.txt}</b>${x.extra?'<br><small>'+x.extra+'</small>':''}</p>`});
+    if(B){
+      const ma=[];
+      natD.forEach(Np=>ASP.forEach(A=>{const o=aspOrb(s.lune,B[Np],A.a);if(o<=2)ma.push({Np,A,o})}));
+      ma.sort((x,y)=>x.o-y.o).slice(0,2).forEach(x=>{b2+=`<p>Lune ${x.A.n} ${NAT(x.Np)} : ${LUNE_TXT[x.A.k]} <small>(${DOMAIN[x.Np]})</small></p>`});
+      if(bp){const P=persNums(bp[1],bp[2],{y:Y,m:M,d:dd});b2+=`<p><small>Jour personnel ${P.pd} : la journée met l'accent sur ${PTHEME[P.pd]}.</small></p>`}
+    }
+    b2+=`<p class="posline">`+["soleil","lune","mercure","venus","mars","jupiter","saturne","uranus","neptune","pluton","noeud"].map(p=>{
+      const r=!['soleil','lune','noeud'].includes(p)&&mod(sk[dd+1][p]-sk[dd-1][p]+180)-180<0;
+      return `${AB[p]} ${Math.floor(s[p]%30)}°${MABBR[sg(s[p])]}${r?'℞':''}`}).join(' · ')+`</p></div>`;
+    all2+=b2;
+  }
+  document.getElementById('calall').innerHTML=all2;
+  calDay(isToday(today.getDate())&&today.getMonth()===M-1&&today.getFullYear()===Y?today.getDate():1);
+  el.scrollIntoView({behavior:'smooth'});
+}
+function calDay(dd){
+  if(!CALDATA)return;
+  const {Y,M,sk,EV}=CALDATA;
+  document.querySelectorAll('.cell.sel').forEach(c=>c.classList.remove('sel'));
+  const c=document.getElementById('cell'+dd);if(c)c.classList.add('sel');
+  const s=sk[dd],e=mod(s.lune-s.soleil),ph=Math.floor(mod(e+22.5)/45)%8,illum=Math.round((1-cosd(e))/2*100);
+  const dateFr=new Date(Y,M-1,dd).toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+  let h=`<h2>Positions du ${dateFr}</h2><p>${MPH[ph]} ${PHN[ph]} · éclairée à ${illum} %</p><table><tr><th>Astre</th><th>Position (midi)</th></tr>`;
+  ALLB.forEach(p=>{
+    const r=!['soleil','lune','noeud','noeudS'].includes(p)&&mod(sk[dd+1][p]-sk[dd-1][p]+180)-180<0;
+    h+=`<tr><td>${PNAME[p]}${r?' ℞':''}</td><td>${fmt(s[p])}</td></tr>`;
+  });
+  h+='</table>';
+  (EV[dd]||[]).forEach(x=>{h+=`<p><b>${x.txt}</b>${x.extra?'<br><small>'+x.extra+'</small>':''}</p>`});
+  document.getElementById('calday').innerHTML=h;
+  const blkEl=document.getElementById('dblock'+dd);if(blkEl)blkEl.dataset.sel='1';
+}
+async function shareLink(){
+  const sm=document.getElementById('shareMsg');
+  if(!/^https?:$/.test(location.protocol)){
+    sm.textContent="Cette page est ouverte depuis un fichier : pour obtenir un lien, mettez le dossier en ligne (hébergement statique gratuit). Sinon, envoyez simplement le fichier index.html : il fonctionne hors ligne chez votre destinataire.";return}
+  let url=location.href.split('#')[0];
+  if(document.getElementById('incl').checked){
+    const p=new URLSearchParams();
+    [['n','name'],['b','birth'],['t','btime'],['la','lat'],['lo','lon'],['z','tz'],['v','city'],['cp','cp']].forEach(([k,id])=>{const v=document.getElementById(id).value.trim();if(v)p.set(k,v)});
+    url+='#'+p;
+  }
+  if(navigator.share){try{await navigator.share({title:"L'oracle de Telma",text:"L'oracle de Telma : cartes, astrologie, numérologie et calendrier",url});return}catch(e){}}
+  try{await navigator.clipboard.writeText(url);sm.textContent='Lien copié : '+url}
+  catch(e){window.prompt('Copiez ce lien :',url)}
+}
+(function(){
+  const h=location.hash.slice(1);if(!h)return;
+  const p=new URLSearchParams(h);
+  [['n','name'],['b','birth'],['t','btime'],['la','lat'],['lo','lon'],['z','tz'],['v','city'],['cp','cp']].forEach(([k,id])=>{if(p.get(k))document.getElementById(id).value=p.get(k)});
+})();
+(function(){const n=new Date();document.getElementById('cmonth').value=n.getFullYear()+'-'+String(n.getMonth()+1).padStart(2,'0')})();
+if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol))navigator.serviceWorker.register('sw.js').catch(()=>{});
+
+const LEGACY_KEY='oracle_profils_v1',PIDS=['name','birth','btime','city','cp','country','lat','lon','tz'];
+const ACC_KEY='oracle_accounts_v1',SESS_KEY='oracle_sess',profKey=e=>'oracle_prof_v2_'+e;
+let SESSION=null,PROFILES=[],AUTH_MODE='login',FAILS=0,LOCK_UNTIL=0;
+function profGet(){return PROFILES}
+function profSet(a){PROFILES=a;persist();return true}
+async function persist(){
+  if(!SESSION)return;
+  const em=SESSION.email,ky=SESSION.key,snap=PROFILES;
+  try{localStorage.setItem(profKey(em),JSON.stringify(await encJSON(ky,snap)))}
+  catch(e){profMsg('Impossible de sauvegarder sur cet appareil (stockage du navigateur bloqué).')}
+}
+const te=new TextEncoder(),tdc=new TextDecoder();
+const b64=u=>{u=new Uint8Array(u);let s='';u.forEach(c=>s+=String.fromCharCode(c));return btoa(s)};
+const unb64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+const accounts=()=>{try{return JSON.parse(localStorage.getItem(ACC_KEY)||'{}')}catch(e){return{}}};
+async function deriveAcc(pw,salt){
+  const k=await crypto.subtle.importKey('raw',te.encode(pw),'PBKDF2',false,['deriveBits']);
+  const bits=await crypto.subtle.deriveBits({name:'PBKDF2',salt,iterations:210000,hash:'SHA-256'},k,512);
+  return{ver:new Uint8Array(bits.slice(0,32)),raw:bits.slice(32)};
+}
+const aesKey=raw=>crypto.subtle.importKey('raw',raw,'AES-GCM',true,['encrypt','decrypt']);
+async function encJSON(key,obj){
+  const iv=crypto.getRandomValues(new Uint8Array(12));
+  const ct=await crypto.subtle.encrypt({name:'AES-GCM',iv},key,te.encode(JSON.stringify(obj)));
+  return{iv:b64(iv),ct:b64(ct)};
+}
+async function decJSON(key,o){
+  const pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:unb64(o.iv)},key,unb64(o.ct));
+  return JSON.parse(tdc.decode(pt));
+}
+function authMsg(t,ok){const m=document.getElementById('authMsg');m.textContent=t;m.style.color=ok?'#1f5a2a':'#8b1a1a'}
+function authTab(mode){
+  AUTH_MODE=mode;
+  document.getElementById('tabLogin').className=mode==='login'?'on':'';
+  document.getElementById('tabSignup').className=mode==='signup'?'on':'';
+  document.getElementById('apass2').style.display=mode==='signup'?'block':'none';
+  document.getElementById('apass').autocomplete=mode==='signup'?'new-password':'current-password';
+  document.getElementById('agb').textContent=mode==='signup'?'Créer mon compte':'Se connecter';
+  authMsg('');
+}
+async function unlock(email,key){
+  SESSION={email,key};
+  try{sessionStorage.setItem(SESS_KEY,JSON.stringify({email,k:b64(await crypto.subtle.exportKey('raw',key))}))}catch(e){}
+  PROFILES=[];
+  const raw=localStorage.getItem(profKey(email));
+  if(raw){try{PROFILES=await decJSON(key,JSON.parse(raw))}catch(e){PROFILES=[]}}
+  document.getElementById('whoami').textContent='Connecté : '+email;
+  document.body.classList.remove('locked');
+  profRefresh();
+}
+async function authSubmit(){
+  if(!(window.crypto&&crypto.subtle)){authMsg("Ce navigateur ne permet pas la connexion sécurisée : utilisez un navigateur récent ou ouvrez l'application depuis son adresse https.");return}
+  const email=document.getElementById('aemail').value.trim().toLowerCase(),pw=document.getElementById('apass').value;
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)){authMsg("Adresse e-mail invalide.");return}
+  if(pw.length<8){authMsg("Le mot de passe doit contenir au moins 8 caractères.");return}
+  if(Date.now()<LOCK_UNTIL){authMsg("Trop d'essais : patientez "+Math.ceil((LOCK_UNTIL-Date.now())/1000)+" s.");return}
+  const acc=accounts();
+  try{
+    if(AUTH_MODE==='signup'){
+      if(pw!==document.getElementById('apass2').value){authMsg("Les deux mots de passe ne correspondent pas.");return}
+      if(acc[email]){authMsg("Un compte existe déjà avec cette adresse sur cet appareil : connectez-vous.");return}
+      authMsg('Création du compte…',true);
+      const salt=crypto.getRandomValues(new Uint8Array(16)),d=await deriveAcc(pw,salt);
+      acc[email]={salt:b64(salt),ver:b64(d.ver),created:Date.now()};
+      localStorage.setItem(ACC_KEY,JSON.stringify(acc));
+      const key=await aesKey(d.raw);
+      let legacy=[];try{legacy=JSON.parse(localStorage.getItem(LEGACY_KEY)||'[]');if(!Array.isArray(legacy))legacy=[]}catch(e){}
+      await unlock(email,key);
+      if(legacy.length){PROFILES=legacy;await persist();localStorage.removeItem(LEGACY_KEY);profRefresh();profMsg(legacy.length+' profil(s) existant(s) rattaché(s) à votre compte.')}
+    }else{
+      const a=acc[email];
+      authMsg('Connexion…',true);
+      if(!a){await new Promise(r=>setTimeout(r,600));FAILS++;if(FAILS>=5){LOCK_UNTIL=Date.now()+30000;FAILS=0}authMsg("Adresse ou mot de passe incorrect.");return}
+      const d=await deriveAcc(pw,unb64(a.salt)),ref=unb64(a.ver);
+      let diff=0;for(let i=0;i<32;i++)diff|=d.ver[i]^ref[i];
+      if(diff){FAILS++;if(FAILS>=5){LOCK_UNTIL=Date.now()+30000;FAILS=0}authMsg("Adresse ou mot de passe incorrect.");return}
+      FAILS=0;await unlock(email,await aesKey(d.raw));
+    }
+    document.getElementById('apass').value='';document.getElementById('apass2').value='';authMsg('');
+  }catch(e){authMsg("Une erreur est survenue : "+(e&&e.message?e.message:e))}
+}
+function clearScreen(){
+  PIDS.forEach(id=>{const e=document.getElementById(id);if(e)e.value=''});
+  ['astro','cal','synth','profile'].forEach(id=>{const e=document.getElementById(id);e.innerHTML='';e.style.display='none'});
+  document.getElementById('table').innerHTML='';
+  document.getElementById('placeStatus').textContent='';
+  document.getElementById('shareMsg').textContent='';PLACE=null;
+}
+function logout(){
+  SESSION=null;PROFILES=[];
+  try{sessionStorage.removeItem(SESS_KEY)}catch(e){}
+  clearScreen();profRefresh();profMsg('');
+  document.body.classList.add('locked');authTab('login');
+}
+function deleteAccount(){
+  if(!SESSION)return;
+  if(!window.confirm("Supprimer définitivement ce compte et tous ses profils enregistrés sur cet appareil ?"))return;
+  const acc=accounts();delete acc[SESSION.email];
+  try{localStorage.setItem(ACC_KEY,JSON.stringify(acc));localStorage.removeItem(profKey(SESSION.email))}catch(e){}
+  logout();
+}
+async function initAuth(){
+  if(!(window.crypto&&crypto.subtle)){authMsg("Ce navigateur ne permet pas la connexion sécurisée : utilisez un navigateur récent ou ouvrez l'application depuis son adresse https.");return}
+  try{
+    const s=JSON.parse(sessionStorage.getItem(SESS_KEY)||'null');
+    if(s&&accounts()[s.email])await unlock(s.email,await aesKey(unb64(s.k)));
+  }catch(e){}
+}
+function profMsg(t){document.getElementById('profMsg').textContent=t}
+function profRefresh(sel){
+  const a=profGet(),s=document.getElementById('profSel');
+  s.innerHTML='<option value="">— profils enregistrés ('+a.length+') —</option>'+a.map((p,i)=>`<option value="${i}">${esc(p.label)}</option>`).join('');
+  if(sel!==undefined&&sel!==null)s.value=String(sel);
+}
+function profSave(){
+  const d={};PIDS.forEach(id=>d[id]=document.getElementById(id).value);
+  if(!d.birth){profMsg('Saisissez au moins la date de naissance avant d\'enregistrer.');return}
+  const label=(d.name.trim()||d.birth)+(d.name.trim()?' · '+d.birth:'');
+  const a=profGet(),p={label,data:d,place:PLACE?{lat:PLACE.lat,lon:PLACE.lon,tz:PLACE.tz,label:PLACE.label}:null};
+  let i=a.findIndex(x=>x.label.toLowerCase()===label.toLowerCase());
+  const upd=i>=0;if(upd)a[i]=p;else{a.push(p);i=a.length-1}
+  const ok=profSet(a);profRefresh(i);
+  profMsg(ok?(upd?'Profil mis à jour : ':'Profil enregistré : ')+label:'Stockage du navigateur indisponible : profil gardé jusqu\'à la fermeture de la page. Utilisez « Exporter » pour le conserver.');
+}
+function profLoad(){
+  const v=document.getElementById('profSel').value;if(v==='')return;
+  const p=profGet()[+v];if(!p)return;
+  PIDS.forEach(id=>{document.getElementById(id).value=p.data[id]??''});
+  PLACE=p.place||null;
+  document.getElementById('placeStatus').textContent=p.place?'📍 '+p.place.label:'';
+  document.getElementById('places').style.display='none';
+  profMsg('Profil chargé : '+p.label+'. Lancez un tirage, le thème astral ou le calendrier.');
+}
+function profDelete(){
+  const v=document.getElementById('profSel').value;if(v===''){profMsg('Choisissez d\'abord un profil.');return}
+  const a=profGet(),p=a[+v];if(!p||!window.confirm('Supprimer le profil « '+p.label+' » ?'))return;
+  a.splice(+v,1);profSet(a);profRefresh();profMsg('Profil supprimé.');
+}
+function profExport(){
+  const a=profGet();if(!a.length){profMsg('Aucun profil à exporter.');return}
+  const url=URL.createObjectURL(new Blob([JSON.stringify({oracle:1,profils:a},null,1)],{type:'application/json'}));
+  const l=document.createElement('a');l.href=url;l.download='profils-oracle.json';document.body.appendChild(l);l.click();l.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),1000);profMsg(a.length+' profil(s) exporté(s).');
+}
+function profImport(inp){
+  const file=inp.files[0];if(!file)return;
+  const r=new FileReader();
+  r.onload=()=>{
+    try{
+      const j=JSON.parse(r.result),list=Array.isArray(j)?j:j.profils;
+      if(!Array.isArray(list))throw new Error('format');
+      const a=profGet();let n=0;
+      list.forEach(p=>{
+        if(!p||typeof p.label!=='string'||!p.data||typeof p.data!=='object'||!/^\d{4}-\d{2}-\d{2}$/.test(p.data.birth||''))return;
+        const clean={};PIDS.forEach(id=>clean[id]=String(p.data[id]??''));
+        const q={label:p.label.slice(0,80),data:clean,place:(p.place&&isFinite(p.place.lat)&&isFinite(p.place.lon))?{lat:+p.place.lat,lon:+p.place.lon,tz:typeof p.place.tz==='string'?p.place.tz:null,label:String(p.place.label||'')}:null};
+        const i=a.findIndex(x=>x.label.toLowerCase()===q.label.toLowerCase());
+        if(i>=0)a[i]=q;else a.push(q);n++;
+      });
+      profSet(a);profRefresh();profMsg(n+' profil(s) importé(s).');
+    }catch(e){profMsg('Fichier non reconnu : choisissez un export « profils-oracle.json ».')}
+    inp.value='';
+  };
+  r.readAsText(file);
+}
+profRefresh();
+initAuth();
+</script>
+</body>
+</html>
