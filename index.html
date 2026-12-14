@@ -4,6 +4,14 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>L'oracle de Telma</title>
+<meta name="description" content="Tirages de cartes, thème astral, numérologie et calendrier lunaire.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="L'oracle de Telma">
+<meta property="og:title" content="L'oracle de Telma">
+<meta property="og:description" content="Tirages de cartes, thème astral, numérologie et calendrier lunaire.">
+<meta property="og:image" content="icon-512.png">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="L'oracle de Telma">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#356064">
 <link rel="icon" href="icon-192.png">
@@ -1404,17 +1412,29 @@ function calDay(dd){
 }
 async function shareLink(){
   const sm=document.getElementById('shareMsg');
+  const show=(head,withData)=>{
+    sm.innerHTML=`${head} : <b>L'oracle de Telma</b>${withData?' <small>(avec vos données de naissance)</small>':''}<br><small>Dans un e-mail ou un document, il s'affiche sous ce nom. Dans une messagerie, il apparaît avec son aperçu « L'oracle de Telma ».</small>`;
+  };
   if(!/^https?:$/.test(location.protocol)){
-    sm.textContent="Cette page est ouverte depuis un fichier : pour obtenir un lien, mettez le dossier en ligne (hébergement statique gratuit). Sinon, envoyez simplement le fichier index.html : il fonctionne hors ligne chez votre destinataire.";return}
-  let url=location.href.split('#')[0];
-  if(document.getElementById('incl').checked){
+    sm.innerHTML="Pour obtenir un lien à envoyer, mettez le dossier en ligne (Netlify ou GitHub Pages). En attendant, vous pouvez envoyer le fichier <b>index.html</b> : il fonctionne hors ligne chez votre destinataire.";return}
+  let url=location.href.split('#')[0].replace(/index\.html$/,'');
+  const withData=document.getElementById('incl').checked;
+  if(withData){
     const p=new URLSearchParams();
     [['n','name'],['b','birth'],['t','btime'],['la','lat'],['lo','lon'],['z','tz'],['v','city'],['cp','cp']].forEach(([k,id])=>{const v=document.getElementById(id).value.trim();if(v)p.set(k,v)});
     url+='#'+p;
   }
-  if(navigator.share){try{await navigator.share({title:"L'oracle de Telma",text:"L'oracle de Telma : cartes, astrologie, numérologie et calendrier",url});return}catch(e){}}
-  try{await navigator.clipboard.writeText(url);sm.textContent='Lien copié : '+url}
-  catch(e){window.prompt('Copiez ce lien :',url)}
+  if(navigator.share){
+    try{await navigator.share({title:"L'oracle de Telma",text:"Cartes, astrologie, numérologie et calendrier",url});show('✅ Lien partagé',withData);return}
+    catch(e){if(e&&e.name==='AbortError')return}
+  }
+  try{
+    const html=`<a href="${url.replace(/"/g,'%22')}">L'oracle de Telma</a>`;
+    if(window.ClipboardItem&&navigator.clipboard&&navigator.clipboard.write){
+      await navigator.clipboard.write([new ClipboardItem({'text/html':new Blob([html],{type:'text/html'}),'text/plain':new Blob([url],{type:'text/plain'})})]);
+    }else await navigator.clipboard.writeText(url);
+    show('✅ Lien copié',withData);
+  }catch(e){window.prompt('Copiez ce lien :',url);show('Lien prêt à copier',withData)}
 }
 (function(){
   const h=location.hash.slice(1);if(!h)return;
