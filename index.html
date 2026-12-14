@@ -63,6 +63,14 @@
   .dayblock.today{outline:2px solid var(--teal)}.dayblock p{margin:6px 0}
   .posline{font-size:.78rem;opacity:.8}
   tr.hl td{background:var(--blush)}
+  .pickinfo{flex-basis:100%;text-align:center;margin:4px 0}
+  .card.ph{border:2px dashed var(--line);border-radius:14px;background:rgba(246,241,234,.08);display:flex;align-items:center;justify-content:center;cursor:default}
+  .phi{font-size:2.6rem;opacity:.5}
+  .pile{flex-basis:100%;display:flex;flex-wrap:wrap;justify-content:center;gap:4px;max-width:820px;margin:6px auto}
+  .pc{width:54px;height:86px;border-radius:8px;border:1.5px solid var(--sage);background:var(--logo) center/78% no-repeat,#2b4f53;cursor:pointer;transition:transform .15s,opacity .3s;box-shadow:0 2px 6px rgba(0,0,0,.3)}
+  .pc:hover{transform:translateY(-6px)}
+  .pc.taken{opacity:.12;pointer-events:none}
+  .pile.done .pc{pointer-events:none;opacity:.35}
   #auth{display:none;position:fixed;inset:0;z-index:50;background:linear-gradient(180deg,#356064 0%,#2b4f53 100%);overflow:auto;align-items:center;justify-content:center;padding:20px;box-sizing:border-box}
   body.locked #auth{display:flex}
   body.locked #app{display:none}
@@ -135,16 +143,12 @@
   <button type="button" onclick="locate()">📍 Localiser</button>
   <div id="placeStatus" style="min-height:20px;margin:4px;font-size:.9rem;color:#f6f1ea"></div>
   <select id="places" style="display:none;padding:6px;border-radius:8px" onchange="pickPlace()"></select>
-  <details id="manual"><summary>Lieu introuvable ou hors ligne ? Saisie manuelle</summary>
-    <label>Latitude <input type="text" id="lat" placeholder="43.837" style="width:110px" oninput="PLACE=null"></label>
-    <label>Longitude <input type="text" id="lon" placeholder="4.36" style="width:110px" oninput="PLACE=null"></label>
-    <label>Décalage UTC <input type="number" step="0.5" id="tz" placeholder="auto" style="width:70px"></label>
-    <br><small>Formats acceptés : 43.837, 4,36, -1.55 ou 43°50′N, 4°21′E. Laissez le décalage vide pour un calcul automatique (heure d'été comprise en France).</small>
-  </details>
+  <input type="hidden" id="lat"><input type="hidden" id="lon"><input type="hidden" id="tz">
   <small style="opacity:.85">L'heure et le lieu de naissance sont facultatifs : ils servent à calculer l'ascendant et les maisons.</small>
   <br><label>Transits à partir du <input type="date" id="tdate"></label>
   <label>Mois du calendrier <input type="month" id="cmonth"></label>
 </div>
+<div style="margin:8px"><label style="margin:0 10px"><input type="radio" name="pm" id="pmM" checked> Je pioche moi-même dans le paquet</label><label style="margin:0 10px"><input type="radio" name="pm" id="pmA"> Tirage automatique</label></div>
 <div id="controls">
   <button onclick="draw('un')">1 carte</button>
   <button onclick="draw('trois')">Tirage à 3 cartes</button>
@@ -677,6 +681,7 @@ const fmt=l=>`${Math.floor(l%30)}°${String(Math.floor((l%1)*60)).padStart(2,'0'
 const aspOrb=(t,n,a)=>{const x=Math.abs(mod(t-n+180)-180);return Math.abs(x-a)};
 
 const LOCAL_CITIES={
+"saint-etienne":[45.4397,4.3872,"Europe/Paris","Saint-Étienne, France"],"toulon":[43.1242,5.9280,"Europe/Paris","Toulon, France"],"le havre":[49.4944,0.1079,"Europe/Paris","Le Havre, France"],"clermont-ferrand":[45.7772,3.0870,"Europe/Paris","Clermont-Ferrand, France"],"brest":[48.3904,-4.4861,"Europe/Paris","Brest, France"],"tours":[47.3941,0.6848,"Europe/Paris","Tours, France"],"limoges":[45.8336,1.2611,"Europe/Paris","Limoges, France"],"amiens":[49.8941,2.2958,"Europe/Paris","Amiens, France"],"metz":[49.1193,6.1757,"Europe/Paris","Metz, France"],"besancon":[47.2378,6.0241,"Europe/Paris","Besançon, France"],"orleans":[47.9029,1.9093,"Europe/Paris","Orléans, France"],"rouen":[49.4432,1.0993,"Europe/Paris","Rouen, France"],"mulhouse":[47.7508,7.3359,"Europe/Paris","Mulhouse, France"],"caen":[49.1829,-0.3707,"Europe/Paris","Caen, France"],"nancy":[48.6921,6.1844,"Europe/Paris","Nancy, France"],"poitiers":[46.5802,0.3404,"Europe/Paris","Poitiers, France"],"la rochelle":[46.1603,-1.1511,"Europe/Paris","La Rochelle, France"],"pau":[43.2951,-0.3708,"Europe/Paris","Pau, France"],"bayonne":[43.4929,-1.4748,"Europe/Paris","Bayonne, France"],"annecy":[45.8992,6.1294,"Europe/Paris","Annecy, France"],"cannes":[43.5528,7.0174,"Europe/Paris","Cannes, France"],"valence":[44.9334,4.8924,"Europe/Paris","Valence, France"],"chambery":[45.5646,5.9178,"Europe/Paris","Chambéry, France"],"beziers":[43.3442,3.2158,"Europe/Paris","Béziers, France"],"carcassonne":[43.2130,2.3491,"Europe/Paris","Carcassonne, France"],"arles":[43.6766,4.6278,"Europe/Paris","Arles, France"],"ales":[44.1250,4.0833,"Europe/Paris","Alès, France"],"uzes":[44.0120,4.4198,"Europe/Paris","Uzès, France"],
  "paris":[48.8566,2.3522,"Europe/Paris","Paris, France"],"marseille":[43.2965,5.3698,"Europe/Paris","Marseille, France"],
  "lyon":[45.7640,4.8357,"Europe/Paris","Lyon, France"],"toulouse":[43.6047,1.4442,"Europe/Paris","Toulouse, France"],
  "nice":[43.7102,7.2620,"Europe/Paris","Nice, France"],"nantes":[47.2184,-1.5536,"Europe/Paris","Nantes, France"],
@@ -714,8 +719,8 @@ function offlineFallback(city,reason){
     st.textContent+=' — '+reason;
   }else{
     PLACE=null;
-    st.textContent=reason+'. Ouvrez « Saisie manuelle » ci-dessous pour indiquer les coordonnées du lieu.';
-    const mn=document.getElementById('manual');if(mn)mn.open=true;
+    st.textContent=reason+". Lieu introuvable hors ligne : essayez une grande ville de la liste intégrée, ou reconnectez-vous pour la recherche complète.";
+    document.getElementById('lat').value='';document.getElementById('lon').value='';
   }
 }
 let PLACE=null,PLACES=[];
@@ -1063,6 +1068,58 @@ function natalDetail(nat,asc,house,jb){
 const table=document.getElementById('table'),msg=document.getElementById('msg'),
       prof=document.getElementById('profile'),synth=document.getElementById('synth');
 
+function slotHTML(sp,c,fav){
+  return `<div class="pos">${sp.p}</div><div class="hint">${sp.h}</div>
+      <div class="card"><div class="inner"><div class="face back"></div>
+      <div class="face front"><div class="ico">${c.i}</div><h3>${fav.has(c.t)?"★ ":""}${c.t}</h3><p>${c.m}</p></div></div></div>
+      <div class="interp">${txt(c,sp.r)}</div>`;
+}
+function synthHTML(picks,sign,lp,name,fav){
+  const first=picks[0],last=picks[picks.length-1],who=name||"vous";
+  const fc=picks.filter(c=>fav.has(c.t));
+  return `<h2>Synthèse pour ${who}</h2>
+      <p>En tant que ${sign.n} (${sign.e}) avec un chemin de vie ${lp} : ${lpText[lp]}</p>
+      <p>Ce tirage met en avant <b>${picks.map(c=>c.t).join(', ')}</b>.
+      ${picks.length>1?`Il part de ${first.k} pour aller vers ${last.k}.`:`Le thème du jour est ${first.k}.`}</p>
+      <p>${fc.length?`Les cartes marquées ★ (${fc.map(c=>c.t).join(", ")}) résonnent particulièrement avec votre chemin de vie ${lp}.`:`Aucune carte en affinité directe avec votre chemin de vie ${lp} : ce tirage vous invite à sortir de vos habitudes.`}</p>
+      <p>${elText[sign.e]}</p>
+      <p><small>Tirage proposé pour le divertissement et la réflexion personnelle.</small></p>`;
+}
+function pickDraw(type,ctx){
+  const spread=spreads[type],n=spread.length,{sign,lp,name,fav,rnd}=ctx;
+  const order=shuffle(deck,rnd),picks=[];
+  const info=document.createElement('div');info.className='pickinfo';
+  const upd=()=>{info.innerHTML=picks.length<n
+    ?`Respirez, pensez à votre question, puis choisissez <b>${n} carte${n>1?'s':''}</b> dans le paquet : ${picks.length}/${n}${picks.length?'<br><small>Déjà choisie'+(picks.length>1?'s':'')+' : '+picks.map(c=>c.t).join(' · ')+'</small>':''}`
+    :'Votre tirage est complet.'};
+  upd();table.appendChild(info);
+  const slots=spread.map((sp,k)=>{
+    const s=document.createElement('div');s.className='slot';
+    s.innerHTML=`<div class="pos">${sp.p}</div><div class="hint">${sp.h}</div><div class="card ph"><div class="phi">${k+1}</div></div>`;
+    table.appendChild(s);return s;
+  });
+  const pile=document.createElement('div');pile.className='pile';
+  order.forEach(c=>{
+    const d=document.createElement('div');d.className='pc';d.title='Choisir cette carte';
+    d.onclick=()=>{
+      if(picks.length>=n||d.classList.contains('taken'))return;
+      d.classList.add('taken');const k=picks.length;picks.push(c);
+      const s=slots[k];s.innerHTML=slotHTML(spread[k],c,fav);
+      const card=s.querySelector('.card');card.onclick=()=>card.classList.toggle('flip');
+      setTimeout(()=>{card.classList.add('flip');s.querySelector('.interp').classList.add('show')},60);
+      upd();
+      if(picks.length===n){
+        pile.classList.add('done');
+        setTimeout(()=>{synth.innerHTML=synthHTML(picks,sign,lp,name,fav);synth.style.display='block'},900);
+      }
+    };
+    pile.appendChild(d);
+  });
+  table.appendChild(pile);
+  const wrap=document.createElement('div');wrap.className='pickinfo';
+  const redo=document.createElement('button');redo.textContent='🔀 Remélanger le paquet';redo.onclick=()=>draw(type);
+  wrap.appendChild(redo);table.appendChild(wrap);
+}
 function draw(type){
   const b=document.getElementById('birth').value;
   if(!b){msg.textContent="Veuillez saisir votre date de naissance.";return}
@@ -1073,40 +1130,22 @@ function draw(type){
   prof.style.display='block';
   prof.innerHTML=`<b>${name?name+' – ':''}${sign.n}</b> · Chemin de vie <b>${lp}</b><br>
     <small>${lpText[lp]}<br>${elText[sign.e]}</small>`;
-
   const today=new Date().toISOString().slice(0,10);
   const daily=document.getElementById('daily').checked;
   const rnd=daily?seedFrom(b+today+type):Math.random;
-  const spread=spreads[type];
-  const picks=weightedPick(deck,spread.length,rnd,lp);
-  const fav=new Set(affinity[lp]||[]);
-
+  const spread=spreads[type],fav=new Set(affinity[lp]||[]);
   table.innerHTML='';synth.style.display='none';document.getElementById('astro').style.display='none';document.getElementById('cal').style.display='none';
+  if(document.getElementById('pmM').checked){pickDraw(type,{sign,lp,name,fav,rnd});return}
+  const picks=weightedPick(deck,spread.length,rnd,lp);
   picks.forEach((c,k)=>{
-    const sp=spread[k];
     const s=document.createElement('div');s.className='slot';
-    s.innerHTML=`<div class="pos">${sp.p}</div><div class="hint">${sp.h}</div>
-      <div class="card"><div class="inner"><div class="face back"></div>
-      <div class="face front"><div class="ico">${c.i}</div><h3>${fav.has(c.t)?"★ ":""}${c.t}</h3><p>${c.m}</p></div></div></div>
-      <div class="interp">${txt(c,sp.r)}</div>`;
+    s.innerHTML=slotHTML(spread[k],c,fav);
     const card=s.querySelector('.card');
     card.onclick=()=>card.classList.toggle('flip');
     table.appendChild(s);
     setTimeout(()=>{card.classList.add('flip');s.querySelector('.interp').classList.add('show')},600+k*700);
   });
-
-  setTimeout(()=>{
-    const first=picks[0],last=picks[picks.length-1];
-    const who=name||"vous";
-    synth.innerHTML=`<h2>Synthèse pour ${who}</h2>
-      <p>En tant que ${sign.n} (${sign.e}) avec un chemin de vie ${lp} : ${lpText[lp]}</p>
-      <p>Ce tirage met en avant <b>${picks.map(c=>c.t).join(', ')}</b>.
-      ${picks.length>1?`Il part de ${first.k} pour aller vers ${last.k}.`:`Le thème du jour est ${first.k}.`}</p>
-      <p>${picks.filter(c=>fav.has(c.t)).length?`Les cartes marquées ★ (${picks.filter(c=>fav.has(c.t)).map(c=>c.t).join(", ")}) résonnent particulièrement avec votre chemin de vie ${lp}.`:`Aucune carte en affinité directe avec votre chemin de vie ${lp} : ce tirage vous invite à sortir de vos habitudes.`}</p>
-      <p>${elText[sign.e]}</p>
-      <p><small>Tirage proposé pour le divertissement et la réflexion personnelle.</small></p>`;
-    synth.style.display='block';
-  },800+spread.length*700);
+  setTimeout(()=>{synth.innerHTML=synthHTML(picks,sign,lp,name,fav);synth.style.display='block'},800+spread.length*700);
 }
 
 const MABBR=["Bél","Tau","Gém","Can","Lio","Vie","Bal","Sco","Sag","Cap","Ver","Poi"];
