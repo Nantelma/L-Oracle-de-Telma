@@ -161,12 +161,25 @@
   <br><label>Transits à partir du <input type="date" id="tdate"></label>
   <label>Mois du calendrier <input type="month" id="cmonth"></label>
 </div>
-<div id="cform" style="display:none;margin:8px;padding:8px"><b>💞 Compatibilité amoureuse</b><br>
+<div id="cform" style="display:none;margin:8px;padding:8px">
+  <b>💞 Compatibilité amoureuse</b><br>
+  <select id="compSel" onchange="compLoad()" style="padding:8px;border-radius:10px;max-width:260px"><option value="">— compatibilités enregistrées —</option></select>
+  <button type="button" onclick="compSave()">💾 Enregistrer cette compatibilité</button>
+  <button type="button" onclick="compDelete()">🗑️ Supprimer</button>
+  <div id="compMsg" style="font-size:.85rem;color:#cfe9d6;min-height:18px;margin:4px"></div>
   <label>Prénom ou pseudo de l'autre personne <input type="text" id="cname" size="16"></label>
   <label>Sa naissance <input type="date" id="cbirth"></label>
-  <label>Son heure (facultatif) <input type="time" id="ctime"></label>
-  <button type="button" onclick="compat()">Calculer</button>
-  <div><small>Votre propre naissance (date, heure, lieu) est celle saisie plus haut. Les informations de l'autre personne ne sont pas enregistrées.</small></div>
+  <label>Son heure <input type="time" id="ctime"></label>
+  <br>
+  <label>Sa ville de naissance <input type="text" id="ccity" placeholder="ex. Lyon" size="14"></label>
+  <label>Code postal <input type="text" id="ccp" placeholder="ex. 69000" size="7" maxlength="10"></label>
+  <label><select id="ccountry"><option value="FR">France</option><option value="">Autre pays (ville, pays)</option></select></label>
+  <button type="button" onclick="cLocate()">📍 Localiser</button>
+  <div id="cplaceStatus" style="min-height:20px;margin:4px;font-size:.9rem;color:#f6f1ea"></div>
+  <select id="cplaces" style="display:none;padding:6px;border-radius:8px" onchange="cPick()"></select>
+  <input type="hidden" id="clat"><input type="hidden" id="clon"><input type="hidden" id="ctz">
+  <button type="button" onclick="compat()">Calculer la compatibilité</button>
+  <div><small>Avec l'heure et la ville de naissance de chacun, l'ascendant est calculé : le résultat est bien plus précis. Votre propre thème utilise ce que vous avez saisi en haut. Une compatibilité enregistrée est conservée, chiffrée, sur cet appareil dans votre compte.</small></div>
 </div>
 <div style="margin:8px"><label style="margin:0 10px"><input type="radio" name="pm" id="pmM" checked> Je pioche moi-même dans le paquet</label><label style="margin:0 10px"><input type="radio" name="pm" id="pmA"> Tirage automatique</label></div>
 <div id="controls">
@@ -765,6 +778,61 @@ async function locate(){
     offlineFallback(city,'recherche en ligne indisponible');
   }
 }
+let CPLACE=null,CPLACES=[];
+function cOffline(city,reason){
+  const st=document.getElementById('cplaceStatus'),sel=document.getElementById('cplaces');
+  const c=LOCAL_CITIES[normName(city.split(',')[0])];
+  if(c){
+    CPLACES=[{lat:c[0],lon:c[1],tz:c[2],label:c[3]+' (liste intégrée)'}];
+    sel.innerHTML='<option value="0"></option>';sel.style.display='none';sel.value='0';cPick();
+    st.textContent+=' — '+reason;
+  }else{
+    CPLACE=null;
+    st.textContent=reason+". Lieu introuvable hors ligne : essayez une grande ville de la liste intégrée, ou reconnectez-vous pour la recherche complète.";
+    document.getElementById('clat').value='';document.getElementById('clon').value='';
+  }
+}
+function cPick(){
+  const p=CPLACES[document.getElementById('cplaces').value];if(!p)return;
+  CPLACE=p;document.getElementById('clat').value=p.lat.toFixed(4);document.getElementById('clon').value=p.lon.toFixed(4);
+  document.getElementById('cplaceStatus').textContent='📍 '+p.label+(p.tz?'':' — outre-mer : indiquez le décalage UTC');
+}
+async function cLocate(){
+  const city=document.getElementById('ccity').value.trim(),cp=document.getElementById('ccp').value.trim(),country=document.getElementById('ccountry').value;
+  const st=document.getElementById('cplaceStatus'),sel=document.getElementById('cplaces');
+  sel.style.display='none';
+  if(!city&&!cp){st.textContent='Saisissez une ville et/ou un code postal.';return}
+  if(navigator.onLine===false){cOffline(city,'hors ligne');return}
+  st.textContent='Recherche…';
+  try{
+    let list=[];
+    if(country==='FR'){
+      const q=new URLSearchParams({fields:'nom,centre,codesPostaux,codeDepartement',limit:'10'});
+      if(city)q.set('nom',city);
+      if(cp)q.set('codePostal',cp);
+      if(city&&!cp)q.set('boost','population');
+      const r=await fetch('https://geo.api.gouv.fr/communes?'+q);
+      if(!r.ok)throw new Error(r.status);
+      const j=await r.json();
+      list=j.filter(c=>c.centre).map(c=>({lat:c.centre.coordinates[1],lon:c.centre.coordinates[0],
+        tz:/^9[78]/.test(c.codeDepartement||'')?null:'Europe/Paris',
+        label:`${c.nom} (${(c.codesPostaux||[]).includes(cp)?cp:(c.codesPostaux||[])[0]||''}), France`}));
+    }else{
+      const r=await fetch('https://geocoding-api.open-meteo.com/v1/search?'+new URLSearchParams({name:city||cp,count:'10',language:'fr',format:'json'}));
+      if(!r.ok)throw new Error(r.status);
+      const j=await r.json();
+      list=(j.results||[]).map(c=>({lat:c.latitude,lon:c.longitude,tz:c.timezone||null,
+        label:`${c.name}${c.admin1?', '+c.admin1:''}${c.country?', '+c.country:''}`}));
+    }
+    if(!list.length){st.textContent='Aucun lieu trouvé : vérifiez l\'orthographe ou le code postal.';CPLACE=null;return}
+    CPLACES=list;
+    sel.innerHTML=list.map((p,i)=>`<option value="${i}">${esc(p.label)}</option>`).join('');
+    sel.style.display=list.length>1?'inline-block':'none';
+    sel.value='0';cPick();
+  }catch(e){
+    cOffline(city,'recherche en ligne indisponible');
+  }
+}
 function astro(mode){
   mode=mode==='transit'?'transit':'natal';
   const b=document.getElementById('birth').value;
@@ -980,8 +1048,13 @@ function numero(){
 }
 
 /*COMPAT*/
-const CROLE={soleil:"l'identité",lune:"les émotions",mercure:"la communication",venus:"l'affection",mars:"le désir et l'action",jupiter:"la confiance",saturne:"l'engagement",uranus:"le besoin de liberté",pluton:"l'intensité"};
+const CROLE={asc:"l'image que l'on donne",soleil:"l'identité",lune:"les émotions",mercure:"la communication",venus:"l'affection",mars:"le désir et l'action",jupiter:"la confiance",saturne:"l'engagement",uranus:"le besoin de liberté",pluton:"l'intensité"};
 const CPAIR={
+ 'asc-soleil':{c:"Une impression immédiate et forte : chacun reconnaît spontanément chez l'autre ce qu'il est vraiment.",h:"Le courant passe facilement dès la première rencontre ; vous vous reconnaissez.",t:"Une première impression qui peut dérouter : prenez le temps de vous découvrir."},
+ 'asc-lune':{c:"Une sensation de familiarité et de sécurité dès les premiers instants.",h:"Vous vous sentez accueillis et à l'aise ensemble.",t:"L'image que l'un donne ne correspond pas toujours aux besoins de l'autre ; parlez-en."},
+ 'asc-venus':{c:"Un charme immédiat : chacun plaît naturellement à l'autre.",h:"Attirance douce et sympathie spontanée.",t:"Un attrait réel mais parfois mal compris ; laissez du temps à la relation."},
+ 'asc-mars':{c:"Une attirance vive et directe, parfois impulsive.",h:"Une stimulation agréable : l'un donne à l'autre l'envie d'agir.",t:"Une réaction un peu vive dès la rencontre : l'étincelle peut aussi irriter."},
+ 'asc-asc':{c:"Même image et mêmes premières impressions : vous abordez les autres de la même façon.",h:"Vos façons d'aborder le monde s'accordent bien.",t:"Vos styles d'approche diffèrent : la complicité demande un peu d'apprivoisement."},
  'soleil-soleil':{c:"Vous vous ressemblez dans votre façon d'être au monde : reconnaissance immédiate, avec le risque de vous faire de l'ombre.",h:"Vos personnalités se complètent naturellement ; chacun encourage l'autre à être pleinement lui-même.",t:"Deux volontés différentes : vous vous stimulez autant que vous vous défiez. Le respect des différences est la clé."},
  'lune-lune':{c:"Vous ressentez les choses de la même façon : un lien émotionnel instinctif et un foyer facile à créer.",h:"Vos besoins affectifs s'accordent : vous vous comprenez sans beaucoup de mots.",t:"Vos besoins de sécurité diffèrent ; mettre des mots sur vos émotions évite bien des incompréhensions."},
  'lune-soleil':{c:"Union « cœur et âme » : l'un éclaire, l'autre accueille, avec un sentiment de familiarité profonde.",h:"L'un rassure, l'autre valorise : un lien doux qui nourrit la confiance.",t:"L'un peut se sentir mal compris par l'autre ; parlez franchement de vos attentes."},
@@ -1014,10 +1087,10 @@ function cText(pa,pb,k){
 }
 const CHEAVY=new Set(['soleil-soleil','lune-lune','lune-soleil','mars-venus','lune-venus','soleil-venus','lune-mars','mars-soleil','venus-venus','mars-mars'].map(k=>k.split('-').sort().join('-')));
 const CCATS=[
- {id:'att',n:'Attirance et passion',keys:['mars-venus','mars-soleil','mars-mars','soleil-venus','mars-pluton','pluton-venus']},
- {id:'emo',n:'Complicité émotionnelle',keys:['lune-lune','lune-soleil','lune-venus','lune-mars','lune-mercure']},
+ {id:'att',n:'Attirance et passion',keys:['mars-venus','mars-soleil','mars-mars','soleil-venus','mars-pluton','pluton-venus','asc-mars','asc-venus']},
+ {id:'emo',n:'Complicité émotionnelle',keys:['lune-lune','lune-soleil','lune-venus','lune-mars','lune-mercure','asc-lune','asc-soleil']},
  {id:'dia',n:'Dialogue et entente',keys:['mercure-mercure','mercure-soleil','mercure-venus','mercure-mars','lune-mercure']},
- {id:'vie',n:'Projet de vie à deux',keys:['soleil-soleil','venus-venus'],outer:true}
+ {id:'vie',n:'Projet de vie à deux',keys:['soleil-soleil','venus-venus','asc-asc'],outer:true}
 ];
 CCATS.forEach(c=>{c.set=new Set(c.keys.map(k=>k.split('-').sort().join('-')))});
 const ELN=['feu','terre','air','eau'];
@@ -1032,18 +1105,28 @@ function compat(){
   if(!b){msg.textContent="Saisissez d'abord votre date de naissance (en haut).";return}
   if(!cb){msg.textContent="Saisissez la date de naissance de l'autre personne.";return}
   msg.textContent='';table.innerHTML='';synth.style.display='none';prof.style.display='none';document.getElementById('cal').style.display='none';
-  const sky=(ds,ts,own)=>{
+  const chart=(ds,ts,pre,place)=>{
     const [y,mo,d]=ds.split('-').map(Number),[hh,mm]=ts?ts.split(':').map(Number):[12,0];
-    let tz=own?parseFloat(document.getElementById('tz').value):NaN;
-    if(isNaN(tz))tz=(own&&PLACE&&PLACE.tz)?tzOffset(PLACE.tz,y,mo,d,hh,mm):tzOffset('Europe/Paris',y,mo,d,hh,mm);
-    return skyAt(toJD(Date.UTC(y,mo-1,d,hh-tz,mm)));
+    const lat=parseCoord(document.getElementById(pre+'lat').value.trim(),true),lon=parseCoord(document.getElementById(pre+'lon').value.trim(),false);
+    const hasPlace=!isNaN(lat)&&!isNaN(lon);
+    let tz=parseFloat(document.getElementById(pre+'tz').value);
+    if(isNaN(tz)){
+      if(place&&place.tz)tz=tzOffset(place.tz,y,mo,d,hh,mm);
+      else if(hasPlace&&lat>=41&&lat<=51.5&&lon>=-5.5&&lon<=9.8)tz=tzOffset('Europe/Paris',y,mo,d,hh,mm);
+      else if(hasPlace)tz=Math.round(lon/15);
+      else tz=tzOffset('Europe/Paris',y,mo,d,hh,mm);
+    }
+    const jb=toJD(Date.UTC(y,mo-1,d,hh-tz,mm)),sk=skyAt(jb);
+    if(ts&&hasPlace)sk.asc=ascendant(jb,lat,lon);
+    return sk;
   };
   const tA=document.getElementById('btime').value,tB=document.getElementById('ctime').value;
-  const A=sky(b,tA,true),B=sky(cb,tB,false);
+  const A=chart(b,tA,'',PLACE),B=chart(cb,tB,'c',CPLACE);
   const nA=esc(document.getElementById('name').value.trim())||'Vous',nB=esc(document.getElementById('cname').value.trim())||'Partenaire';
-  const pts=[...CPERS,...COUTER],items=[];
-  pts.forEach(pa=>pts.forEach(pb=>{
+  const ptsA=[...CPERS,...COUTER,...(A.asc!==undefined?['asc']:[])],ptsB=[...CPERS,...COUTER,...(B.asc!==undefined?['asc']:[])],items=[];
+  ptsA.forEach(pa=>ptsB.forEach(pb=>{
     if(COUTER.includes(pa)&&COUTER.includes(pb))return;
+    if((pa==='asc'||pb==='asc')&&!['soleil','lune','venus','mars','asc'].includes(pa==='asc'?pb:pa))return;
     const outer=COUTER.includes(pa)||COUTER.includes(pb);
     const key=cKey(pa,pb);
     ASP.forEach(S=>{
@@ -1086,11 +1169,14 @@ function compat(){
   cats.forEach(c=>{h+=`<div>${c.n} : <b>${c.v} %</b><div class="bar"><i style="width:${c.v}%"></i></div></div>`});
   h+=`<h2>Vos astres côte à côte</h2><table><tr><th>Astre</th><th>${nA}</th><th>${nB}</th></tr>`;
   CPERS.forEach(p=>{h+=`<tr><td>${PNAME[p]}</td><td>${SIGNES[sg(A[p])]}</td><td>${SIGNES[sg(B[p])]}</td></tr>`});
+  if(A.asc!==undefined||B.asc!==undefined)h+=`<tr><td>Ascendant</td><td>${A.asc!==undefined?SIGNES[sg(A.asc)]:'—'}</td><td>${B.asc!==undefined?SIGNES[sg(B.asc)]:'—'}</td></tr>`;
   h+=`</table><p>${ELPAIR[ek]}</p>`;
-  if(!tA||!tB)h+=`<p><small>Sans heure de naissance, la position de la Lune est approximative (heure fixée à midi).</small></p>`;
+  const noT=[!tA?nA:'',!tB?nB:''].filter(Boolean),noAsc=[A.asc===undefined?nA:'',B.asc===undefined?nB:''].filter(Boolean);
+  if(noT.length)h+=`<p><small>Sans heure de naissance (${noT.join(' et ')}), la Lune est approximative : l'heure est fixée à midi.</small></p>`;
+  if(noAsc.length)h+=`<p><small>Pour calculer l'ascendant (${noAsc.join(' et ')}), renseignez l'heure et la ville de naissance.</small></p>`;
   h+=`<h2>Points forts du couple</h2>`+(strong.length?strong.map(line).join(''):`<p>Peu de liens marqués entre vos thèmes : la relation se construira surtout par vos choix.</p>`);
   h+=`<h2>Points d'attention</h2>`+(warn.length?warn.map(line).join(''):`<p>Aucune tension marquée entre vos thèmes.</p>`);
-  h+=`<p><small>Compatibilité calculée à partir des positions des planètes de vos deux thèmes (synastrie simplifiée, sans ascendant ni maisons). Les informations de l'autre personne ne sont pas enregistrées. L'astrologie relève du divertissement et de la réflexion personnelle : une relation dépend avant tout des personnes qui la vivent.</small></p>`;
+  h+=`<p><small>Compatibilité calculée à partir des positions des planètes de vos deux thèmes (synastrie simplifiée${A.asc!==undefined&&B.asc!==undefined?', avec les ascendants':''}, sans maisons). Les informations de l'autre personne ne sont gardées que si vous enregistrez la compatibilité. L'astrologie relève du divertissement et de la réflexion personnelle : une relation dépend avant tout des personnes qui la vivent.</small></p>`;
   const el=document.getElementById('astro');el.dataset.mode='compat';el.innerHTML=h;el.style.display='block';
   el.scrollIntoView({behavior:'smooth'});
 }
@@ -1447,7 +1533,8 @@ async function shareLink(){
 (function(){const n=new Date();document.getElementById('cmonth').value=n.getFullYear()+'-'+String(n.getMonth()+1).padStart(2,'0')})();
 if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol))navigator.serviceWorker.register('sw.js').catch(()=>{});
 
-const LEGACY_KEY='oracle_profils_v1',PIDS=['name','birth','btime','city','cp','country','lat','lon','tz'];
+const LEGACY_KEY='oracle_profils_v1',PIDS=['name','birth','btime','city','cp','country','lat','lon','tz'],
+  CMAP=[['cname','name'],['cbirth','birth'],['ctime','btime'],['ccity','city'],['ccp','cp'],['ccountry','country'],['clat','lat'],['clon','lon'],['ctz','tz']],CPIDS=CMAP.map(x=>x[0]);
 const ACC_KEY='oracle_accounts_v1',SESS_KEY='oracle_sess',profKey=e=>'oracle_prof_v2_'+e;
 let SESSION=null,PROFILES=[],AUTH_MODE='login',FAILS=0,LOCK_UNTIL=0;
 function profGet(){return PROFILES}
@@ -1529,11 +1616,11 @@ async function authSubmit(){
   }catch(e){authMsg("Une erreur est survenue : "+(e&&e.message?e.message:e))}
 }
 function clearScreen(){
-  PIDS.forEach(id=>{const e=document.getElementById(id);if(e)e.value=''});
+  PIDS.concat(CPIDS).forEach(id=>{const e=document.getElementById(id);if(e)e.value=(id==='country'||id==='ccountry')?'FR':''});
   ['astro','cal','synth','profile'].forEach(id=>{const e=document.getElementById(id);e.innerHTML='';e.style.display='none'});
   document.getElementById('table').innerHTML='';
-  document.getElementById('placeStatus').textContent='';
-  document.getElementById('shareMsg').textContent='';PLACE=null;
+  document.getElementById('placeStatus').textContent='';document.getElementById('cplaceStatus').textContent='';
+  document.getElementById('shareMsg').textContent='';PLACE=null;CPLACE=null;
 }
 function logout(){
   SESSION=null;PROFILES=[];
@@ -1558,8 +1645,47 @@ async function initAuth(){
 function profMsg(t){document.getElementById('profMsg').textContent=t}
 function profRefresh(sel){
   const a=profGet(),s=document.getElementById('profSel');
-  s.innerHTML='<option value="">— profils enregistrés ('+a.length+') —</option>'+a.map((p,i)=>`<option value="${i}">${esc(p.label)}</option>`).join('');
+  s.innerHTML='<option value="">— profils enregistrés ('+a.filter(p=>p.kind!=='compat').length+') —</option>'+a.map((p,i)=>p.kind==='compat'?'':`<option value="${i}">${esc(p.label)}</option>`).join('');
   if(sel!==undefined&&sel!==null)s.value=String(sel);
+  compRefresh();
+}
+function compMsg(t){document.getElementById('compMsg').textContent=t}
+function compRefresh(sel){
+  const a=profGet(),s=document.getElementById('compSel');
+  s.innerHTML='<option value="">— compatibilités enregistrées ('+a.filter(p=>p.kind==='compat').length+') —</option>'+a.map((p,i)=>p.kind==='compat'?`<option value="${i}">${esc(p.label)}</option>`:'').join('');
+  if(sel!==undefined&&sel!==null)s.value=String(sel);
+}
+const plc=p=>p?{lat:p.lat,lon:p.lon,tz:p.tz,label:p.label}:null;
+function compSave(){
+  const mine={},data={};
+  PIDS.forEach(id=>mine[id]=document.getElementById(id).value);
+  CMAP.forEach(([cid,k])=>data[k]=document.getElementById(cid).value);
+  if(!mine.birth||!data.birth){compMsg("Saisissez votre date de naissance et celle de l'autre personne avant d'enregistrer.");return}
+  const label='💞 '+(mine.name.trim()||'Moi')+' & '+(data.name.trim()||data.birth)+' · '+data.birth;
+  const a=profGet(),p={kind:'compat',label,data,place:plc(CPLACE),mine,minePlace:plc(PLACE)};
+  let i=a.findIndex(x=>x.label.toLowerCase()===label.toLowerCase());
+  const upd=i>=0;if(upd)a[i]=p;else{a.push(p);i=a.length-1}
+  profSet(a);profRefresh();compRefresh(i);
+  compMsg((upd?'Compatibilité mise à jour : ':'Compatibilité enregistrée : ')+label);
+}
+function compLoad(){
+  const v=document.getElementById('compSel').value;if(v==='')return;
+  const p=profGet()[+v];if(!p||p.kind!=='compat')return;
+  PIDS.forEach(id=>{document.getElementById(id).value=(p.mine&&p.mine[id])??''});
+  PLACE=p.minePlace||null;
+  document.getElementById('placeStatus').textContent=PLACE?'📍 '+PLACE.label:'';
+  document.getElementById('places').style.display='none';
+  CMAP.forEach(([cid,k])=>{document.getElementById(cid).value=p.data[k]??''});
+  CPLACE=p.place||null;
+  document.getElementById('cplaceStatus').textContent=CPLACE?'📍 '+CPLACE.label:'';
+  document.getElementById('cplaces').style.display='none';
+  compMsg('Compatibilité chargée : '+p.label);
+  compat();
+}
+function compDelete(){
+  const v=document.getElementById('compSel').value;if(v===''){compMsg("Choisissez d'abord une compatibilité.");return}
+  const a=profGet(),p=a[+v];if(!p||!window.confirm('Supprimer « '+p.label+' » ?'))return;
+  a.splice(+v,1);profSet(a);profRefresh();compMsg('Compatibilité supprimée.');
 }
 function profSave(){
   const d={};PIDS.forEach(id=>d[id]=document.getElementById(id).value);
@@ -1602,7 +1728,7 @@ function profImport(inp){
       list.forEach(p=>{
         if(!p||typeof p.label!=='string'||!p.data||typeof p.data!=='object'||!/^\d{4}-\d{2}-\d{2}$/.test(p.data.birth||''))return;
         const clean={};PIDS.forEach(id=>clean[id]=String(p.data[id]??''));
-        const q={label:p.label.slice(0,80),data:clean,place:(p.place&&isFinite(p.place.lat)&&isFinite(p.place.lon))?{lat:+p.place.lat,lon:+p.place.lon,tz:typeof p.place.tz==='string'?p.place.tz:null,label:String(p.place.label||'')}:null};
+        const q={label:p.label.slice(0,80),data:clean,kind:p.kind==='compat'?'compat':undefined,mine:(p.kind==='compat'&&p.mine&&typeof p.mine==='object')?(()=>{const m={};PIDS.forEach(id=>m[id]=String(p.mine[id]??''));return m})():undefined,minePlace:(p.kind==='compat'&&p.minePlace&&isFinite(p.minePlace.lat)&&isFinite(p.minePlace.lon))?{lat:+p.minePlace.lat,lon:+p.minePlace.lon,tz:typeof p.minePlace.tz==='string'?p.minePlace.tz:null,label:String(p.minePlace.label||'')}:undefined,place:(p.place&&isFinite(p.place.lat)&&isFinite(p.place.lon))?{lat:+p.place.lat,lon:+p.place.lon,tz:typeof p.place.tz==='string'?p.place.tz:null,label:String(p.place.label||'')}:null};
         const i=a.findIndex(x=>x.label.toLowerCase()===q.label.toLowerCase());
         if(i>=0)a[i]=q;else a.push(q);n++;
       });
