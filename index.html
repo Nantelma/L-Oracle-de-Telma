@@ -3,15 +3,15 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>L'oracle de Telma</title>
+<title>L'Oracle de Telma</title>
 <meta name="description" content="Tirages de cartes, thème astral, numérologie et calendrier lunaire.">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="L'oracle de Telma">
-<meta property="og:title" content="L'oracle de Telma">
+<meta property="og:site_name" content="L'Oracle de Telma">
+<meta property="og:title" content="L'Oracle de Telma">
 <meta property="og:description" content="Tirages de cartes, thème astral, numérologie et calendrier lunaire.">
 <meta property="og:image" content="icon-512.png">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="L'oracle de Telma">
+<meta name="twitter:title" content="L'Oracle de Telma">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#356064">
 <link rel="icon" href="icon-192.png">
@@ -68,6 +68,26 @@
   #cal table{border-collapse:collapse;width:100%;margin:8px 0}
   #cal th,#cal td{padding:4px 8px;border-bottom:1px solid rgba(0,0,0,.1);text-align:left}#cal th{color:var(--ink);font-weight:bold}
   @media(max-width:520px){.cell{min-height:52px;font-size:.62rem}}
+  header.top{padding-bottom:4px}
+  .sec,.pane{max-width:920px;margin:12px auto;padding:12px 16px;background:rgba(246,241,234,.08);border:1px solid var(--line);border-radius:16px;box-sizing:border-box}
+  .pane h2{margin:4px 0 6px;font-weight:normal;letter-spacing:1px}
+  h3.step{margin:16px 0 4px;font-weight:normal;font-size:1.05rem;color:var(--blush);border-top:1px solid var(--line);padding-top:10px}
+  h3.step:first-of-type{border-top:0}
+  #profDet{max-width:none;font-size:1rem}
+  #profDet>summary{font-size:1.15rem;font-weight:bold;opacity:1;padding:4px 0}
+  #profDet>summary small{font-weight:normal;opacity:.8}
+  #mainmenu{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;margin:16px 8px}
+  button.mt{width:260px;display:flex;flex-direction:column;align-items:center;gap:2px;padding:14px 12px;border-radius:18px;background:rgba(246,241,234,.1);border:1.5px solid var(--sage);color:var(--cream);text-align:center}
+  button.mt .mti{font-size:2.3rem}button.mt b{font-size:1.1rem}button.mt small{opacity:.85;font-size:.78rem}
+  button.mt.on{background:var(--blush);color:var(--ink);border-color:var(--rose);box-shadow:0 2px 12px rgba(0,0,0,.3)}
+  .tiles{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:8px 0}
+  button.tile{width:200px;min-height:112px;display:flex;flex-direction:column;align-items:center;gap:2px;padding:12px 10px;border-radius:14px;background:var(--cream);border:1.5px solid var(--sage);color:var(--ink);text-align:center}
+  button.tile:hover{background:var(--blush)}
+  button.tile .dki{font-size:2rem}button.tile small{opacity:.8;font-size:.76rem;line-height:1.25}
+  .chips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:6px 0}
+  .chips label{padding:8px 14px;border:1.5px solid var(--sage);border-radius:20px;cursor:pointer;background:rgba(246,241,234,.08)}
+  .opt{margin:8px}
+  .deckinfo{margin:4px 10px;font-size:.95rem}
   #deckPick{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:12px 8px 4px}
   button.dk{width:210px;display:flex;flex-direction:column;align-items:center;gap:2px;padding:12px 10px;border-radius:14px;background:rgba(246,241,234,.1);border:1.5px solid var(--sage);color:var(--cream);cursor:pointer;text-align:center}
   button.dk .dki{font-size:2rem}button.dk small{opacity:.85;font-size:.78rem}
@@ -107,7 +127,7 @@
   @media print{
     @page{margin:14mm}
     body{background:#fff!important;color:#000!important;min-height:0;padding:0}
-    #auth,.logo,h1,.sub,#userbar,#profbar,#form,#controls,#sharebar,#msg,#profile,#table,#synth,.noprint,.calhead button,details{display:none!important}
+    #auth,.logo,h1,.sub,#userbar,#profbar,#form,#controls,#sharebar,#msg,#profile,#table,#synth,.noprint,.calhead button,details,header.top,.sec,.pane,#mainmenu,#cform{display:none!important}
     #astro,#cal{display:block;max-width:none!important;margin:0!important;padding:0!important;border:0!important;background:none!important;color:#000!important;font-size:11pt}
     #astro *,#cal *{color:#000!important;background:none!important;opacity:1!important}
     #astro h2,#cal h2{border-bottom:1px solid #8aa;break-after:avoid;margin-top:14px}
@@ -125,7 +145,7 @@
 <body class="locked">
 <div id="auth"><div class="authbox">
   <div class="logo"></div>
-  <h1>L'oracle de Telma</h1>
+  <h1>L'Oracle de Telma</h1>
   <div class="tabs"><button type="button" id="tabLogin" class="on" onclick="authTab('login')">Se connecter</button><button type="button" id="tabSignup" onclick="authTab('signup')">Créer un compte</button></div>
   <form onsubmit="authSubmit();return false" autocomplete="on">
     <input type="email" id="aemail" placeholder="Adresse e-mail" autocomplete="email" required>
@@ -137,11 +157,16 @@
   <small>Le compte est enregistré uniquement sur cet appareil : aucun e-mail n'est envoyé, l'adresse n'est pas vérifiée et le mot de passe ne peut pas être récupéré s'il est perdu. Vos profils sont chiffrés avec votre mot de passe.</small>
 </div></div>
 <div id="app">
+<header class="top">
 <div class="logo"></div>
-<h1>L'oracle de Telma</h1>
+<h1>L'Oracle de Telma</h1>
+<p class="sub">Cartes, astrologie, numérologie et calendrier · fonctionne aussi hors ligne</p>
 <div id="userbar"><span id="whoami"></span> <button type="button" onclick="logout()">Se déconnecter</button> <button type="button" onclick="deleteAccount()">Supprimer mon compte</button></div>
-<p class="sub">Entrez votre date de naissance pour commencer. Fonctionne aussi hors ligne.</p>
+</header>
 
+<section class="sec" id="secProfil">
+<details id="profDet" open>
+<summary>👤 Mon profil <small>· commencez par votre date de naissance</small></summary>
 <div id="profbar" style="margin:8px">
   <select id="profSel" onchange="profLoad()" style="padding:8px;border-radius:10px;max-width:220px"><option value="">— profils enregistrés —</option></select>
   <button type="button" onclick="profSave()">💾 Enregistrer</button>
@@ -154,7 +179,6 @@
 <div id="form">
   <label>Prénom ou pseudo <input type="text" id="name" placeholder="facultatif" size="20"></label>
   <label>Naissance <input type="date" id="birth"></label>
-  <label><input type="checkbox" id="daily"> Tirage du jour (identique toute la journée)</label>
   <br>
   <label>Heure de naissance <input type="time" id="btime"></label>
   <label>Ville <input type="text" id="city" placeholder="ex. Nîmes" size="14"></label>
@@ -165,10 +189,41 @@
   <select id="places" style="display:none;padding:6px;border-radius:8px" onchange="pickPlace()"></select>
   <input type="hidden" id="lat"><input type="hidden" id="lon"><input type="hidden" id="tz">
   <small style="opacity:.85">L'heure et le lieu de naissance sont facultatifs : ils servent à calculer l'ascendant et les maisons.</small>
-  <br><label>Transits à partir du <input type="date" id="tdate"></label>
-  <label>Mois du calendrier <input type="month" id="cmonth"></label>
 </div>
-<div id="cform" style="display:none;margin:8px;padding:8px">
+</details>
+</section>
+
+<nav id="mainmenu">
+  <button type="button" class="mt on" data-p="tirages" onclick="showPane('tirages')"><span class="mti">🃏</span><b>Tirages</b><small>Général · Amour · Professionnel</small></button>
+  <button type="button" class="mt" data-p="astro" onclick="showPane('astro')"><span class="mti">🔭</span><b>Astrologie</b><small>Thème astral · Transits · Compatibilité</small></button>
+  <button type="button" class="mt" data-p="autres" onclick="showPane('autres')"><span class="mti">✨</span><b>Autres</b><small>Numérologie · Calendrier · PDF · Partage</small></button>
+</nav>
+
+<section class="pane" id="pane-tirages">
+  <h2>🃏 Tirages de cartes</h2>
+  <h3 class="step">1 · Choisissez votre jeu</h3>
+  <div id="deckPick">
+    <button type="button" class="dk on" data-d="general" onclick="setDeckMode('general')"><span class="dki">🔮</span><b>Jeu général</b><small>44 cartes · message du jour et orientation de vie</small></button>
+    <button type="button" class="dk" data-d="amour" onclick="setDeckMode('amour')"><span class="dki">💞</span><b>Amour &amp; relations</b><small>rencontre, couple, relation, cœur</small></button>
+    <button type="button" class="dk" data-d="pro" onclick="setDeckMode('pro')"><span class="dki">💼</span><b>Professionnel</b><small>travail, projets, argent, carrière</small></button>
+  </div>
+  <p id="spreadInfo" class="deckinfo"></p>
+  <h3 class="step">2 · Choisissez votre type de tirage</h3>
+  <div id="pgWrap" style="display:none;margin:6px"><label>Personne recherchée (portrait de la rencontre) <select id="pgender"><option value="">Un homme ou une femme</option><option value="h">Un homme</option><option value="f">Une femme</option></select></label></div>
+  <div id="drawTiles" class="tiles"></div>
+  <h3 class="step">3 · Votre façon de tirer</h3>
+  <div class="chips"><label><input type="radio" name="pm" id="pmM" checked> 🤲 Je pioche moi-même dans le paquet</label><label><input type="radio" name="pm" id="pmA"> 🎲 Tirage automatique</label><label><input type="checkbox" id="daily"> 📆 Tirage du jour (identique toute la journée)</label></div>
+</section>
+
+<section class="pane" id="pane-astro" style="display:none">
+  <h2>🔭 Astrologie</h2>
+  <div class="tiles">
+    <button type="button" class="tile" onclick="astro('natal')"><span class="dki">🔭</span><b>Thème astral</b><small>Soleil, Lune, ascendant, planètes</small></button>
+    <button type="button" class="tile" onclick="astro('transit')"><span class="dki">🌗</span><b>Transits</b><small>Ciel du jour et dates clés</small></button>
+    <button type="button" class="tile" onclick="compatOpen()"><span class="dki">💞</span><b>Compatibilité amoureuse</b><small>À deux, avec les thèmes astraux</small></button>
+  </div>
+  <div class="opt"><label>Transits à partir du <input type="date" id="tdate"></label></div>
+  <div id="cform" style="display:none;margin:8px;padding:8px">
   <b>💞 Compatibilité amoureuse</b><br>
   <select id="compSel" onchange="compLoad()" style="padding:8px;border-radius:10px;max-width:260px"><option value="">— compatibilités enregistrées —</option></select>
   <button type="button" onclick="compSave()">💾 Enregistrer cette compatibilité</button>
@@ -188,28 +243,19 @@
   <button type="button" onclick="compat()">Calculer la compatibilité</button>
   <div><small>Avec l'heure et la ville de naissance de chacun, l'ascendant est calculé : le résultat est bien plus précis. Votre propre thème utilise ce que vous avez saisi en haut. Une compatibilité enregistrée est conservée, chiffrée, sur cet appareil dans votre compte.</small></div>
 </div>
-<div id="deckPick">
-  <button type="button" class="dk on" data-d="general" onclick="setDeckMode('general')"><span class="dki">🔮</span><b>Jeu général</b><small>44 cartes · message du jour et orientation de vie</small></button>
-  <button type="button" class="dk" data-d="amour" onclick="setDeckMode('amour')"><span class="dki">💞</span><b>Amour &amp; relations</b><small>30 cartes · rencontre, couple, relation, cœur</small></button>
-  <button type="button" class="dk" data-d="pro" onclick="setDeckMode('pro')"><span class="dki">💼</span><b>Professionnel</b><small>30 cartes · travail, projets, argent, carrière</small></button>
-</div>
-<p id="spreadInfo" style="margin:4px 10px"></p>
-<div id="pgWrap" style="display:none;margin:6px"><label>Personne recherchée (portrait de la rencontre) <select id="pgender"><option value="">Un homme ou une femme</option><option value="h">Un homme</option><option value="f">Une femme</option></select></label></div>
-<div style="margin:8px"><label style="margin:0 10px"><input type="radio" name="pm" id="pmM" checked> Je pioche moi-même dans le paquet</label><label style="margin:0 10px"><input type="radio" name="pm" id="pmA"> Tirage automatique</label></div>
-<div id="controls">
-  <button onclick="draw('un')">1 carte</button>
-  <button onclick="draw('trois')">Tirage à 3 cartes</button>
-  <button onclick="draw('cinq')">Tirage à 5 cartes</button>
-  <button onclick="draw('sept')">Tirage approfondi (7 cartes)</button>
-  <button id="btnSpecial" onclick="draw(SPECIAL[CURDECK])" style="display:none"></button>
-  <button onclick="astro('natal')">🔭 Thème astral</button>
-  <button onclick="astro('transit')">🌗 Transits</button>
-  <button onclick="compatOpen()">💞 Compatibilité amoureuse</button>
-  <button onclick="numero()">🔢 Numérologie</button>
-  <button onclick="calendar()">📅 Calendrier du mois</button>
-  <button onclick="savePDF()">📄 Télécharger en PDF</button>
-</div>
-<div id="sharebar" style="margin:6px"><button onclick="shareLink()">🔗 Partager le lien</button> <label style="font-size:.85rem"><input type="checkbox" id="incl"> inclure mes données de naissance dans le lien</label><div id="shareMsg" style="font-size:.85rem;color:#cfe9d6;min-height:18px;margin:4px 10px"></div></div>
+</section>
+
+<section class="pane" id="pane-autres" style="display:none">
+  <h2>✨ Autres</h2>
+  <div class="tiles">
+    <button type="button" class="tile" onclick="numero()"><span class="dki">🔢</span><b>Numérologie</b><small>Chemin de vie, année personnelle</small></button>
+    <button type="button" class="tile" onclick="calendar()"><span class="dki">📅</span><b>Calendrier du mois</b><small>Lune et jours clés</small></button>
+    <button type="button" class="tile" onclick="savePDF()"><span class="dki">📄</span><b>Télécharger en PDF</b><small>Le dernier résultat affiché</small></button>
+    <button type="button" class="tile" onclick="shareLink()"><span class="dki">🔗</span><b>Partager le lien</b><small>Copier le lien de l'application</small></button>
+  </div>
+  <div class="opt"><label>Mois du calendrier <input type="month" id="cmonth"></label> <label style="font-size:.85rem"><input type="checkbox" id="incl"> inclure mes données de naissance dans le lien</label></div>
+  <div id="shareMsg" style="font-size:.85rem;color:#cfe9d6;min-height:18px;margin:4px 10px"></div>
+</section>
 <div id="msg"></div>
 <div id="profile"></div>
 <div id="table"></div>
@@ -617,15 +663,25 @@ const DECKS={
 let CURDECK='general';
 const curDeck=()=>DECKS[CURDECK].cards,curSpreads=()=>DECKS[CURDECK].spreads;
 const DKDESC={general:'44 cartes · message du jour et orientation de vie',amour:'30 cartes de situation + 16 personnages, 13 milieux professionnels et 11 lieux de rencontre',pro:'30 cartes de situation + 20 domaines professionnels et 10 cadres de travail'};
+const TILEICO={un:'🎴',trois:'🃏',cinq:'✨',sept:'🌟'};
 function setDeckMode(id){
   if(!DECKS[id])id='general';
   CURDECK=id;
   document.querySelectorAll('#deckPick .dk').forEach(b=>b.classList.toggle('on',b.dataset.d===id));
   const s=DECKS[id].spreads,sp=SPECIAL[id];
-  document.getElementById('spreadInfo').innerHTML=`<b>${DECKS[id].icon} Jeu ${DECKS[id].name}</b> : ${DKDESC[id]}.<br><small>3 cartes : ${s.trois.map(x=>x.p).join(' · ')} — 5 cartes : ${s.cinq.map(x=>x.p).join(' · ')} — 7 cartes : tirage approfondi`+(sp?`<br>${SPECNAME[id]} : ${s[sp].map(x=>x.p).join(' · ')}`:'')+`</small>`;
-  const bs=document.getElementById('btnSpecial');bs.style.display=sp?'':'none';bs.textContent=sp?SPECNAME[id]+' (5 cartes)':'';
+  document.getElementById('spreadInfo').innerHTML=`<b>${DECKS[id].icon} Jeu ${DECKS[id].name}</b> : ${DKDESC[id]}.`;
+  let h='';
+  [['un','1 carte'],['trois','3 cartes'],['cinq','5 cartes'],['sept','7 cartes · approfondi']].forEach(([k,l])=>{
+    h+=`<button type="button" class="tile" onclick="draw('${k}')"><span class="dki">${TILEICO[k]}</span><b>${l}</b><small>${s[k].map(x=>x.p).join(' · ')}</small></button>`;
+  });
+  if(sp)h+=`<button type="button" class="tile" onclick="draw('${sp}')"><span class="dki">${SPECNAME[id].slice(0,2)}</span><b>${SPECNAME[id].slice(3)}</b><small>${s[sp].map(x=>x.p).join(' · ')}</small></button>`;
+  document.getElementById('drawTiles').innerHTML=h;
   document.getElementById('pgWrap').style.display=id==='amour'?'':'none';
   table.innerHTML='';synth.style.display='none';
+}
+function showPane(id){
+  document.querySelectorAll('#mainmenu .mt').forEach(b=>b.classList.toggle('on',b.dataset.p===id));
+  document.querySelectorAll('.pane').forEach(p=>{p.style.display=p.id==='pane-'+id?'':'none'});
 }
 
 const signs=[
@@ -1657,7 +1713,7 @@ function calDay(dd){
 async function shareLink(){
   const sm=document.getElementById('shareMsg');
   const show=(head,withData)=>{
-    sm.innerHTML=`${head} : <b>L'oracle de Telma</b>${withData?' <small>(avec vos données de naissance)</small>':''}<br><small>Dans un e-mail ou un document, il s'affiche sous ce nom. Dans une messagerie, il apparaît avec son aperçu « L'oracle de Telma ».</small>`;
+    sm.innerHTML=`${head} : <b>L'Oracle de Telma</b>${withData?' <small>(avec vos données de naissance)</small>':''}<br><small>Dans un e-mail ou un document, il s'affiche sous ce nom. Dans une messagerie, il apparaît avec son aperçu « L'Oracle de Telma ».</small>`;
   };
   if(!/^https?:$/.test(location.protocol)){
     sm.innerHTML="Pour obtenir un lien à envoyer, mettez le dossier en ligne (Netlify ou GitHub Pages). En attendant, vous pouvez envoyer le fichier <b>index.html</b> : il fonctionne hors ligne chez votre destinataire.";return}
@@ -1669,11 +1725,11 @@ async function shareLink(){
     url+='#'+p;
   }
   if(navigator.share){
-    try{await navigator.share({title:"L'oracle de Telma",text:"Cartes, astrologie, numérologie et calendrier",url});show('✅ Lien partagé',withData);return}
+    try{await navigator.share({title:"L'Oracle de Telma",text:"Cartes, astrologie, numérologie et calendrier",url});show('✅ Lien partagé',withData);return}
     catch(e){if(e&&e.name==='AbortError')return}
   }
   try{
-    const html=`<a href="${url.replace(/"/g,'%22')}">L'oracle de Telma</a>`;
+    const html=`<a href="${url.replace(/"/g,'%22')}">L'Oracle de Telma</a>`;
     if(window.ClipboardItem&&navigator.clipboard&&navigator.clipboard.write){
       await navigator.clipboard.write([new ClipboardItem({'text/html':new Blob([html],{type:'text/html'}),'text/plain':new Blob([url],{type:'text/plain'})})]);
     }else await navigator.clipboard.writeText(url);
