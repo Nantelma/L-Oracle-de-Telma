@@ -68,6 +68,7 @@
   #cal table{border-collapse:collapse;width:100%;margin:8px 0}
   #cal th,#cal td{padding:4px 8px;border-bottom:1px solid rgba(0,0,0,.1);text-align:left}#cal th{color:var(--ink);font-weight:bold}
   @media(max-width:520px){.cell{min-height:52px;font-size:.62rem}}
+  .bar{background:rgba(0,0,0,.12);border-radius:8px;height:10px;overflow:hidden;margin:2px 0 10px}.bar i{display:block;height:100%;background:var(--teal);border-radius:8px}
   #astro .pl{margin:12px 0;padding:8px 14px;background:rgba(53,96,100,.07);border-left:3px solid var(--rose);border-radius:8px}
   #astro h3,#cal h3{margin:6px 0;color:var(--teal2);font-weight:bold;font-size:1.05rem}
   .dayblock{margin:10px 0;padding:8px 14px;background:rgba(53,96,100,.07);border:1px solid rgba(147,155,147,.4);border-radius:10px}
@@ -110,6 +111,7 @@
     #astro tr,#cal tr{break-inside:avoid}
     .calgrid .cell{border:1px solid #ccc!important;break-inside:avoid}
     #calday{display:none}
+    #astro .bar{border:1px solid #888!important}#astro .bar i{background:#555!important}
   }
 </style>
 </head>
@@ -131,7 +133,7 @@
 <div class="logo"></div>
 <h1>L'oracle de Telma</h1>
 <div id="userbar"><span id="whoami"></span> <button type="button" onclick="logout()">Se déconnecter</button> <button type="button" onclick="deleteAccount()">Supprimer mon compte</button></div>
-<p class="sub">Entrez votre date de naissance : les cartes en affinité avec votre chemin de vie sortent plus souvent (★). Fonctionne aussi hors ligne.</p>
+<p class="sub">Entrez votre date de naissance pour commencer. Fonctionne aussi hors ligne.</p>
 
 <div id="profbar" style="margin:8px">
   <select id="profSel" onchange="profLoad()" style="padding:8px;border-radius:10px;max-width:220px"><option value="">— profils enregistrés —</option></select>
@@ -143,7 +145,7 @@
   <div id="profMsg" style="font-size:.85rem;color:#cfe9d6;min-height:18px;margin:4px"></div>
 </div>
 <div id="form">
-  <label>Prénom / nom complet <input type="text" id="name" placeholder="facultatif (numérologie)" size="22"></label>
+  <label>Prénom ou pseudo <input type="text" id="name" placeholder="facultatif" size="20"></label>
   <label>Naissance <input type="date" id="birth"></label>
   <label><input type="checkbox" id="daily"> Tirage du jour (identique toute la journée)</label>
   <br>
@@ -159,12 +161,21 @@
   <br><label>Transits à partir du <input type="date" id="tdate"></label>
   <label>Mois du calendrier <input type="month" id="cmonth"></label>
 </div>
+<div id="cform" style="display:none;margin:8px;padding:8px"><b>💞 Compatibilité amoureuse</b><br>
+  <label>Prénom ou pseudo de l'autre personne <input type="text" id="cname" size="16"></label>
+  <label>Sa naissance <input type="date" id="cbirth"></label>
+  <label>Son heure (facultatif) <input type="time" id="ctime"></label>
+  <button type="button" onclick="compat()">Calculer</button>
+  <div><small>Votre propre naissance (date, heure, lieu) est celle saisie plus haut. Les informations de l'autre personne ne sont pas enregistrées.</small></div>
+</div>
 <div style="margin:8px"><label style="margin:0 10px"><input type="radio" name="pm" id="pmM" checked> Je pioche moi-même dans le paquet</label><label style="margin:0 10px"><input type="radio" name="pm" id="pmA"> Tirage automatique</label></div>
 <div id="controls">
   <button onclick="draw('un')">1 carte</button>
   <button onclick="draw('trois')">Tirage à 3 cartes</button>
   <button onclick="draw('cinq')">Tirage à 5 cartes</button>
-  <button onclick="astro()">🔭 Thème astral &amp; transits</button>
+  <button onclick="astro('natal')">🔭 Thème astral</button>
+  <button onclick="astro('transit')">🌗 Transits</button>
+  <button onclick="compatOpen()">💞 Compatibilité amoureuse</button>
   <button onclick="numero()">🔢 Numérologie</button>
   <button onclick="calendar()">📅 Calendrier du mois</button>
   <button onclick="savePDF()">📄 Télécharger en PDF</button>
@@ -546,35 +557,6 @@ function seedFrom(s){let h=1779033703^s.length;for(let i=0;i<s.length;i++){h=Mat
 function shuffle(a,rnd){a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 function esc(s){return s.replace(/[&<>"]/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch]))}
 
-const affinity={
- 1:["Le Loup","La Flèche","La Flamme","La Clé","L'Aube","La Boussole"],
- 2:["Le Pont","Le Lien","La Paix","La Rose","L'Abeille","La Balance"],
- 3:["La Musique","Le Soleil","Le Papillon","Le Cadeau","L'Arc-en-ciel","Le Vent"],
- 4:["L'Arbre","La Maison","La Montagne","La Moisson","Le Bouclier","Le Sablier"],
- 5:["Le Voyage","Le Vent","Le Hasard","Le Papillon","L'Aile","La Cloche"],
- 6:["La Maison","La Rose","La Guérison","Le Lien","Le Cerf","Le Cadeau"],
- 7:["La Lune","La Chouette","Le Miroir","Le Livre","La Bougie","La Nuit"],
- 8:["La Montagne","La Moisson","La Balance","La Flèche","Le Soleil","Le Bouclier"],
- 9:["La Paix","L'Océan","Le Lotus","Le Cosmos","L'Étoile","Le Cadeau"],
- 11:["La Lune","L'Étoile","La Bougie","Le Cosmos","La Cloche","Le Miroir"],
- 22:["La Boussole","L'Arbre","Le Pont","La Montagne","Le Puzzle","L'Abeille"],
- 33:["La Guérison","La Paix","Le Cadeau","Le Lotus","La Rose","L'Abeille"]
-};
-const AFF_WEIGHT=3;
-function weightedPick(cards,n,rnd,lp){
-  const fav=new Set(affinity[lp]||[]);
-  const pool=cards.map(c=>({c,w:fav.has(c.t)?AFF_WEIGHT:1}));
-  const out=[];
-  while(out.length<n&&pool.length){
-    const tot=pool.reduce((s,x)=>s+x.w,0);
-    let r=rnd()*tot,idx=0;
-    for(;idx<pool.length;idx++){r-=pool[idx].w;if(r<0)break}
-    idx=Math.min(idx,pool.length-1);
-    out.push(pool.splice(idx,1)[0].c);
-  }
-  return out;
-}
-
 const SIGNES=["Bélier","Taureau","Gémeaux","Cancer","Lion","Vierge","Balance","Scorpion","Sagittaire","Capricorne","Verseau","Poissons"];
 const RAD=Math.PI/180,DEG=180/Math.PI;
 const mod=(x,m=360)=>((x%m)+m)%m;
@@ -783,7 +765,8 @@ async function locate(){
     offlineFallback(city,'recherche en ligne indisponible');
   }
 }
-function astro(){
+function astro(mode){
+  mode=mode==='transit'?'transit':'natal';
   const b=document.getElementById('birth').value;
   if(!b){msg.textContent="Veuillez saisir votre date de naissance.";return}
   msg.textContent='';table.innerHTML='';synth.style.display='none';prof.style.display='none';document.getElementById('cal').style.display='none';
@@ -834,6 +817,7 @@ function astro(){
   rowsN.forEach(p=>{h+=`<tr><td>${PNAME[p]}${!['asc','dsc','mc','ic'].includes(p)&&retro(p,jb)?' ℞':''}</td><td>${fmt(nat[p])}</td>${asc!==null?`<td>${house(nat[p])}</td>`:''}</tr>`});
   h+=`</table>`;
   h+=natalDetail(nat,asc,house,jb);
+  const hNat=h;h='';
 
   h+=`<h2>Ciel du ${dateFr}</h2><table><tr><th>Astre</th><th>Position</th></tr>`;
   ALLB.forEach(p=>{h+=`<tr><td>${PNAME[p]}${retro(p,jt)?' ℞':''}</td><td>${fmt(sky[p])}</td></tr>`});
@@ -907,9 +891,15 @@ function astro(){
   const fav=bySc.filter(isFav).slice(0,4).sort((a,b)=>a.day-b.day),vig=bySc.filter(e=>!isFav(e)).slice(0,4).sort((a,b)=>a.day-b.day);
   if(fav.length)h+=`<p><b>Jours plutôt favorables</b><br>`+fav.map(e=>`${fmtL(e.day)} : ${PNAME[e.T]} ${e.A.n} ${NAT(e.N)}`).join('<br>')+`</p>`;
   if(vig.length)h+=`<p><b>Jours de vigilance</b><br>`+vig.map(e=>`${fmtL(e.day)} : ${PNAME[e.T]} ${e.A.n} ${NAT(e.N)}`).join('<br>')+`</p>`;
-  h+=numerologyHTML(b,document.getElementById('name').value,{y:ty,m:tm,d:td},true);
-  h+=`<p><small>Positions calculées hors ligne par une méthode simplifiée (précision d'environ 1° pour les planètes, un peu moins pour la Lune ; nœuds lunaires moyens). L'astrologie relève du divertissement et de la réflexion personnelle : ces tendances décrivent des climats possibles, pas des événements certains, et ne remplacent pas un avis médical, juridique ou financier.</small></p>`;
-  const el=document.getElementById('astro');el.innerHTML=h;el.style.display='block';
+  const numH=numerologyHTML(b,document.getElementById('name').value,{y:ty,m:tm,d:td},true);
+  const disc=`<p><small>Positions calculées hors ligne par une méthode simplifiée (précision d'environ 1° pour les planètes, un peu moins pour la Lune ; nœuds lunaires moyens). L'astrologie relève du divertissement et de la réflexion personnelle : ces tendances décrivent des climats possibles, pas des événements certains, et ne remplacent pas un avis médical, juridique ou financier.</small></p>`;
+  const toT=`<p class="noprint"><button type="button" onclick="astro('transit')">🌗 Voir mes transits (ciel du jour, dates clés)</button></p>`;
+  const toN=`<p class="noprint"><button type="button" onclick="astro('natal')">🔭 Revenir à mon thème astral</button></p>`;
+  const pdfB=`<div class="noprint"><button onclick="savePDF()">📄 Télécharger en PDF</button></div>`;
+  const out=mode==='transit'
+    ?pdfB+`<h2>Transits${name?' de '+name:''}</h2><p><small>Calculés à partir de votre thème astral.</small></p>`+toN+h+toN+disc
+    :hNat.replace('</h2>','</h2>'+toT)+numH+toT+disc;
+  const el=document.getElementById('astro');el.dataset.mode=mode;el.innerHTML=out;el.style.display='block';
   el.scrollIntoView({behavior:'smooth'});
 }
 
@@ -952,12 +942,12 @@ function numerologyHTML(b,nameRaw,ref,brief){
     h+=`<tr><td>Jour de naissance</td><td>${bd}</td><td>Votre don naturel : ${NUM[bd].f}</td></tr>`;
     h+=`<tr><td>Attitude (jour + mois)</td><td>${att}</td><td>Votre première réaction face aux événements : ${NUM[att].k}.</td></tr>`;
     if(nn){
-      h+=`<tr><td>Expression (nom complet)</td><td>${nn.exp}</td><td>Vos talents et votre mission : ${NUM[nn.exp].f}</td></tr>`;
+      h+=`<tr><td>Expression (prénom ou pseudo)</td><td>${nn.exp}</td><td>Vos talents et votre mission : ${NUM[nn.exp].f}</td></tr>`;
       if(nn.soul)h+=`<tr><td>Élan intérieur (voyelles)</td><td>${nn.soul}</td><td>${NUM[nn.soul].s}</td></tr>`;
       if(nn.pers)h+=`<tr><td>Image (consonnes)</td><td>${nn.pers}</td><td>${NUM[nn.pers].p}</td></tr>`;
     }
     h+=`</table>`;
-    if(!nn)h+=`<p><small>Saisissez votre nom complet de naissance (champ « Prénom / nom complet ») pour obtenir les nombres d'expression, d'élan intérieur et d'image.</small></p>`;
+    if(!nn)h+=`<p><small>Saisissez votre prénom ou pseudo (champ « Prénom ou pseudo ») pour obtenir les nombres d'expression, d'élan intérieur et d'image.</small></p>`;
     else h+=`<p><small>Calcul pythagoricien, accents ignorés, Y compté comme consonne. Les résultats complets demandent tous les prénoms et le nom de naissance.</small></p>`;
     const S=redN(y)+redN(mo)+redN(d),T=[...(String(y)+String(mo)+String(d))].reduce((s,c)=>s+ +c,0);
     const debts=[...new Set([S,d,T].filter(v=>KARMA[v]))];
@@ -986,7 +976,123 @@ function numero(){
   const name=esc(document.getElementById('name').value.trim());
   const el=document.getElementById('astro');
   el.innerHTML=`<div class="noprint"><button onclick="savePDF()">📄 Télécharger en PDF</button></div><h1 style="font-size:1.3rem;margin:0">${name?name:'Votre profil'}</h1>`+numerologyHTML(b,document.getElementById('name').value,{y:ty,m:tm,d:td},false);
-  el.style.display='block';el.scrollIntoView({behavior:'smooth'});
+  el.dataset.mode='num';el.style.display='block';el.scrollIntoView({behavior:'smooth'});
+}
+
+/*COMPAT*/
+const CROLE={soleil:"l'identité",lune:"les émotions",mercure:"la communication",venus:"l'affection",mars:"le désir et l'action",jupiter:"la confiance",saturne:"l'engagement",uranus:"le besoin de liberté",pluton:"l'intensité"};
+const CPAIR={
+ 'soleil-soleil':{c:"Vous vous ressemblez dans votre façon d'être au monde : reconnaissance immédiate, avec le risque de vous faire de l'ombre.",h:"Vos personnalités se complètent naturellement ; chacun encourage l'autre à être pleinement lui-même.",t:"Deux volontés différentes : vous vous stimulez autant que vous vous défiez. Le respect des différences est la clé."},
+ 'lune-lune':{c:"Vous ressentez les choses de la même façon : un lien émotionnel instinctif et un foyer facile à créer.",h:"Vos besoins affectifs s'accordent : vous vous comprenez sans beaucoup de mots.",t:"Vos besoins de sécurité diffèrent ; mettre des mots sur vos émotions évite bien des incompréhensions."},
+ 'lune-soleil':{c:"Union « cœur et âme » : l'un éclaire, l'autre accueille, avec un sentiment de familiarité profonde.",h:"L'un rassure, l'autre valorise : un lien doux qui nourrit la confiance.",t:"L'un peut se sentir mal compris par l'autre ; parlez franchement de vos attentes."},
+ 'mars-venus':{c:"Attirance magnétique et désir marqué : l'étincelle est là dès les premiers instants.",h:"Attirance fluide et complicité sensuelle : désir et tendresse se répondent bien.",t:"Passion et friction : l'attirance est forte, les malentendus aussi. Canalisez l'élan plutôt que de le subir."},
+ 'venus-venus':{c:"Mêmes goûts et même façon d'aimer : tendresse partagée et valeurs proches.",h:"Affection facile et plaisir à partager de bons moments.",t:"Façons d'aimer différentes : l'un montre, l'autre attend. Apprenez le langage affectif de l'autre."},
+ 'mars-mars':{c:"Des élans très proches : belle dynamique à deux, mais attention à la rivalité.",h:"Vous avancez bien ensemble, avec un rythme d'action compatible.",t:"Vos rythmes et vos réactions diffèrent ; les désaccords peuvent s'enflammer. Un cadre clair aide."},
+ 'mercure-mercure':{c:"Vous pensez et vous parlez de façon très proche : les échanges sont naturels.",h:"Les conversations sont fluides et stimulantes.",t:"Vous ne voyez pas les choses de la même façon ; clarifier évite les malentendus."},
+ 'soleil-venus':{c:"Une affection sincère : chacun se sent apprécié par l'autre, ce qui renforce le lien.",h:"Admiration mutuelle et chaleur : vous vous mettez en valeur l'un l'autre.",t:"Des attentes différentes sur la reconnaissance ; dites ce qui vous touche."},
+ 'lune-venus':{c:"Tendresse profonde et besoin de douceur partagé : un excellent socle affectif.",h:"Les émotions de l'un trouvent un écho tendre chez l'autre.",t:"L'affection ne s'exprime pas toujours comme l'autre l'attend ; patience et mots doux."},
+ 'lune-mars':{c:"Émotions et désir sont liés : relation passionnée, mais réactive et sensible.",h:"L'un sait stimuler l'autre sans le brusquer.",t:"Une réactivité qui peut blesser : attention aux paroles lancées à chaud."},
+ 'mars-soleil':{c:"Fort élan commun et beaucoup d'énergie, parfois des bras de fer.",h:"Vous vous motivez : l'un donne à l'autre l'envie d'agir.",t:"Compétition possible ; transformez-la en projets communs."}
+};
+const COUT={
+ jupiter:{h:"Confiance, générosité et chance se déploient sur {r}.",c:"Un souffle d'optimisme et de croissance porte {r}.",t:"Des attentes trop grandes ou des excès sur {r} : gardez le sens de la mesure."},
+ saturne:{h:"Un cadre rassurant et durable se met en place sur {r}.",c:"Un lien sérieux et structurant touche {r} : stabilité, mais aussi poids des responsabilités.",t:"Une pression ou une retenue se fait sentir sur {r} : patience et franchise sont nécessaires."},
+ uranus:{h:"Originalité et stimulation renouvellent {r}.",c:"Une attirance électrique et imprévisible marque {r}.",t:"Besoin d'espace et surprises déstabilisantes sur {r} : laissez de la liberté."},
+ pluton:{h:"Une profondeur qui soude et transforme se joue sur {r}.",c:"Une fusion intense, parfois possessive, marque {r}.",t:"Des rapports de force peuvent surgir sur {r} : privilégiez la transparence."}
+};
+const COUTER=['jupiter','saturne','uranus','pluton'],CPERS=['soleil','lune','mercure','venus','mars'];
+const cKey=(a,b)=>[a,b].sort().join('-');
+function cText(pa,pb,k){
+  const key=cKey(pa,pb);
+  if(CPAIR[key])return CPAIR[key][k];
+  const o=COUTER.find(x=>x===pa||x===pb);
+  if(o){const p=o===pa?pb:pa;return COUT[o][k].replace('{r}',CROLE[p])}
+  const ra=CROLE[pa],rb=CROLE[pb];
+  return k==='h'?`Ce lien facilite l'accord entre ${ra} de l'un et ${rb} de l'autre.`
+    :k==='c'?`Ce lien rapproche ${ra} de l'un et ${rb} de l'autre : un point fort, ressenti intensément.`
+    :`${ra[0].toUpperCase()+ra.slice(1)} de l'un bouscule ${rb} de l'autre : une friction à apprivoiser.`;
+}
+const CHEAVY=new Set(['soleil-soleil','lune-lune','lune-soleil','mars-venus','lune-venus','soleil-venus','lune-mars','mars-soleil','venus-venus','mars-mars'].map(k=>k.split('-').sort().join('-')));
+const CCATS=[
+ {id:'att',n:'Attirance et passion',keys:['mars-venus','mars-soleil','mars-mars','soleil-venus','mars-pluton','pluton-venus']},
+ {id:'emo',n:'Complicité émotionnelle',keys:['lune-lune','lune-soleil','lune-venus','lune-mars','lune-mercure']},
+ {id:'dia',n:'Dialogue et entente',keys:['mercure-mercure','mercure-soleil','mercure-venus','mercure-mars','lune-mercure']},
+ {id:'vie',n:'Projet de vie à deux',keys:['soleil-soleil','venus-venus'],outer:true}
+];
+CCATS.forEach(c=>{c.set=new Set(c.keys.map(k=>k.split('-').sort().join('-')))});
+const ELN=['feu','terre','air','eau'];
+const ELPAIR={'feu-feu':"Deux signes de feu : même élan, même enthousiasme, avec un risque d'emballement.",'terre-terre':"Deux signes de terre : un duo concret, fiable et patient.",'air-air':"Deux signes d'air : complicité intellectuelle, légèreté et échanges sans fin.",'eau-eau':"Deux signes d'eau : sensibilité partagée et intuition, avec un besoin de s'ancrer.",'air-feu':"Le feu et l'air s'attisent : élan, humour et stimulation mutuelle.",'eau-terre':"La terre et l'eau se nourrissent : sécurité, sensualité et fidélité.",'feu-terre':"Feu et terre : l'un fonce, l'autre ancre ; complémentaires s'ils se respectent.",'eau-feu':"Feu et eau : intensité émotionnelle, vapeur ou tempête selon le dosage.",'air-terre':"Terre et air : concret et idées ; chacun doit comprendre le rythme de l'autre.",'air-eau':"Air et eau : la tête et le cœur ; apprenez à vous traduire."};
+function compatOpen(){
+  const c=document.getElementById('cform');
+  c.style.display=c.style.display==='block'?'none':'block';
+  if(c.style.display==='block')document.getElementById('cname').focus();
+}
+function compat(){
+  const b=document.getElementById('birth').value,cb=document.getElementById('cbirth').value;
+  if(!b){msg.textContent="Saisissez d'abord votre date de naissance (en haut).";return}
+  if(!cb){msg.textContent="Saisissez la date de naissance de l'autre personne.";return}
+  msg.textContent='';table.innerHTML='';synth.style.display='none';prof.style.display='none';document.getElementById('cal').style.display='none';
+  const sky=(ds,ts,own)=>{
+    const [y,mo,d]=ds.split('-').map(Number),[hh,mm]=ts?ts.split(':').map(Number):[12,0];
+    let tz=own?parseFloat(document.getElementById('tz').value):NaN;
+    if(isNaN(tz))tz=(own&&PLACE&&PLACE.tz)?tzOffset(PLACE.tz,y,mo,d,hh,mm):tzOffset('Europe/Paris',y,mo,d,hh,mm);
+    return skyAt(toJD(Date.UTC(y,mo-1,d,hh-tz,mm)));
+  };
+  const tA=document.getElementById('btime').value,tB=document.getElementById('ctime').value;
+  const A=sky(b,tA,true),B=sky(cb,tB,false);
+  const nA=esc(document.getElementById('name').value.trim())||'Vous',nB=esc(document.getElementById('cname').value.trim())||'Partenaire';
+  const pts=[...CPERS,...COUTER],items=[];
+  pts.forEach(pa=>pts.forEach(pb=>{
+    if(COUTER.includes(pa)&&COUTER.includes(pb))return;
+    const outer=COUTER.includes(pa)||COUTER.includes(pb);
+    const key=cKey(pa,pb);
+    ASP.forEach(S=>{
+      const lim=(outer?3.5:(pa==='soleil'||pa==='lune'||pb==='soleil'||pb==='lune')?6:5)*(S.a===60?0.7:1);
+      const o=aspOrb(A[pa],B[pb],S.a);
+      if(o>lim)return;
+      const q=1-o/lim;
+      const w=CHEAVY.has(key)?3:outer?({saturne:1.5,pluton:1.5,jupiter:1.2,uranus:1}[COUTER.find(x=>x===pa||x===pb)]):(pa==='mercure'||pb==='mercure')?1.5:2;
+      const hard=outer&&['saturne','pluton','uranus'].includes(COUTER.find(x=>x===pa||x===pb));
+      const caution=S.k==='t'||(S.k==='c'&&(hard||key==='mars-mars'));
+      items.push({pa,pb,S,o,lim,q,w,key,hard,caution,sc:w*q});
+    });
+  }));
+  const cats=CCATS.map(c=>{
+    let sum=0;
+    items.forEach(x=>{
+      const inCat=c.set.has(x.key)||(c.outer&&(x.key.includes('saturne')||x.key.includes('jupiter')));
+      if(!inCat)return;
+      let sgn=x.S.k==='h'?1:x.S.k==='c'?(x.hard||x.key==='mars-mars'?0.2:0.8):-0.7;
+      if(c.id==='att'&&x.S.k==='t')sgn=0.2;
+      sum+=sgn*x.w*x.q;
+    });
+    const eA=sg(A.soleil)%4,eB=sg(B.soleil)%4;
+    if(c.id==='vie'){
+      if(eA===eB)sum+=0.5;
+      else if([[0,2],[1,3]].some(p=>p.includes(eA)&&p.includes(eB)))sum+=0.6;
+    }
+    return {n:c.n,v:Math.max(22,Math.min(96,Math.round(50+13*sum)))};
+  });
+  const tot=Math.round(cats.reduce((s,c)=>s+c.v,0)/cats.length);
+  const verdict=v=>v>=75?'très harmonieuse':v>=60?'harmonieuse':v>=45?'équilibrée, avec des efforts partagés':'exigeante mais stimulante';
+  const eA=ELN[sg(A.soleil)%4],eB=ELN[sg(B.soleil)%4];
+  const ek=eA===eB?eA+'-'+eA:[eA,eB].sort().join('-');
+  const inten=x=>{const r=x.o/x.lim;return r<0.33?'très forte':r<0.66?'forte':'douce'};
+  const line=x=>`<div class="pl"><b>${PNAME[x.pa]} (${nA}) ${x.S.n} ${PNAME[x.pb]} (${nB})</b> <small>(${inten(x)})</small><br>${cText(x.pa,x.pb,x.S.k)}</div>`;
+  const strong=items.filter(x=>!x.caution).sort((a,b)=>b.sc-a.sc).slice(0,6);
+  const warn=items.filter(x=>x.caution).sort((a,b)=>b.sc-a.sc).slice(0,5);
+  let h=`<div class="noprint"><button onclick="savePDF()">📄 Télécharger en PDF</button></div><h2>Compatibilité amoureuse</h2><p><b>${nA}</b> &amp; <b>${nB}</b></p>`;
+  h+=`<p style="font-size:1.1rem"><b>Affinité globale : ${tot} %</b> : une relation ${verdict(tot)}.</p>`;
+  cats.forEach(c=>{h+=`<div>${c.n} : <b>${c.v} %</b><div class="bar"><i style="width:${c.v}%"></i></div></div>`});
+  h+=`<h2>Vos astres côte à côte</h2><table><tr><th>Astre</th><th>${nA}</th><th>${nB}</th></tr>`;
+  CPERS.forEach(p=>{h+=`<tr><td>${PNAME[p]}</td><td>${SIGNES[sg(A[p])]}</td><td>${SIGNES[sg(B[p])]}</td></tr>`});
+  h+=`</table><p>${ELPAIR[ek]}</p>`;
+  if(!tA||!tB)h+=`<p><small>Sans heure de naissance, la position de la Lune est approximative (heure fixée à midi).</small></p>`;
+  h+=`<h2>Points forts du couple</h2>`+(strong.length?strong.map(line).join(''):`<p>Peu de liens marqués entre vos thèmes : la relation se construira surtout par vos choix.</p>`);
+  h+=`<h2>Points d'attention</h2>`+(warn.length?warn.map(line).join(''):`<p>Aucune tension marquée entre vos thèmes.</p>`);
+  h+=`<p><small>Compatibilité calculée à partir des positions des planètes de vos deux thèmes (synastrie simplifiée, sans ascendant ni maisons). Les informations de l'autre personne ne sont pas enregistrées. L'astrologie relève du divertissement et de la réflexion personnelle : une relation dépend avant tout des personnes qui la vivent.</small></p>`;
+  const el=document.getElementById('astro');el.dataset.mode='compat';el.innerHTML=h;el.style.display='block';
+  el.scrollIntoView({behavior:'smooth'});
 }
 
 const GL={soleil:"☉",lune:"☽",mercure:"☿",venus:"♀",mars:"♂",jupiter:"♃",saturne:"♄",uranus:"♅",neptune:"♆",pluton:"♇",noeud:"☊",asc:"↗",dsc:"↙",mc:"⬆"};
@@ -1083,17 +1189,15 @@ const table=document.getElementById('table'),msg=document.getElementById('msg'),
 function slotHTML(sp,c,fav){
   return `<div class="pos">${sp.p}</div><div class="hint">${sp.h}</div>
       <div class="card"><div class="inner"><div class="face back"></div>
-      <div class="face front"><div class="ico">${c.i}</div><h3>${fav.has(c.t)?"★ ":""}${c.t}</h3><p>${c.m}</p></div></div></div>
+      <div class="face front"><div class="ico">${c.i}</div><h3>${c.t}</h3><p>${c.m}</p></div></div></div>
       <div class="interp">${txt(c,sp.r)}</div>`;
 }
 function synthHTML(picks,sign,lp,name,fav){
   const first=picks[0],last=picks[picks.length-1],who=name||"vous";
-  const fc=picks.filter(c=>fav.has(c.t));
   return `<h2>Synthèse pour ${who}</h2>
       <p>En tant que ${sign.n} (${sign.e}) avec un chemin de vie ${lp} : ${lpText[lp]}</p>
       <p>Ce tirage met en avant <b>${picks.map(c=>c.t).join(', ')}</b>.
-      ${picks.length>1?`Il part de ${first.k} pour aller vers ${last.k}.`:`Le thème du jour est ${first.k}.`}</p>
-      <p>${fc.length?`Les cartes marquées ★ (${fc.map(c=>c.t).join(", ")}) résonnent particulièrement avec votre chemin de vie ${lp}.`:`Aucune carte en affinité directe avec votre chemin de vie ${lp} : ce tirage vous invite à sortir de vos habitudes.`}</p>
+      ${picks.length>1?`Il part ${/^le /.test(first.k)?'du '+first.k.slice(3):/^les /.test(first.k)?'des '+first.k.slice(4):'de '+first.k} pour aller vers ${last.k}.`:`Le thème du jour est ${first.k}.`}</p>
       <p>${elText[sign.e]}</p>
       <p><small>Tirage proposé pour le divertissement et la réflexion personnelle.</small></p>`;
 }
@@ -1145,10 +1249,10 @@ function draw(type){
   const today=new Date().toISOString().slice(0,10);
   const daily=document.getElementById('daily').checked;
   const rnd=daily?seedFrom(b+today+type):Math.random;
-  const spread=spreads[type],fav=new Set(affinity[lp]||[]);
+  const spread=spreads[type],fav=new Set();
   table.innerHTML='';synth.style.display='none';document.getElementById('astro').style.display='none';document.getElementById('cal').style.display='none';
   if(document.getElementById('pmM').checked){pickDraw(type,{sign,lp,name,fav,rnd});return}
-  const picks=weightedPick(deck,spread.length,rnd,lp);
+  const picks=shuffle(deck,rnd).slice(0,spread.length);
   picks.forEach((c,k)=>{
     const s=document.createElement('div');s.className='slot';
     s.innerHTML=slotHTML(spread[k],c,fav);
@@ -1189,7 +1293,7 @@ function savePDF(){
   msg.textContent='';
   const nm=(document.getElementById('name').value.trim()||'profil').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^\w\-]+/g,'_');
   const old=document.title;
-  document.title=(vis==='cal'?'Calendrier-astral':'Theme-astral')+'-'+nm+'-'+new Date().toISOString().slice(0,10);
+  document.title=(vis==='cal'?'Calendrier-astral':({transit:'Transits',compat:'Compatibilite'}[document.getElementById('astro').dataset.mode]||'Theme-astral'))+'-'+nm+'-'+new Date().toISOString().slice(0,10);
   const restore=()=>{document.title=old};
   if(window.addEventListener)window.addEventListener('afterprint',restore,{once:true});
   document.getElementById('shareMsg').textContent="Dans la fenêtre d'impression, choisissez « Enregistrer au format PDF » (ou « Enregistrer dans Fichiers » sur téléphone).";
