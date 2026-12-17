@@ -209,7 +209,6 @@
   </div>
   <p id="spreadInfo" class="deckinfo"></p>
   <h3 class="step">2 · Choisissez votre type de tirage</h3>
-  <div id="pgWrap" style="display:none;margin:6px"><label>Personne recherchée (portrait de la rencontre) <select id="pgender"><option value="">Un homme ou une femme</option><option value="h">Un homme</option><option value="f">Une femme</option></select></label></div>
   <div id="drawTiles" class="tiles"></div>
   <h3 class="step">3 · Votre façon de tirer</h3>
   <div class="chips"><label><input type="radio" name="pm" id="pmM" checked> 🤲 Je pioche moi-même dans le paquet</label><label><input type="radio" name="pm" id="pmA"> 🎲 Tirage automatique</label><label><input type="checkbox" id="daily"> 📆 Tirage du jour (identique toute la journée)</label></div>
@@ -676,7 +675,6 @@ function setDeckMode(id){
   });
   if(sp)h+=`<button type="button" class="tile" onclick="draw('${sp}')"><span class="dki">${SPECNAME[id].slice(0,2)}</span><b>${SPECNAME[id].slice(3)}</b><small>${s[sp].map(x=>x.p).join(' · ')}</small></button>`;
   document.getElementById('drawTiles').innerHTML=h;
-  document.getElementById('pgWrap').style.display=id==='amour'?'':'none';
   table.innerHTML='';synth.style.display='none';
 }
 function showPane(id){
@@ -1435,7 +1433,6 @@ function slotHTML(sp,c,fav){
 }
 const poolOf=(cat,rnd,excl)=>{
   const ex=DECKS[CURDECK].extra;let L=cat&&ex?ex[cat]:curDeck();
-  if(cat==='per'){const g=(document.getElementById('pgender')||{}).value;if(g==='h'||g==='f')L=L.filter(c=>c.sex===g)}
   if(excl)L=L.filter(c=>!excl.includes(c));
   return shuffle(L,rnd);
 };
