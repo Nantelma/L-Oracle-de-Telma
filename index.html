@@ -195,8 +195,8 @@
 
 <nav id="mainmenu">
   <button type="button" class="mt on" data-p="tirages" onclick="showPane('tirages')"><span class="mti">🃏</span><b>Tirages</b><small>Général · Amour · Professionnel</small></button>
-  <button type="button" class="mt" data-p="astro" onclick="showPane('astro')"><span class="mti">🔭</span><b>Astrologie</b><small>Thème astral · Transits · Compatibilité</small></button>
-  <button type="button" class="mt" data-p="autres" onclick="showPane('autres')"><span class="mti">✨</span><b>Autres</b><small>Numérologie · Calendrier · PDF · Partage</small></button>
+  <button type="button" class="mt" data-p="astro" onclick="showPane('astro')"><span class="mti">🔭</span><b>Astrologie</b><small>Thème · Transits · Calendrier · Compatibilité</small></button>
+  <button type="button" class="mt" data-p="autres" onclick="showPane('autres')"><span class="mti">✨</span><b>Autres</b><small>Numérologie · PDF · Partage</small></button>
 </nav>
 
 <section class="pane" id="pane-tirages">
@@ -219,9 +219,10 @@
   <div class="tiles">
     <button type="button" class="tile" onclick="astro('natal')"><span class="dki">🔭</span><b>Thème astral</b><small>Soleil, Lune, ascendant, planètes</small></button>
     <button type="button" class="tile" onclick="astro('transit')"><span class="dki">🌗</span><b>Transits</b><small>Ciel du jour et dates clés</small></button>
+    <button type="button" class="tile" onclick="calendar()"><span class="dki">📅</span><b>Calendrier du mois</b><small>Phases de la Lune et jours clés</small></button>
     <button type="button" class="tile" onclick="compatOpen()"><span class="dki">💞</span><b>Compatibilité amoureuse</b><small>À deux, avec les thèmes astraux</small></button>
   </div>
-  <div class="opt"><label>Transits à partir du <input type="date" id="tdate"></label></div>
+  <div class="opt"><label>Transits à partir du <input type="date" id="tdate"></label> <label>Mois du calendrier <input type="month" id="cmonth"></label></div>
   <div id="cform" style="display:none;margin:8px;padding:8px">
   <b>💞 Compatibilité amoureuse</b><br>
   <select id="compSel" onchange="compLoad()" style="padding:8px;border-radius:10px;max-width:260px"><option value="">— compatibilités enregistrées —</option></select>
@@ -248,11 +249,10 @@
   <h2>✨ Autres</h2>
   <div class="tiles">
     <button type="button" class="tile" onclick="numero()"><span class="dki">🔢</span><b>Numérologie</b><small>Chemin de vie, année personnelle</small></button>
-    <button type="button" class="tile" onclick="calendar()"><span class="dki">📅</span><b>Calendrier du mois</b><small>Lune et jours clés</small></button>
     <button type="button" class="tile" onclick="savePDF()"><span class="dki">📄</span><b>Télécharger en PDF</b><small>Le dernier résultat affiché</small></button>
     <button type="button" class="tile" onclick="shareLink()"><span class="dki">🔗</span><b>Partager le lien</b><small>Copier le lien de l'application</small></button>
   </div>
-  <div class="opt"><label>Mois du calendrier <input type="month" id="cmonth"></label> <label style="font-size:.85rem"><input type="checkbox" id="incl"> inclure mes données de naissance dans le lien</label></div>
+  <div class="opt"><label style="font-size:.85rem"><input type="checkbox" id="incl"> inclure mes données de naissance dans le lien</label></div>
   <div id="shareMsg" style="font-size:.85rem;color:#cfe9d6;min-height:18px;margin:4px 10px"></div>
 </section>
 <div id="msg"></div>
@@ -993,6 +993,42 @@ const SUD_TXT=[["le courage, l'indépendance et le réflexe d'agir seul", "l'imp
 const SUD_ASP={c:"un point de votre thème est lié à vos vieux réflexes : ils reviennent, à regarder avec lucidité.",h:"vos acquis vous servent facilement ; appuyez-vous dessus sans vous y installer.",t:"un ancien schéma vous freine : c'est l'occasion de le dépasser."};
 const NODE_ASP={c:"ce point de votre thème est activé : rencontres, choix et prises de conscience marquantes.",h:"les événements vont dans le sens de votre évolution ; saisissez les occasions qui se présentent.",t:"une tension utile vous pousse à ajuster votre trajectoire entre habitudes et évolution."};
 const SLOW_TXT={jupiter:"Jupiter apporte expansion, confiance et opportunités. Osez, apprenez, élargissez vos horizons, sans excès.",saturne:"Saturne apporte structure, effort et maturité. Bâtissez avec patience : les efforts réguliers sont récompensés.",uranus:"Uranus apporte changement, surprises et libération. Acceptez les changements de cap et laissez de la place à l'imprévu.",neptune:"Neptune apporte inspiration, sensibilité et parfois brouillard. Gardez le sens du concret et évitez les décisions floues.",pluton:"Pluton apporte transformation profonde. Laissez partir ce qui est usé pour renouveler en profondeur."};
+
+const NPL=['soleil','lune','mercure','venus','mars','jupiter','saturne','uranus','neptune','pluton'];
+const TROLE={soleil:"une prise de conscience sur votre direction de vie",lune:"une émotion ou un besoin qui oriente vos choix",mercure:"des idées, messages ou décisions qui orientent votre route",venus:"une rencontre ou une valeur qui vous guide",mars:"une impulsion pour passer à l'action",jupiter:"une opportunité de croissance",saturne:"une responsabilité ou une épreuve qui précise votre chemin",uranus:"un changement soudain qui vous redirige",neptune:"une intuition ou un idéal à clarifier",pluton:"une transformation profonde de votre trajectoire"};
+const KINDV={c:"se concentre sur",h:"soutient",t:"met sous tension"};
+const domOf=N=>DOMAIN[N]?`Domaine : ${DOMAIN[N]}. `:'';
+function nodeNatalHTML(nat,asc){
+  const pts=[...NPL,...(asc!==null?['asc','mc']:[])],rows=[];
+  pts.forEach(N=>{
+    const oN=aspOrb(nat[N],nat.noeud,0),oS=aspOrb(nat[N],nat.noeudS,0);
+    if(oN<=6)rows.push({o:oN,t:`<b>${PNAME[N]} conjoint au Nœud nord natal</b><br>${domOf(N)}Ce domaine est un moteur de votre évolution : le développer vous fait avancer sur votre chemin.`});
+    if(oS<=6)rows.push({o:oS,t:`<b>${PNAME[N]} conjoint au Nœud sud natal</b><br>${domOf(N)}C'est un talent acquis, très familier : appuyez-vous dessus sans vous y enfermer, et ne le laissez pas devenir une habitude figée.`});
+    ASP.filter(A=>A.a===60||A.a===90||A.a===120).forEach(A=>{
+      const o=aspOrb(nat[N],nat.noeud,A.a);
+      if(o<=4)rows.push({o:o+3,t:`<b>${PNAME[N]} ${A.n} au Nœud nord natal</b><br>${domOf(N)}${A.k==='h'?'Ce domaine soutient naturellement votre évolution : vous y trouvez de l\'aide.':'Une tension utile : ce domaine vous oblige à vous ajuster pour avancer.'}`});
+    });
+  });
+  rows.sort((a,b)=>a.o-b.o);
+  let h=`<h3>Vos Nœuds et vos planètes</h3>`;
+  if(rows.length)rows.slice(0,6).forEach(r=>{h+=`<div class="pl">${r.t}</div>`});
+  else h+=`<p>Aucune planète n'est directement liée à vos Nœuds natals : ils agissent surtout par leur signe et leur maison.</p>`;
+  return h;
+}
+function nodeTransitPlanets(nat,sky){
+  const rows=[];
+  TRANSITERS.forEach(T=>[['noeud','Nord'],['noeudS','Sud']].forEach(([K,lab])=>ASP.forEach(A=>{
+    if(K==='noeudS'&&A.k==='h')return;
+    const o=aspOrb(sky[T],nat[K],A.a);
+    if(o<=ORB[T]){
+      const base=lab==='Nord'?`Ce transit ${KINDV[A.k]} votre chemin d'évolution : ${TROLE[T]}.`:`Ce transit ${KINDV[A.k]} vos vieux réflexes : ${TROLE[T]}. Regardez-les avec lucidité.`;
+      rows.push({o:o/ORB[T],t:`<b>${PNAME[T]} ${A.n} votre Nœud ${lab.toLowerCase()} natal</b> <small>(${o<1?'très forte':o<2?'forte':'douce'})</small><br>${base}`});
+    }
+  })));
+  rows.sort((a,b)=>a.o-b.o);
+  if(!rows.length)return `<h3>Les planètes en transit sur vos Nœuds natals</h3><p>Aucune planète ne touche vos Nœuds natals à cette date.</p>`;
+  return `<h3>Les planètes en transit sur vos Nœuds natals</h3>`+rows.slice(0,5).map(r=>`<div class="pl">${r.t}</div>`).join('');
+}
 function moonNodeHTML(nat,asc,house,jt,sky,dateFr){
   const hasH=asc!==null,pts=["soleil","lune","mercure","venus","mars",...(hasH?['asc','mc']:[])];
   const e=mod(sky.lune-sky.soleil),ph=Math.floor(mod(e+22.5)/45)%8,illum=Math.round((1-cosd(e))/2*100),sM=sg(sky.lune);
@@ -1025,10 +1061,10 @@ function moonNodeHTML(nat,asc,house,jt,sky,dateFr){
   h+=`<p><small>Le Nœud nord quittera ce signe vers ${leave} (nœud moyen, estimation).</small></p>`;
   if(hasH){const hN=house(sky.noeud),hS=house(sky.noeudS);h+=`<p>Dans votre thème, le Nœud nord passe en <b>maison ${hN}</b> : la vie vous invite à progresser dans ${HOUSE_TXT[hN-1]}. Le Nœud sud touche la <b>maison ${hS}</b> (${HOUSE_TXT[hS-1]}) : ce sont vos habitudes, à dépasser avec douceur.</p>`}
   else h+=`<p><small>Ajoutez l'heure et le lieu de naissance pour savoir quels domaines de votre vie sont concernés.</small></p>`;
-  const np=[...pts,'noeud'],na=[];
+  const np=[...pts,'jupiter','saturne','uranus','neptune','pluton','noeud'],na=[];
   np.forEach(N=>ASP.forEach(A=>{const o=aspOrb(sky.noeud,nat[N],A.a);if(o<=3&&(A.k!=='h'||A.a===120))na.push({N,A,o})}));
   na.sort((x,y)=>x.o-y.o);
-  if(na.length){h+=`<h3>Le Nœud nord et votre thème natal</h3>`;na.slice(0,4).forEach(x=>{h+=`<div class="pl"><b>Nœud nord ${x.A.n} ${NAT(x.N)}</b> <small>(${x.o<1?'très forte':x.o<2?'forte':'douce'})</small><br>${NODE_ASP[x.A.k][0].toUpperCase()+NODE_ASP[x.A.k].slice(1)}</div>`})}
+  if(na.length){h+=`<h3>Le Nœud nord et votre thème natal</h3>`;na.slice(0,4).forEach(x=>{h+=`<div class="pl"><b>Nœud nord ${x.A.n} ${NAT(x.N)}</b> <small>(${x.o<1?'très forte':x.o<2?'forte':'douce'})</small><br>${domOf(x.N)}${NODE_ASP[x.A.k][0].toUpperCase()+NODE_ASP[x.A.k].slice(1)}</div>`})}
   const dn=Math.abs(mod(sky.noeud-nat.noeud+180)-180);
   if(dn<=4)h+=`<p><b>Retour nodal :</b> le Nœud nord revient sur sa position natale (cycle d'environ 18,6 ans). C'est une période de réorientation importante : on fait le point sur sa mission de vie.</p>`;
   else if(Math.abs(dn-180)<=4)h+=`<p><b>Demi-retour nodal :</b> le Nœud nord est à l'opposé de sa position natale (environ 9 ans après un retour). Moment de rééquilibrage entre vos acquis et votre direction.</p>`;
@@ -1036,10 +1072,11 @@ function moonNodeHTML(nat,asc,house,jt,sky,dateFr){
   h+=`<p>Le Nœud sud est en <b>${SIGNES[ns]}</b> (${fmt(sky.noeudS)}). Il représente vos acquis et vos réflexes : <b>${SUD_TXT[ns][0]}</b>. Ce sont de vrais talents, à utiliser sans vous y enfermer. Le piège de la période serait de retomber dans <b>${SUD_TXT[ns][1]}</b>.</p>`;
   if(hasH){const hS2=house(sky.noeudS);h+=`<p>Dans votre thème, le Nœud sud passe en <b>maison ${hS2}</b> : vous retombez facilement dans vos habitudes sur ${HOUSE_TXT[hS2-1]}. Reconnaissez ce que vous maîtrisez déjà, puis osez faire un pas vers ce que le Nœud nord vous propose.</p>`}
   const sa=[];
-  pts.concat(['noeud']).forEach(N=>ASP.forEach(A=>{const o=aspOrb(sky.noeudS,nat[N],A.a);if(o<=3&&(A.k!=='h'||A.a===120))sa.push({N,A,o})}));
+  pts.concat(['jupiter','saturne','uranus','neptune','pluton','noeud']).forEach(N=>ASP.forEach(A=>{const o=aspOrb(sky.noeudS,nat[N],A.a);if(o<=3&&(A.k!=='h'||A.a===120))sa.push({N,A,o})}));
   sa.sort((x,y)=>x.o-y.o);
-  if(sa.length){h+=`<h3>Le Nœud sud et votre thème natal</h3>`;sa.slice(0,4).forEach(x=>{h+=`<div class="pl"><b>Nœud sud ${x.A.n} ${NAT(x.N)}</b> <small>(${x.o<1?'très forte':x.o<2?'forte':'douce'})</small><br>${SUD_ASP[x.A.k][0].toUpperCase()+SUD_ASP[x.A.k].slice(1)}</div>`})}
+  if(sa.length){h+=`<h3>Le Nœud sud et votre thème natal</h3>`;sa.slice(0,4).forEach(x=>{h+=`<div class="pl"><b>Nœud sud ${x.A.n} ${NAT(x.N)}</b> <small>(${x.o<1?'très forte':x.o<2?'forte':'douce'})</small><br>${domOf(x.N)}${SUD_ASP[x.A.k][0].toUpperCase()+SUD_ASP[x.A.k].slice(1)}</div>`})}
   h+=`<p><i>Conseil du moment : remerciez ce que votre passé vous a appris, puis choisissez consciemment l'attitude du Nœud nord à chaque décision importante.</i></p>`;
+  h+=nodeTransitPlanets(nat,sky);
   h+=`<h2>🪐 Les grandes planètes dans votre thème</h2>`;
   ['jupiter','saturne','uranus','neptune','pluton'].forEach(p=>{
     const r=retro(p,jt)?' ℞':'';
@@ -1100,6 +1137,7 @@ function astro(mode){
   rowsN.forEach(p=>{h+=`<tr><td>${PNAME[p]}${!['asc','dsc','mc','ic'].includes(p)&&retro(p,jb)?' ℞':''}</td><td>${fmt(nat[p])}</td>${asc!==null?`<td>${house(nat[p])}</td>`:''}</tr>`});
   h+=`</table>`;
   h+=natalDetail(nat,asc,house,jb);
+  h+=nodeNatalHTML(nat,asc);
   const hNat=h;h='';
 
   h+=moonNodeHTML(nat,asc,house,jt,sky,dateFr);
