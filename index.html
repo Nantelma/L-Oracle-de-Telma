@@ -213,6 +213,7 @@
   <div id="drawTiles" class="tiles"></div>
   <h4 class="sub2">Tirages à thème</h4>
   <div id="drawTiles2" class="tiles"></div>
+  <div class="opt"><small>Tirage de l'année : commencer en</small> <input type="month" id="ystart"> <small>(vide = ce mois-ci)</small></div>
   <div class="opt"><small>Pour le tirage « Décision » (facultatif) :</small> <input type="text" id="optA" placeholder="Option A" size="14"> ou <input type="text" id="optB" placeholder="Option B" size="14"></div>
   <h3 class="step">3 · Votre façon de tirer</h3>
   <div class="chips"><label><input type="radio" name="pm" id="pmM" checked> 🤲 Je pioche moi-même dans le paquet</label><label><input type="radio" name="pm" id="pmA"> 🎲 Tirage automatique</label><label><input type="checkbox" id="daily"> 📆 Tirage du jour (identique toute la journée)</label></div>
@@ -682,7 +683,7 @@ function setDeckMode(id){
   document.getElementById('drawTiles').innerHTML=h;
   let h2='';
   if(sp)h2+=tile(SPECNAME[id].slice(0,2),SPECNAME[id].slice(3),s[sp].map(x=>x.p).join(' · '),sp);
-  h2+=tile('🗓️','Tirage de l\'année','12 cartes · une par mois, reliées au calendrier','annee');
+  h2+=tile('🗓️','Tirage de l\'année','12 cartes · une par mois, à partir du mois de votre choix','annee');
   h2+=tile('⚖️','Décision','Deux options : atouts, risques, conseil','decision');
   h2+=tile('🌙','Intention de Lune','Ce que la Lune éclaire · À laisser · Intention · Ce qui grandit','lune');
   document.getElementById('drawTiles2').innerHTML=h2;
@@ -1735,8 +1736,9 @@ function slotHTML(sp,c,fav){
 const RIT_PH=["Notez trois intentions simples pour le cycle qui commence, puis rangez la feuille dans un endroit que vous verrez souvent.","Faites un premier geste concret vers votre intention, même minuscule, et notez-le.","Prenez une décision que vous remettiez à plus tard et passez à l'action.","Relisez votre intention, ajustez-la si besoin, et remerciez ce qui avance déjà.","Écrivez ce que vous avez obtenu et ce qui vous pèse encore ; offrez-vous un moment de calme et de gratitude.","Partagez ce que vous avez appris ou donnez quelque chose (temps, écoute, objet) à quelqu'un.","Faites le tri : une chose matérielle ou une habitude dont vous vous libérez ce soir.","Reposez-vous, dormez bien, évitez les décisions lourdes ; laissez le cycle se refermer doucement."];
 function monthLabel(d){return d.toLocaleDateString('fr-FR',{month:'long',year:'numeric'})}
 function yearSpread(){
-  const n=new Date(),out=[];
-  for(let i=0;i<12;i++){const d=new Date(n.getFullYear(),n.getMonth()+i,1);out.push({p:monthLabel(d),h:"Le climat de ce mois",r:"jour",ym:d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')})}
+  const n=new Date(),out=[],ys=(document.getElementById('ystart')||{}).value;
+  const [y0,m0]=ys?ys.split('-').map(Number):[n.getFullYear(),n.getMonth()+1];
+  for(let i=0;i<12;i++){const d=new Date(y0,m0-1+i,1);out.push({p:monthLabel(d),h:"Le climat de ce mois",r:"jour",ym:d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')})}
   return out;
 }
 function decisionSpread(){
