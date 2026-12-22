@@ -986,6 +986,68 @@ async function cLocate(){
     cOffline(city,'recherche en ligne indisponible');
   }
 }
+
+const PHASE_TXT=["Nouvelle Lune : temps des intentions discrètes, du repos et des départs sans bruit. Semez plutôt que de forcer les résultats.","Premier croissant : les premiers pas. Mettez en mouvement ce que vous avez décidé, même modestement.","Premier quartier : moment d'action et de décision. Des obstacles à franchir demandent du courage.","Lune gibbeuse croissante : affinez, corrigez et persévérez. Les résultats approchent.","Pleine Lune : point culminant. Émotions à leur comble, résultats, révélations et prises de conscience.","Lune gibbeuse décroissante : partager, transmettre, remercier. Diffusez ce que vous avez appris.","Dernier quartier : bilan et lâcher-prise. Ajustez ce qui ne fonctionne plus.","Dernier croissant : repos et clôture. Préparez calmement le prochain cycle."];
+const MOON_HOUSE=["vous êtes plus sensible et plus réactif(ve) ; votre humeur se voit, prenez soin de vous.","l'attention se porte sur l'argent, le confort et ce qui vous rassure ; évitez les achats d'humeur.","journée de messages, de déplacements courts et de conversations ; l'esprit est vif mais dispersé.","besoin de foyer, de famille et de calme ; les souvenirs remontent, le cocooning est favorable.","envie de plaisir, de créer et d'aimer ; moment propice aux sorties, aux enfants et au jeu.","journée d'organisation, de travail et de santé ; ranger et soigner les détails vous apaise.","les autres prennent de la place : couple, associés, rencontres ; écoutez et négociez avec douceur.","émotions intenses et vérités cachées ; sujets d'intimité, d'argent partagé ou de transformation.","besoin d'horizon : voyages, études, idées larges ; élargissez votre regard.","l'attention se tourne vers votre carrière et votre réputation ; vous êtes plus visible.","les amis, les groupes et les projets collectifs vous portent ; partagez vos espoirs.","besoin de solitude, de repos et d'intuition ; écoutez vos rêves et protégez votre énergie."];
+const SUD_TXT=[["le courage, l'indépendance et le réflexe d'agir seul", "l'impulsivité, l'égocentrisme et le besoin de tout régler dans l'urgence"], ["la fidélité, le sens du concret et le goût du confort", "l'inertie, la possessivité et l'attachement excessif à la sécurité matérielle"], ["la curiosité, l'esprit vif et la facilité à communiquer", "la dispersion, la superficialité et le bavardage qui évitent le fond"], ["la protection des proches, la mémoire et le sens du foyer", "la dépendance affective, le repli sur soi et la nostalgie"], ["le charisme, la générosité et le sens de la fête", "l'orgueil, le besoin d'attention et le goût du drame"], ["le sens du détail, la compétence et l'esprit de service", "le perfectionnisme, la critique et l'anxiété"], ["la diplomatie, le sens de l'harmonie et le goût de la relation", "l'indécision, la dépendance à l'autre et l'évitement des conflits"], ["l'intensité, l'intuition et la capacité à aller au fond des choses", "le contrôle, la rancune et le tout ou rien"], ["l'optimisme, la franchise et la quête de sens", "le dogmatisme, la fuite en avant et les promesses trop larges"], ["le sérieux, l'endurance et le sens des responsabilités", "la rigidité, la froideur et l'habitude de tout porter seul(e)"], ["l'indépendance d'esprit, l'originalité et l'idéal collectif", "le détachement, la distance affective et l'esprit de rébellion"], ["la compassion, l'intuition et la créativité", "la confusion, le sacrifice de soi et la fuite dans l'évasion"]];
+const SUD_ASP={c:"un point de votre thème est lié à vos vieux réflexes : ils reviennent, à regarder avec lucidité.",h:"vos acquis vous servent facilement ; appuyez-vous dessus sans vous y installer.",t:"un ancien schéma vous freine : c'est l'occasion de le dépasser."};
+const NODE_ASP={c:"ce point de votre thème est activé : rencontres, choix et prises de conscience marquantes.",h:"les événements vont dans le sens de votre évolution ; saisissez les occasions qui se présentent.",t:"une tension utile vous pousse à ajuster votre trajectoire entre habitudes et évolution."};
+const SLOW_TXT={jupiter:"Jupiter apporte expansion, confiance et opportunités. Osez, apprenez, élargissez vos horizons, sans excès.",saturne:"Saturne apporte structure, effort et maturité. Bâtissez avec patience : les efforts réguliers sont récompensés.",uranus:"Uranus apporte changement, surprises et libération. Acceptez les changements de cap et laissez de la place à l'imprévu.",neptune:"Neptune apporte inspiration, sensibilité et parfois brouillard. Gardez le sens du concret et évitez les décisions floues.",pluton:"Pluton apporte transformation profonde. Laissez partir ce qui est usé pour renouveler en profondeur."};
+function moonNodeHTML(nat,asc,house,jt,sky,dateFr){
+  const hasH=asc!==null,pts=["soleil","lune","mercure","venus","mars",...(hasH?['asc','mc']:[])];
+  const e=mod(sky.lune-sky.soleil),ph=Math.floor(mod(e+22.5)/45)%8,illum=Math.round((1-cosd(e))/2*100),sM=sg(sky.lune);
+  let h=`<h2>🌙 La Lune du ${dateFr}</h2>`;
+  h+=`<p>${MPH[ph]} <b>${PHN[ph]}</b> (${illum} % éclairée) · Lune en <b>${SIGNES[sM]}</b>${hasH?' · dans votre <b>maison '+house(sky.lune)+'</b>':''}</p>`;
+  h+=`<p>${PHASE_TXT[ph]}</p><p>${MOON_DAY[sM]}</p>`;
+  if(hasH)h+=`<p>La Lune éclaire ${HOUSE_TXT[house(sky.lune)-1]} : ${MOON_HOUSE[house(sky.lune)-1]}</p>`;
+  else h+=`<p><small>Ajoutez l'heure et le lieu de naissance pour savoir quelle maison de votre thème la Lune traverse.</small></p>`;
+  if(sM===sg(nat.soleil))h+=`<p>La Lune traverse votre signe solaire : vous êtes plus visible et plus vivant(e), et vos émotions rejoignent votre identité.</p>`;
+  if(sM===sg(nat.lune))h+=`<p>La Lune retrouve votre signe lunaire : vous vous sentez particulièrement vous-même, plus sensible mais aussi plus ancré(e) dans vos besoins.</p>`;
+  const asps=[];pts.forEach(N=>ASP.forEach(A=>{const o=aspOrb(sky.lune,nat[N],A.a);if(o<=3)asps.push({N,A,o})}));
+  asps.sort((x,y)=>x.o-y.o);
+  h+=`<h3>La Lune et votre thème natal</h3>`;
+  if(asps.length)asps.slice(0,4).forEach(x=>{const it=x.o<1?'très forte':x.o<2?'forte':'douce';h+=`<div class="pl"><b>Lune ${x.A.n} ${NAT(x.N)}</b> <small>(${it})</small><br>Domaine : ${DOMAIN[x.N]}. ${LUNE_TXT[x.A.k]}</div>`});
+  else h+=`<p>Aucun aspect marqué de la Lune avec votre thème ce jour-là : l'ambiance dépend surtout de la phase et du signe.</p>`;
+  h+=`<h3>La Lune ces 7 prochains jours</h3>`;
+  let prevG=-1,prevH=-1;
+  for(let i=0;i<7;i++){
+    const s2=skyAt(jt+i),e2=mod(s2.lune-s2.soleil),p2=Math.floor(mod(e2+22.5)/45)%8,g2=sg(s2.lune);
+    const d2=new Date((jt-2440587.5)*864e5+i*864e5).toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long',timeZone:'UTC'});
+    const hh=hasH?house(s2.lune):0;
+    const same=i>0&&g2===prevG&&hh===prevH;prevG=g2;prevH=hh;
+    h+=`<p><b>${d2}</b> · ${MPH[p2]} Lune en ${SIGNES[g2]}${hh?' · maison '+hh:''}<br><small>${same?'Même ambiance que la veille.':MOON_DAY[g2]+(hh?' Dans votre thème : '+MOON_HOUSE[hh-1]:'')}</small></p>`;
+  }
+  h+=`<p><small>Positions de la Lune calculées à midi ; elle change de signe environ tous les deux jours et demi.</small></p>`;
+  const nn=sg(sky.noeud),ns=sg(sky.noeudS);
+  h+=`<h2>☊ Nœud nord en transit</h2>`;
+  h+=`<p>Le Nœud nord est en <b>${SIGNES[nn]}</b> (${fmt(sky.noeud)}) et le Nœud sud en <b>${SIGNES[ns]}</b>. Cet axe, qui recule lentement (environ 18 mois par signe), indique la direction d'évolution du moment : développer <b>${NODE_TXT[nn]}</b>, en s'appuyant sur ce que vous connaissez déjà (${NODE_TXT[ns]}) sans vous y enfermer.</p>`;
+  const leave=new Date((jt-2440587.5)*864e5+((sky.noeud%30)/0.0529538)*864e5).toLocaleDateString('fr-FR',{month:'long',year:'numeric',timeZone:'UTC'});
+  h+=`<p><small>Le Nœud nord quittera ce signe vers ${leave} (nœud moyen, estimation).</small></p>`;
+  if(hasH){const hN=house(sky.noeud),hS=house(sky.noeudS);h+=`<p>Dans votre thème, le Nœud nord passe en <b>maison ${hN}</b> : la vie vous invite à progresser dans ${HOUSE_TXT[hN-1]}. Le Nœud sud touche la <b>maison ${hS}</b> (${HOUSE_TXT[hS-1]}) : ce sont vos habitudes, à dépasser avec douceur.</p>`}
+  else h+=`<p><small>Ajoutez l'heure et le lieu de naissance pour savoir quels domaines de votre vie sont concernés.</small></p>`;
+  const np=[...pts,'noeud'],na=[];
+  np.forEach(N=>ASP.forEach(A=>{const o=aspOrb(sky.noeud,nat[N],A.a);if(o<=3&&(A.k!=='h'||A.a===120))na.push({N,A,o})}));
+  na.sort((x,y)=>x.o-y.o);
+  if(na.length){h+=`<h3>Le Nœud nord et votre thème natal</h3>`;na.slice(0,4).forEach(x=>{h+=`<div class="pl"><b>Nœud nord ${x.A.n} ${NAT(x.N)}</b> <small>(${x.o<1?'très forte':x.o<2?'forte':'douce'})</small><br>${NODE_ASP[x.A.k][0].toUpperCase()+NODE_ASP[x.A.k].slice(1)}</div>`})}
+  const dn=Math.abs(mod(sky.noeud-nat.noeud+180)-180);
+  if(dn<=4)h+=`<p><b>Retour nodal :</b> le Nœud nord revient sur sa position natale (cycle d'environ 18,6 ans). C'est une période de réorientation importante : on fait le point sur sa mission de vie.</p>`;
+  else if(Math.abs(dn-180)<=4)h+=`<p><b>Demi-retour nodal :</b> le Nœud nord est à l'opposé de sa position natale (environ 9 ans après un retour). Moment de rééquilibrage entre vos acquis et votre direction.</p>`;
+  h+=`<h2>☋ Nœud sud en transit</h2>`;
+  h+=`<p>Le Nœud sud est en <b>${SIGNES[ns]}</b> (${fmt(sky.noeudS)}). Il représente vos acquis et vos réflexes : <b>${SUD_TXT[ns][0]}</b>. Ce sont de vrais talents, à utiliser sans vous y enfermer. Le piège de la période serait de retomber dans <b>${SUD_TXT[ns][1]}</b>.</p>`;
+  if(hasH){const hS2=house(sky.noeudS);h+=`<p>Dans votre thème, le Nœud sud passe en <b>maison ${hS2}</b> : vous retombez facilement dans vos habitudes sur ${HOUSE_TXT[hS2-1]}. Reconnaissez ce que vous maîtrisez déjà, puis osez faire un pas vers ce que le Nœud nord vous propose.</p>`}
+  const sa=[];
+  pts.concat(['noeud']).forEach(N=>ASP.forEach(A=>{const o=aspOrb(sky.noeudS,nat[N],A.a);if(o<=3&&(A.k!=='h'||A.a===120))sa.push({N,A,o})}));
+  sa.sort((x,y)=>x.o-y.o);
+  if(sa.length){h+=`<h3>Le Nœud sud et votre thème natal</h3>`;sa.slice(0,4).forEach(x=>{h+=`<div class="pl"><b>Nœud sud ${x.A.n} ${NAT(x.N)}</b> <small>(${x.o<1?'très forte':x.o<2?'forte':'douce'})</small><br>${SUD_ASP[x.A.k][0].toUpperCase()+SUD_ASP[x.A.k].slice(1)}</div>`})}
+  h+=`<p><i>Conseil du moment : remerciez ce que votre passé vous a appris, puis choisissez consciemment l'attitude du Nœud nord à chaque décision importante.</i></p>`;
+  h+=`<h2>🪐 Les grandes planètes dans votre thème</h2>`;
+  ['jupiter','saturne','uranus','neptune','pluton'].forEach(p=>{
+    const r=retro(p,jt)?' ℞':'';
+    h+=`<p><b>${PNAME[p]} en ${SIGNES[sg(sky[p])]}${r}</b>${hasH?' · maison '+house(sky[p]):''}<br>${hasH?'Elle traverse '+HOUSE_TXT[house(sky[p])-1]+'. ':''}${SLOW_TXT[p]}</p>`;
+  });
+  if(!hasH)h+=`<p><small>Avec l'heure et le lieu de naissance, chaque planète est reliée à un domaine précis de votre vie.</small></p>`;
+  return h;
+}
 function astro(mode){
   mode=mode==='transit'?'transit':'natal';
   const b=document.getElementById('birth').value;
@@ -1032,7 +1094,7 @@ function astro(mode){
   }
   else h+=`<p><small>Ajoutez l'heure et le lieu de naissance pour calculer l'ascendant et les maisons.</small></p>`;
   { const nn=sg(nat.noeud),ns=sg(nat.noeudS);
-    h+=`<p><b>Nœud nord en ${SIGNES[nn]}</b>${asc!==null?' (maison '+house(nat.noeud)+')':''} : votre évolution passe par ${NODE_TXT[nn]}. <b>Nœud sud en ${SIGNES[ns]}</b> : ${NODE_TXT[ns]} vous sont familiers ; ne vous y enfermez pas. <small>(nœud moyen)</small></p>`; }
+    h+=`<p><b>Nœud nord en ${SIGNES[nn]}</b>${asc!==null?' (maison '+house(nat.noeud)+')':''} : votre évolution passe par ${NODE_TXT[nn]}. <b>Nœud sud en ${SIGNES[ns]}</b>${asc!==null?' (maison '+house(nat.noeudS)+')':''} : ${NODE_TXT[ns]} vous sont familiers ; ne vous y enfermez pas. Vos acquis : ${SUD_TXT[ns][0]}. Le piège : ${SUD_TXT[ns][1]}. <small>(nœud moyen)</small></p>`; }
   h+=`<table><tr><th>Astre</th><th>Position natale</th>${asc!==null?'<th>Maison</th>':''}</tr>`;
   const rowsN=[...ALLB,...(asc!==null?['asc','dsc','mc','ic']:[])];
   rowsN.forEach(p=>{h+=`<tr><td>${PNAME[p]}${!['asc','dsc','mc','ic'].includes(p)&&retro(p,jb)?' ℞':''}</td><td>${fmt(nat[p])}</td>${asc!==null?`<td>${house(nat[p])}</td>`:''}</tr>`});
@@ -1040,6 +1102,7 @@ function astro(mode){
   h+=natalDetail(nat,asc,house,jb);
   const hNat=h;h='';
 
+  h+=moonNodeHTML(nat,asc,house,jt,sky,dateFr);
   h+=`<h2>Ciel du ${dateFr}</h2><table><tr><th>Astre</th><th>Position</th></tr>`;
   ALLB.forEach(p=>{h+=`<tr><td>${PNAME[p]}${retro(p,jt)?' ℞':''}</td><td>${fmt(sky[p])}</td></tr>`});
   h+=`</table><small>℞ = rétrograde</small>`;
@@ -1061,7 +1124,7 @@ function astro(mode){
     return 'du '+fmtD(lo)+' au '+fmtD(hi);
   };
   const active=[];
-  ["lune",...TRANSITERS].forEach(T=>natPts.forEach(N=>ASP.forEach(A=>{
+  [...TRANSITERS].forEach(T=>natPts.forEach(N=>ASP.forEach(A=>{
     const o=aspOrb(sky[T],nat[N],A.a);
     if(o<=ORB[T])active.push({T,N,A,o,sc:WT[T]*WN[N]/(0.5+o)});
   })));
@@ -1105,8 +1168,6 @@ function astro(mode){
   gk.forEach(k=>{
     h+=`<p><b>${k}</b><br>`+grp[k].map(x=>`${PNAME[x.T]} ${x.A.n} ${NAT(x.N)} (${win(x)}) : ${TRANSIT_TXT[x.T][x.A.k]}`).join('<br>')+'</p>';
   });
-  const lunes=top.filter(x=>x.T==='lune');
-  if(lunes.length)h+=`<p><b>Aujourd'hui</b><br>`+lunes.slice(0,2).map(x=>`Lune ${x.A.n} ${NAT(x.N)} : ${LUNE_TXT[x.A.k]}`).join('<br>')+`</p>`;
   const isFav=e=>e.A.k==='h'||(e.A.k==='c'&&['soleil','venus','jupiter','mercure'].includes(e.T));
   const bySc=events.slice().sort((a,b)=>b.sc-a.sc);
   const fav=bySc.filter(isFav).slice(0,4).sort((a,b)=>a.day-b.day),vig=bySc.filter(e=>!isFav(e)).slice(0,4).sort((a,b)=>a.day-b.day);
@@ -1661,7 +1722,7 @@ function calendar(){
     const bad=(evs.some(x=>x.kind==='ing')?'⇢':'')+(evs.some(x=>x.kind==='sta')?'℞':'')+(evs.some(x=>x.kind==='per')?'✦':'');
     h+=`<div class="cell${isToday(dd)?' today':''}" id="cell${dd}" onclick="calDay(${dd})"><b>${dd}</b><span>${MPH[ph]} ${MABBR[sg(s.lune)]}</span><i>${bad}</i></div>`;
   }
-  h+='</div><p class="legend"><small>☽ = signe de la Lune ce jour-là · ⇢ entrée d\'une planète dans un signe · ℞ changement de sens · ✦ transit exact sur votre thème natal (si date de naissance saisie). Heure locale de votre appareil.</small></p><div id="calday"></div><h2>Événements du mois</h2><div id="calev"></div><h2>Jour par jour</h2><div id="calall"></div>';
+  h+='</div><p class="noprint"><button type="button" onclick="showPane(\'astro\');astro(\'transit\')">🌙 Interprétation de la Lune et du Nœud nord : voir Astrologie → Transits</button></p><p class="legend"><small>☽ = signe de la Lune ce jour-là · ⇢ entrée d\'une planète dans un signe · ℞ changement de sens · ✦ transit exact sur votre thème natal (si date de naissance saisie). Heure locale de votre appareil.</small></p><div id="calday"></div><h2>Événements du mois</h2><div id="calev"></div><h2>Jour par jour</h2><div id="calall"></div>';
   const el=document.getElementById('cal');el.innerHTML=h;el.style.display='block';
   const all=[];Object.values(EV).forEach(a=>all.push(...a));all.sort((a,b)=>a.ms-b.ms);
   document.getElementById('calev').innerHTML=all.length?all.map(x=>`<p><b>${new Date(x.ms).toLocaleDateString('fr-FR',{day:'numeric',month:'short'})}</b> · ${x.txt}${x.extra?'<br><small>'+x.extra+'</small>':''}</p>`).join(''):'<p>Aucun événement majeur ce mois-ci.</p>';
@@ -1673,12 +1734,9 @@ function calendar(){
     const s=sk[dd],e=mod(s.lune-s.soleil),ph=Math.floor(mod(e+22.5)/45)%8,illum=Math.round((1-cosd(e))/2*100);
     const dt=new Date(Y,M-1,dd).toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'});
     let b2=`<div class="dayblock${isToday(dd)?' today':''}" id="dblock${dd}"><h3>${dt}</h3>`;
-    b2+=`<p>${MPH[ph]} ${PHN[ph]} (${illum} %) · Lune en ${SIGNES[sg(s.lune)]}<br>${MOON_DAY[sg(s.lune)]}</p>`;
+    b2+=`<p>${MPH[ph]} ${PHN[ph]} (${illum} %) · Lune en ${SIGNES[sg(s.lune)]}</p>`;
     (EV[dd]||[]).forEach(x=>{b2+=`<p><b>${x.txt}</b>${x.extra?'<br><small>'+x.extra+'</small>':''}</p>`});
     if(B){
-      const ma=[];
-      natD.forEach(Np=>ASP.forEach(A=>{const o=aspOrb(s.lune,B[Np],A.a);if(o<=2)ma.push({Np,A,o})}));
-      ma.sort((x,y)=>x.o-y.o).slice(0,2).forEach(x=>{b2+=`<p>Lune ${x.A.n} ${NAT(x.Np)} : ${LUNE_TXT[x.A.k]} <small>(${DOMAIN[x.Np]})</small></p>`});
       if(bp){const P=persNums(bp[1],bp[2],{y:Y,m:M,d:dd});b2+=`<p><small>Jour personnel ${P.pd} : la journée met l'accent sur ${PTHEME[P.pd]}.</small></p>`}
     }
     b2+=`<p class="posline">`+["soleil","lune","mercure","venus","mars","jupiter","saturne","uranus","neptune","pluton","noeud"].map(p=>{
