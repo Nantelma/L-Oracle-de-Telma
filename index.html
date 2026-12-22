@@ -87,6 +87,7 @@
   .chips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:6px 0}
   .chips label{padding:8px 14px;border:1.5px solid var(--sage);border-radius:20px;cursor:pointer;background:rgba(246,241,234,.08)}
   .opt{margin:8px}
+  h4.sub2{margin:16px 0 4px;font-weight:normal;color:var(--blush);font-size:1rem}
   .deckinfo{margin:4px 10px;font-size:.95rem}
   #deckPick{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:12px 8px 4px}
   button.dk{width:210px;display:flex;flex-direction:column;align-items:center;gap:2px;padding:12px 10px;border-radius:14px;background:rgba(246,241,234,.1);border:1.5px solid var(--sage);color:var(--cream);cursor:pointer;text-align:center}
@@ -195,7 +196,7 @@
 
 <nav id="mainmenu">
   <button type="button" class="mt on" data-p="tirages" onclick="showPane('tirages')"><span class="mti">🃏</span><b>Tirages</b><small>Général · Amour · Professionnel</small></button>
-  <button type="button" class="mt" data-p="astro" onclick="showPane('astro')"><span class="mti">🔭</span><b>Astrologie</b><small>Thème · Transits · Calendrier · Compatibilité</small></button>
+  <button type="button" class="mt" data-p="astro" onclick="showPane('astro')"><span class="mti">🔭</span><b>Astrologie</b><small>Thème · Transits · Semaine · Année · Compatibilité</small></button>
   <button type="button" class="mt" data-p="autres" onclick="showPane('autres')"><span class="mti">✨</span><b>Autres</b><small>Numérologie · PDF · Partage</small></button>
 </nav>
 
@@ -210,6 +211,9 @@
   <p id="spreadInfo" class="deckinfo"></p>
   <h3 class="step">2 · Choisissez votre type de tirage</h3>
   <div id="drawTiles" class="tiles"></div>
+  <h4 class="sub2">Tirages à thème</h4>
+  <div id="drawTiles2" class="tiles"></div>
+  <div class="opt"><small>Pour le tirage « Décision » (facultatif) :</small> <input type="text" id="optA" placeholder="Option A" size="14"> ou <input type="text" id="optB" placeholder="Option B" size="14"></div>
   <h3 class="step">3 · Votre façon de tirer</h3>
   <div class="chips"><label><input type="radio" name="pm" id="pmM" checked> 🤲 Je pioche moi-même dans le paquet</label><label><input type="radio" name="pm" id="pmA"> 🎲 Tirage automatique</label><label><input type="checkbox" id="daily"> 📆 Tirage du jour (identique toute la journée)</label></div>
 </section>
@@ -220,11 +224,14 @@
     <button type="button" class="tile" onclick="astro('natal')"><span class="dki">🔭</span><b>Thème astral</b><small>Soleil, Lune, ascendant, planètes</small></button>
     <button type="button" class="tile" onclick="astro('transit')"><span class="dki">🌗</span><b>Transits</b><small>Ciel du jour et dates clés</small></button>
     <button type="button" class="tile" onclick="calendar()"><span class="dki">📅</span><b>Calendrier du mois</b><small>Phases de la Lune et jours clés</small></button>
-    <button type="button" class="tile" onclick="compatOpen()"><span class="dki">💞</span><b>Compatibilité amoureuse</b><small>À deux, avec les thèmes astraux</small></button>
+    <button type="button" class="tile" onclick="weekly()"><span class="dki">🗓️</span><b>Horoscope de la semaine</b><small>Amour, travail, énergie, jour par jour</small></button>
+    <button type="button" class="tile" onclick="revolution()"><span class="dki">🎂</span><b>Révolution solaire</b><small>Le thème de votre année</small></button>
+    <button type="button" class="tile" onclick="compatOpen()"><span class="dki">💞</span><b>Compatibilité</b><small>Amour, amitié, famille, travail</small></button>
+    <button type="button" class="tile" onclick="compareCompat()"><span class="dki">👥</span><b>Comparer mes compatibilités</b><small>Les liens enregistrés côte à côte</small></button>
   </div>
-  <div class="opt"><label>Transits à partir du <input type="date" id="tdate"></label> <label>Mois du calendrier <input type="month" id="cmonth"></label></div>
+  <div class="opt"><label>Transits à partir du <input type="date" id="tdate"></label> <label>Mois du calendrier <input type="month" id="cmonth"></label> <label>Année de la révolution solaire <input type="number" id="rsyear" min="1900" max="2100" placeholder="en cours" style="width:110px"></label></div>
   <div id="cform" style="display:none;margin:8px;padding:8px">
-  <b>💞 Compatibilité amoureuse</b><br>
+  <b>💞 Compatibilité</b> <small>(amour, amitié, famille, travail)</small><br>
   <select id="compSel" onchange="compLoad()" style="padding:8px;border-radius:10px;max-width:260px"><option value="">— compatibilités enregistrées —</option></select>
   <button type="button" onclick="compSave()">💾 Enregistrer cette compatibilité</button>
   <button type="button" onclick="compDelete()">🗑️ Supprimer</button>
@@ -669,12 +676,16 @@ function setDeckMode(id){
   document.querySelectorAll('#deckPick .dk').forEach(b=>b.classList.toggle('on',b.dataset.d===id));
   const s=DECKS[id].spreads,sp=SPECIAL[id];
   document.getElementById('spreadInfo').innerHTML=`<b>${DECKS[id].icon} Jeu ${DECKS[id].name}</b> : ${DKDESC[id]}.`;
+  const tile=(ico,t,sub,type)=>`<button type="button" class="tile" onclick="draw('${type}')"><span class="dki">${ico}</span><b>${t}</b><small>${sub}</small></button>`;
   let h='';
-  [['un','1 carte'],['trois','3 cartes'],['cinq','5 cartes'],['sept','7 cartes · approfondi']].forEach(([k,l])=>{
-    h+=`<button type="button" class="tile" onclick="draw('${k}')"><span class="dki">${TILEICO[k]}</span><b>${l}</b><small>${s[k].map(x=>x.p).join(' · ')}</small></button>`;
-  });
-  if(sp)h+=`<button type="button" class="tile" onclick="draw('${sp}')"><span class="dki">${SPECNAME[id].slice(0,2)}</span><b>${SPECNAME[id].slice(3)}</b><small>${s[sp].map(x=>x.p).join(' · ')}</small></button>`;
+  [['un','1 carte'],['trois','3 cartes'],['cinq','5 cartes'],['sept','7 cartes · approfondi']].forEach(([k,l])=>{h+=tile(TILEICO[k],l,s[k].map(x=>x.p).join(' · '),k)});
   document.getElementById('drawTiles').innerHTML=h;
+  let h2='';
+  if(sp)h2+=tile(SPECNAME[id].slice(0,2),SPECNAME[id].slice(3),s[sp].map(x=>x.p).join(' · '),sp);
+  h2+=tile('🗓️','Tirage de l\'année','12 cartes · une par mois, reliées au calendrier','annee');
+  h2+=tile('⚖️','Décision','Deux options : atouts, risques, conseil','decision');
+  h2+=tile('🌙','Intention de Lune','Ce que la Lune éclaire · À laisser · Intention · Ce qui grandit','lune');
+  document.getElementById('drawTiles2').innerHTML=h2;
   table.innerHTML='';synth.style.display='none';
 }
 function showPane(id){
@@ -1352,29 +1363,164 @@ function compatOpen(){
   c.style.display=c.style.display==='block'?'none':'block';
   if(c.style.display==='block')document.getElementById('cname').focus();
 }
-function compat(){
-  const b=document.getElementById('birth').value,cb=document.getElementById('cbirth').value;
-  if(!b){msg.textContent="Saisissez d'abord votre date de naissance (en haut).";return}
-  if(!cb){msg.textContent="Saisissez la date de naissance de l'autre personne.";return}
-  msg.textContent='';table.innerHTML='';synth.style.display='none';prof.style.display='none';document.getElementById('cal').style.display='none';
-  const chart=(ds,ts,pre,place)=>{
-    const [y,mo,d]=ds.split('-').map(Number),[hh,mm]=ts?ts.split(':').map(Number):[12,0];
-    const lat=parseCoord(document.getElementById(pre+'lat').value.trim(),true),lon=parseCoord(document.getElementById(pre+'lon').value.trim(),false);
-    const hasPlace=!isNaN(lat)&&!isNaN(lon);
-    let tz=parseFloat(document.getElementById(pre+'tz').value);
-    if(isNaN(tz)){
-      if(place&&place.tz)tz=tzOffset(place.tz,y,mo,d,hh,mm);
-      else if(hasPlace&&lat>=41&&lat<=51.5&&lon>=-5.5&&lon<=9.8)tz=tzOffset('Europe/Paris',y,mo,d,hh,mm);
-      else if(hasPlace)tz=Math.round(lon/15);
-      else tz=tzOffset('Europe/Paris',y,mo,d,hh,mm);
+
+const REV_HOUSE=["Année pour vous affirmer, vous réinventer et reprendre l'initiative.","Année pour consolider vos ressources, vos revenus et vos valeurs.","Année d'échanges, d'apprentissages, de déplacements et de nouvelles idées.","Année centrée sur le foyer, la famille et vos racines.","Année de créativité, de plaisir, d'amour et de projets qui vous passionnent.","Année pour organiser votre quotidien, votre travail et prendre soin de votre santé.","Année de relations : couple, associations, contrats et rencontres comptent beaucoup.","Année de transformations, d'intimité et de ressources partagées ; certaines choses se renouvellent en profondeur.","Année d'ouverture : voyages, études, croyances et quête de sens.","Année de carrière et de reconnaissance : votre place dans la société évolue.","Année d'amitiés, de projets collectifs et d'espoirs à concrétiser.","Année de retrait, de repos et de préparation : écoutez votre vie intérieure avant le prochain cycle."];
+const FAST_TXT={mercure:"influence vos échanges, vos idées et vos démarches",venus:"colore vos amours, vos plaisirs et vos valeurs",mars:"donne votre énergie et vos combats de l'année"};
+const LOVE_EL=["Élan, spontanéité et envie de séduire : dites ce que vous ressentez avec simplicité.","Besoin de concret et de tendresse : privilégiez les gestes qui rassurent.","Dialogue et légèreté : les échanges font avancer vos relations.","Sensibilité et intuition : écoutez vos émotions et celles de vos proches."];
+const WORK_EL=["Bonne énergie pour lancer et décider, mais évitez de précipiter.","Semaine propice à l'organisation, aux dossiers concrets et à la régularité.","Communication, réunions et échanges d'idées sont favorisés.","Écoutez le climat de l'équipe et votre intuition avant de trancher."];
+const EN_EL=["Énergie vive : canalisez-la dans le mouvement ou le sport.","Rythme posé : ménagez votre corps et soignez votre confort.","Mental actif : faites des pauses pour ne pas vous disperser.","Émotions plus présentes : accordez-vous du calme et du repos."];
+function natalCtx(){
+  const b=document.getElementById('birth').value;if(!b)return null;
+  const [y,mo,d]=b.split('-').map(Number);
+  const tval=document.getElementById('btime').value,hasTime=!!tval,[hh,mm]=hasTime?tval.split(':').map(Number):[12,0];
+  const lat=parseCoord(document.getElementById('lat').value,true),lon=parseCoord(document.getElementById('lon').value,false);
+  const hasPlace=!isNaN(lat)&&!isNaN(lon);
+  let tz=parseFloat(document.getElementById('tz').value);
+  if(isNaN(tz)){
+    if(PLACE&&PLACE.tz)tz=tzOffset(PLACE.tz,y,mo,d,hh,mm);
+    else if(hasPlace&&lat>=41&&lat<=51.5&&lon>=-5.5&&lon<=9.8)tz=tzOffset('Europe/Paris',y,mo,d,hh,mm);
+    else if(hasPlace)tz=Math.round(lon/15);else tz=1;
+  }
+  const jb=toJD(Date.UTC(y,mo-1,d,hh-tz,mm)),nat=skyAt(jb);let asc=null;
+  if(hasTime&&hasPlace){asc=ascendant(jb,lat,lon);nat.asc=asc;nat.mc=midheaven(jb,lon)}
+  return {nat,asc,hasTime,hasPlace,lat,lon,tz,y,mo,d,jb,name:esc(document.getElementById('name').value.trim())};
+}
+function prepResult(){msg.textContent='';table.innerHTML='';synth.style.display='none';prof.style.display='none';document.getElementById('cal').style.display='none'}
+function revolution(){
+  const C=natalCtx();if(!C){msg.textContent="Veuillez saisir votre date de naissance.";return}
+  prepResult();
+  const now=new Date();let Y=parseInt(document.getElementById('rsyear').value);
+  if(!Y){const bd=new Date(now.getFullYear(),C.mo-1,C.d);Y=now>=bd?now.getFullYear():now.getFullYear()-1}
+  let jd=toJD(Date.UTC(Y,C.mo-1,C.d,12));
+  for(let i=0;i<8;i++){const diff=mod(skyAt(jd).soleil-C.nat.soleil+180)-180;jd-=diff/0.9856}
+  const R=skyAt(jd);let ascR=null;
+  if(C.hasPlace){ascR=ascendant(jd,C.lat,C.lon);R.asc=ascR;R.mc=midheaven(jd,C.lon)}
+  const hR=l=>ascR===null?0:((sg(l)-sg(ascR)+12)%12)+1,hN=l=>C.asc===null?0:((sg(l)-sg(C.asc)+12)%12)+1;
+  const ms=(jd-2440587.5)*864e5;
+  const when=(PLACE&&PLACE.tz)?new Date(ms).toLocaleString('fr-FR',{timeZone:PLACE.tz,dateStyle:'full',timeStyle:'short'}):new Date(ms+C.tz*36e5).toLocaleString('fr-FR',{timeZone:'UTC',dateStyle:'full',timeStyle:'short'})+' (UTC'+(C.tz>=0?'+':'')+C.tz+')';
+  let h=`<div class="noprint"><button onclick="savePDF()">📄 Télécharger en PDF</button></div><h2>🎂 Révolution solaire ${Y}${C.name?' · '+C.name:''}</h2>`;
+  h+=`<p>Le Soleil revient sur sa position de naissance (${fmt(C.nat.soleil)}) le <b>${when}</b>. Le thème de ce moment décrit le climat de votre année, de cet anniversaire au suivant.</p>`;
+  const sL=sg(R.lune),sS=sg(R.soleil);
+  if(ascR!==null){
+    const hs=hR(R.soleil),hl=hR(R.lune);
+    h+=`<h3>Le ton de l'année</h3><p><b>Ascendant de l'année en ${SIGNES[sg(ascR)]}</b> : cette année, vous paraissez ${SIGN_TXT[sg(ascR)][2]}.</p>`;
+    h+=`<p><b>Soleil de l'année en maison ${hs}</b> : l'année met l'accent sur ${HOUSE_TXT[hs-1]}. ${REV_HOUSE[hs-1]}</p>`;
+    h+=`<p><b>Lune de l'année en ${SIGNES[sL]}, maison ${hl}</b> : ${SIGN_TXT[sL][1]} Vos émotions se jouent surtout dans ${HOUSE_TXT[hl-1]}.</p>`;
+  }else{
+    h+=`<h3>Le ton de l'année</h3><p><b>Lune de l'année en ${SIGNES[sL]}</b> : ${SIGN_TXT[sL][1]}</p><p><small>Ajoutez l'heure et le lieu de naissance pour calculer l'ascendant et les maisons de l'année.</small></p>`;
+  }
+  h+=`<h3>Les planètes de l'année</h3>`;
+  ['mercure','venus','mars','jupiter','saturne','uranus','neptune','pluton'].forEach(p=>{
+    const r=retro(p,jd)?' ℞':'',hn=hN(R[p]);
+    const txt=FAST_TXT[p]?`${PNAME[p]} ${FAST_TXT[p]}.`:SLOW_TXT[p];
+    h+=`<p><b>${PNAME[p]} en ${SIGNES[sg(R[p])]}${r}</b>${hn?' · votre maison natale '+hn:''}<br>${hn?'Elle touche '+HOUSE_TXT[hn-1]+'. ':''}${txt}</p>`;
+  });
+  if(C.asc===null)h+=`<p><small>Avec l'heure et le lieu de naissance, chaque planète est reliée à un domaine précis de votre thème.</small></p>`;
+  const natPts=["soleil","lune","mercure","venus","mars",...(C.asc!==null?['asc','mc']:[])],rows=[];
+  ['mercure','venus','mars','jupiter','saturne','uranus','neptune','pluton'].forEach(T=>natPts.forEach(N=>ASP.forEach(A=>{
+    const o=aspOrb(R[T],C.nat[N],A.a);if(o<=ORB[T])rows.push({T,N,A,o,sc:WT[T]*WN[N]/(0.5+o)});
+  })));
+  rows.sort((a,b)=>b.sc-a.sc);
+  h+=`<h3>Ce que l'année touche dans votre thème natal</h3>`;
+  if(rows.length)rows.slice(0,6).forEach(x=>{h+=`<div class="pl"><b>${PNAME[x.T]} de l'année ${x.A.n} ${NAT(x.N)}</b><br>Domaine : ${DOMAIN[x.N]}. ${TRANSIT_TXT[x.T][x.A.k]}</div>`});
+  else h+=`<p>Aucun lien marqué entre les planètes de l'année et votre thème natal : année plutôt libre, où vos choix pèsent plus que le ciel.</p>`;
+  const P=persNums(C.mo,C.d,{y:Y,m:C.mo,d:C.d});
+  h+=`<h3>En numérologie</h3><p>Année personnelle <b>${P.py}</b> : ${PY_TXT[P.py]}</p>`;
+  h+=`<p><small>Thème calculé pour votre lieu de naissance (méthode simplifiée, heure approximative à quelques minutes près). L'astrologie relève du divertissement et de la réflexion personnelle.</small></p>`;
+  const el=document.getElementById('astro');el.dataset.mode='rev';el.innerHTML=h;el.style.display='block';el.scrollIntoView({behavior:'smooth'});
+}
+function weekly(){
+  const C=natalCtx();if(!C){msg.textContent="Veuillez saisir votre date de naissance.";return}
+  prepResult();
+  const td=document.getElementById('tdate').value,n=new Date();
+  const [ty,tm,tdd]=td?td.split('-').map(Number):[n.getFullYear(),n.getMonth()+1,n.getDate()];
+  const base=toJD(Date.UTC(ty,tm-1,tdd,12)),nat=C.nat;
+  const SK=[];for(let i=0;i<=8;i++)SK.push(skyAt(base+i));
+  const dayMs=i=>Date.UTC(ty,tm-1,tdd+i,12);
+  const fd=i=>new Date(dayMs(i)).toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long',timeZone:'UTC'});
+  const hN=l=>C.asc===null?0:((sg(l)-sg(C.asc)+12)%12)+1;
+  const natPts=["soleil","lune","mercure","venus","mars",...(C.asc!==null?['asc','mc']:[])];
+  const angles=[];ASP.forEach(A=>{angles.push({A,s:A.a});if(A.a!==0&&A.a!==180)angles.push({A,s:-A.a})});
+  const ev=[];
+  TRANSITERS.forEach(T=>natPts.forEach(N=>angles.forEach(g=>{
+    let prev=null;
+    for(let i=0;i<=7;i++){
+      const s=mod(SK[i][T]-nat[N]-g.s+180)-180;
+      if(prev!==null&&prev*s<=0&&Math.abs(prev)+Math.abs(s)<15&&prev!==s){
+        const fr=Math.abs(prev)/(Math.abs(prev)+Math.abs(s)),day=i-1+fr;
+        if(day>=0&&day<7)ev.push({T,N,A:g.A,day,di:Math.min(6,Math.floor(day+0.5)),sc:WT[T]*WN[N]});
+      }
+      prev=s;
     }
-    const jb=toJD(Date.UTC(y,mo-1,d,hh-tz,mm)),sk=skyAt(jb);
-    if(ts&&hasPlace)sk.asc=ascendant(jb,lat,lon);
-    return sk;
-  };
-  const tA=document.getElementById('btime').value,tB=document.getElementById('ctime').value;
-  const A=chart(b,tA,'',PLACE),B=chart(cb,tB,'c',CPLACE);
-  const nA=esc(document.getElementById('name').value.trim())||'Vous',nB=esc(document.getElementById('cname').value.trim())||'Partenaire';
+  })));
+  ev.sort((a,b)=>b.sc-a.sc||a.day-b.day);
+  const isFav=e=>e.A.k==='h'||(e.A.k==='c'&&['soleil','venus','jupiter','mercure'].includes(e.T));
+  const dom=e=>(e.T==='venus'||e.N==='venus'||(e.T==='mars'&&e.N==='lune'))?'love':(['mc','soleil','mercure'].includes(e.N)&&['soleil','mercure','mars','jupiter','saturne'].includes(e.T))?'work':(e.T==='mars'||e.N==='mars'||e.N==='lune')?'energy':'other';
+  const mid=SK[3],el4=sg(mid.lune)%4;
+  const lines=e=>`<li><b>${fd(e.di)}</b> : ${PNAME[e.T]} ${e.A.n} ${NAT(e.N)}. ${TRANSIT_TXT[e.T][e.A.k]}</li>`;
+  const sec=(t,key,fb)=>{const l=ev.filter(e=>dom(e)===key).slice(0,3).sort((a,b)=>a.day-b.day);return `<h3>${t}</h3>`+(l.length?'<ul>'+l.map(lines).join('')+'</ul>':'')+`<p>${fb[el4]}</p>`};
+  let h=`<div class="noprint"><button onclick="savePDF()">📄 Télécharger en PDF</button></div><h2>🗓️ Horoscope de la semaine${C.name?' · '+C.name:''}</h2><p>Du <b>${fd(0)}</b> au <b>${fd(6)}</b>, calculé à partir de votre thème natal.</p>`;
+  const nh=ev.filter(isFav).length,nt=ev.length-nh;
+  h+=`<p><i>${nh>nt?"Ambiance générale : plutôt porteuse et fluide.":nt>nh?"Ambiance générale : semaine exigeante qui demande patience et adaptation.":"Ambiance générale : équilibrée, entre élan et défis."}</i></p>`;
+  const lun=[];
+  for(let i=1;i<=7;i++){
+    const e0=mod(SK[i-1].lune-SK[i-1].soleil),e1=mod(SK[i].lune-SK[i].soleil);
+    const fdm=fr=>new Date(dayMs(0)+(i-1+fr)*864e5).toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long',timeZone:'UTC'});
+    if(e0>270&&e1<90)lun.push(`🌑 Nouvelle Lune le ${fdm((360-e0)/((360-e0)+e1))} : ${PHASE_TXT[0]}`);
+    if(e0<180&&e1>=180)lun.push(`🌕 Pleine Lune le ${fdm((180-e0)/(e1-e0))} : ${PHASE_TXT[4]}`);
+  }
+  const e0=mod(SK[0].lune-SK[0].soleil),ph0=Math.floor(mod(e0+22.5)/45)%8;
+  h+=`<p>${MPH[ph0]} La semaine commence en <b>${PHN[ph0]}</b>, avec la Lune en ${SIGNES[sg(SK[0].lune)]}.${lun.length?'<br>'+lun.join('<br>'):''}</p>`;
+  h+=sec('❤️ Amour et relations','love',LOVE_EL)+sec('💼 Travail et projets','work',WORK_EL)+sec('⚡ Énergie et humeur','energy',EN_EL);
+  const fav=ev.filter(isFav).sort((a,b)=>b.sc-a.sc)[0],vig=ev.filter(e=>!isFav(e)).sort((a,b)=>b.sc-a.sc)[0];
+  h+=`<h3>Le jour à privilégier et le jour de vigilance</h3><p>${fav?`🌟 <b>${fd(fav.di)}</b> : ${PNAME[fav.T]} ${fav.A.n} ${NAT(fav.N)}. ${TRANSIT_TXT[fav.T][fav.A.k]}`:'Aucun jour particulièrement favorable ne ressort : avancez à votre rythme.'}</p><p>${vig?`⚠️ <b>${fd(vig.di)}</b> : ${PNAME[vig.T]} ${vig.A.n} ${NAT(vig.N)}. ${TRANSIT_TXT[vig.T][vig.A.k]}`:'Aucun jour de vigilance particulier cette semaine.'}</p>`;
+  h+=`<h3>Jour par jour</h3>`;
+  for(let i=0;i<7;i++){
+    const s=SK[i],g=sg(s.lune),hh=hN(s.lune),top=ev.filter(e=>e.di===i)[0];
+    const e=mod(s.lune-s.soleil),ph=Math.floor(mod(e+22.5)/45)%8;
+    h+=`<p><b>${fd(i)}</b> · ${MPH[ph]} Lune en ${SIGNES[g]}${hh?' · maison '+hh:''}<br><small>${top?`${PNAME[top.T]} ${top.A.n} ${NAT(top.N)} : ${TRANSIT_TXT[top.T][top.A.k]}`:MOON_DAY[g]}</small></p>`;
+  }
+  h+=`<p><small>Aperçu hebdomadaire : pour le détail des transits et de la Lune, consultez la page Transits. L'astrologie relève du divertissement et de la réflexion personnelle.</small></p>`;
+  const elx=document.getElementById('astro');elx.dataset.mode='week';elx.innerHTML=h;elx.style.display='block';elx.scrollIntoView({behavior:'smooth'});
+}
+const TKEYS={
+ amitie:['soleil-soleil','lune-lune','lune-soleil','mercure-mercure','mercure-soleil','mercure-venus','venus-venus','soleil-venus','jupiter-soleil','jupiter-mercure','jupiter-venus','jupiter-lune','mercure-uranus','soleil-uranus'],
+ famille:['lune-lune','lune-soleil','lune-venus','lune-saturne','saturne-soleil','jupiter-lune','lune-mercure','soleil-soleil','lune-mars'],
+ travail:['mercure-mercure','mercure-saturne','mars-saturne','mars-soleil','saturne-soleil','jupiter-soleil','jupiter-mercure','mars-mars','mars-mercure','soleil-soleil','mercure-soleil']};
+Object.keys(TKEYS).forEach(k=>{TKEYS[k]=new Set(TKEYS[k].map(x=>x.split('-').sort().join('-')))});
+const TYPES=[{id:'amour',n:'Amour',icon:'💞'},{id:'amitie',n:'Amitié',icon:'🤝'},{id:'famille',n:'Famille',icon:'🏡'},{id:'travail',n:'Travail',icon:'💼'}];
+const TROLES={
+ amitie:{soleil:"la personnalité",lune:"la sensibilité",mercure:"l'humour et les échanges",venus:"le plaisir de partager",mars:"l'énergie commune",jupiter:"la confiance et la générosité",saturne:"la fiabilité",uranus:"le besoin de liberté",pluton:"l'intensité",asc:"la première impression"},
+ famille:{soleil:"la place de chacun",lune:"le besoin de sécurité",mercure:"le dialogue",venus:"l'affection",mars:"la vivacité et les tensions",jupiter:"la générosité",saturne:"les responsabilités",uranus:"l'indépendance",pluton:"les liens profonds",asc:"la première impression"},
+ travail:{soleil:"la façon de diriger et de s'affirmer",lune:"la sensibilité au climat de travail",mercure:"la communication et la méthode",venus:"la diplomatie",mars:"l'énergie et la combativité",jupiter:"l'ambition et la confiance",saturne:"la rigueur et les engagements",uranus:"l'innovation",pluton:"le pouvoir et la transformation",asc:"la première impression"}};
+const TTIP={
+ amour:["Une relation riche en points d'appui : prenez soin du dialogue.","Une relation qui se construit : respectez vos différences de rythme.","Une relation stimulante mais exigeante : nommez vos besoins avec douceur."],
+ amitie:["Une amitié facile et durable : cultivez les moments simples.","Une amitié qui se construit : respectez vos différences de rythme.","Une amitié qui demande de l'attention : parlez franchement de vos attentes."],
+ famille:["Un lien familial naturel : appuyez-vous sur cette complicité.","Un lien qui demande de l'écoute : respectez les besoins de chacun.","Un lien parfois tendu : fixez des limites claires et privilégiez le calme."],
+ travail:["Une collaboration porteuse : répartissez les rôles selon vos forces.","Une collaboration utile : clarifiez qui fait quoi et communiquez régulièrement.","Une collaboration exigeante : posez un cadre précis et évitez les non-dits."]};
+const capF=s=>s[0].toUpperCase()+s.slice(1);
+function typeLine(pa,pb,k,type){
+  const R=TROLES[type],ra=R[pa]||CROLE[pa],rb=R[pb]||CROLE[pb];
+  return k==='h'?`${capF(ra)} de l'un et ${rb} de l'autre se répondent bien : un vrai point d'appui.`
+    :k==='c'?`${capF(ra)} de l'un et ${rb} de l'autre se rejoignent fortement : un point fort, ressenti intensément.`
+    :`${capF(ra)} de l'un et ${rb} de l'autre se heurtent : une friction à apprivoiser.`;
+}
+function chartFrom(ds,ts,latS,lonS,tzS,place){
+  const [y,mo,d]=ds.split('-').map(Number),[hh,mm]=ts?ts.split(':').map(Number):[12,0];
+  const lat=parseCoord(String(latS||'').trim(),true),lon=parseCoord(String(lonS||'').trim(),false);
+  const hasPlace=!isNaN(lat)&&!isNaN(lon);
+  let tz=parseFloat(tzS);
+  if(isNaN(tz)){
+    if(place&&place.tz)tz=tzOffset(place.tz,y,mo,d,hh,mm);
+    else if(hasPlace&&lat>=41&&lat<=51.5&&lon>=-5.5&&lon<=9.8)tz=tzOffset('Europe/Paris',y,mo,d,hh,mm);
+    else if(hasPlace)tz=Math.round(lon/15);
+    else tz=tzOffset('Europe/Paris',y,mo,d,hh,mm);
+  }
+  const jb=toJD(Date.UTC(y,mo-1,d,hh-tz,mm)),sk=skyAt(jb);
+  if(ts&&hasPlace)sk.asc=ascendant(jb,lat,lon);
+  return sk;
+}
+function synastry(A,B){
   const ptsA=[...CPERS,...COUTER,...(A.asc!==undefined?['asc']:[])],ptsB=[...CPERS,...COUTER,...(B.asc!==undefined?['asc']:[])],items=[];
   ptsA.forEach(pa=>ptsB.forEach(pb=>{
     if(COUTER.includes(pa)&&COUTER.includes(pb))return;
@@ -1392,6 +1538,7 @@ function compat(){
       items.push({pa,pb,S,o,lim,q,w,key,hard,caution,sc:w*q});
     });
   }));
+  const eA=sg(A.soleil)%4,eB=sg(B.soleil)%4;
   const cats=CCATS.map(c=>{
     let sum=0;
     items.forEach(x=>{
@@ -1401,7 +1548,6 @@ function compat(){
       if(c.id==='att'&&x.S.k==='t')sgn=0.2;
       sum+=sgn*x.w*x.q;
     });
-    const eA=sg(A.soleil)%4,eB=sg(B.soleil)%4;
     if(c.id==='vie'){
       if(eA===eB)sum+=0.5;
       else if([[0,2],[1,3]].some(p=>p.includes(eA)&&p.includes(eB)))sum+=0.6;
@@ -1409,16 +1555,48 @@ function compat(){
     return {n:c.n,v:Math.max(22,Math.min(96,Math.round(50+13*sum)))};
   });
   const tot=Math.round(cats.reduce((s,c)=>s+c.v,0)/cats.length);
+  const types={amour:{v:tot,top:[]}};
+  ['amitie','famille','travail'].forEach(t=>{
+    let sum=0;const its=[];
+    items.forEach(x=>{
+      if(!TKEYS[t].has(x.key))return;
+      let sgn=x.S.k==='h'?1:x.S.k==='c'?(x.hard&&x.key.includes('pluton')||x.key.includes('uranus')?0.2:(x.key.includes('saturne')&&t!=='amitie')?0.7:0.8):-0.7;
+      if(x.S.k==='t'&&x.key.includes('saturne')&&t==='travail')sgn=-0.5;
+      sum+=sgn*x.w*x.q;its.push(x);
+    });
+    if(t==='amitie'||t==='famille'){if(eA===eB)sum+=0.3;else if([[0,2],[1,3]].some(p=>p.includes(eA)&&p.includes(eB)))sum+=0.4}
+    its.sort((a,b)=>b.sc-a.sc);
+    types[t]={v:Math.max(22,Math.min(96,Math.round(50+13*sum))),top:its.slice(0,2)};
+  });
+  return {items,cats,tot,types,eA,eB};
+}
+const bandOf=v=>v>=65?0:v>=45?1:2;
+function compat(){
+  const b=document.getElementById('birth').value,cb=document.getElementById('cbirth').value;
+  if(!b){msg.textContent="Saisissez d'abord votre date de naissance (en haut).";return}
+  if(!cb){msg.textContent="Saisissez la date de naissance de l'autre personne.";return}
+  msg.textContent='';table.innerHTML='';synth.style.display='none';prof.style.display='none';document.getElementById('cal').style.display='none';
+  const tA=document.getElementById('btime').value,tB=document.getElementById('ctime').value;
+  const g=id=>document.getElementById(id).value;
+  const A=chartFrom(b,tA,g('lat'),g('lon'),g('tz'),PLACE),B=chartFrom(cb,tB,g('clat'),g('clon'),g('ctz'),CPLACE);
+  const nA=esc(g('name').trim())||'Vous',nB=esc(g('cname').trim())||'Partenaire';
+  const S=synastry(A,B),{items,cats,tot,types}=S;
   const verdict=v=>v>=75?'très harmonieuse':v>=60?'harmonieuse':v>=45?'équilibrée, avec des efforts partagés':'exigeante mais stimulante';
-  const eA=ELN[sg(A.soleil)%4],eB=ELN[sg(B.soleil)%4];
-  const ek=eA===eB?eA+'-'+eA:[eA,eB].sort().join('-');
+  const eAn=ELN[S.eA],eBn=ELN[S.eB];
+  const ek=eAn===eBn?eAn+'-'+eAn:[eAn,eBn].sort().join('-');
   const inten=x=>{const r=x.o/x.lim;return r<0.33?'très forte':r<0.66?'forte':'douce'};
   const line=x=>`<div class="pl"><b>${PNAME[x.pa]} (${nA}) ${x.S.n} ${PNAME[x.pb]} (${nB})</b> <small>(${inten(x)})</small><br>${cText(x.pa,x.pb,x.S.k)}</div>`;
   const strong=items.filter(x=>!x.caution).sort((a,b)=>b.sc-a.sc).slice(0,6);
   const warn=items.filter(x=>x.caution).sort((a,b)=>b.sc-a.sc).slice(0,5);
-  let h=`<div class="noprint"><button onclick="savePDF()">📄 Télécharger en PDF</button></div><h2>Compatibilité amoureuse</h2><p><b>${nA}</b> &amp; <b>${nB}</b></p>`;
-  h+=`<p style="font-size:1.1rem"><b>Affinité globale : ${tot} %</b> : une relation ${verdict(tot)}.</p>`;
+  let h=`<div class="noprint"><button onclick="savePDF()">📄 Télécharger en PDF</button></div><h2>Compatibilité</h2><p><b>${nA}</b> &amp; <b>${nB}</b></p>`;
+  h+=`<h3>Selon le type de lien</h3>`;
+  TYPES.forEach(t=>{const T=types[t.id];h+=`<div>${t.icon} ${t.n} : <b>${T.v} %</b><div class="bar"><i style="width:${T.v}%"></i></div><small>${TTIP[t.id][bandOf(T.v)]}</small></div>`});
+  h+=`<h2>💞 En amour</h2><p style="font-size:1.1rem"><b>Affinité globale : ${tot} %</b> : une relation ${verdict(tot)}.</p>`;
   cats.forEach(c=>{h+=`<div>${c.n} : <b>${c.v} %</b><div class="bar"><i style="width:${c.v}%"></i></div></div>`});
+  ['amitie','famille','travail'].forEach(id=>{
+    const t=TYPES.find(x=>x.id===id),T=types[id];
+    if(T.top.length){h+=`<h3>${t.icon} ${t.n} : ce qui compte</h3>`+T.top.map(x=>`<div class="pl"><b>${PNAME[x.pa]} (${nA}) ${x.S.n} ${PNAME[x.pb]} (${nB})</b><br>${typeLine(x.pa,x.pb,x.S.k,id)}</div>`).join('')}
+  });
   h+=`<h2>Vos astres côte à côte</h2><table><tr><th>Astre</th><th>${nA}</th><th>${nB}</th></tr>`;
   CPERS.forEach(p=>{h+=`<tr><td>${PNAME[p]}</td><td>${SIGNES[sg(A[p])]}</td><td>${SIGNES[sg(B[p])]}</td></tr>`});
   if(A.asc!==undefined||B.asc!==undefined)h+=`<tr><td>Ascendant</td><td>${A.asc!==undefined?SIGNES[sg(A.asc)]:'—'}</td><td>${B.asc!==undefined?SIGNES[sg(B.asc)]:'—'}</td></tr>`;
@@ -1431,6 +1609,29 @@ function compat(){
   h+=`<p><small>Compatibilité calculée à partir des positions des planètes de vos deux thèmes (synastrie simplifiée${A.asc!==undefined&&B.asc!==undefined?', avec les ascendants':''}, sans maisons). Les informations de l'autre personne ne sont gardées que si vous enregistrez la compatibilité. L'astrologie relève du divertissement et de la réflexion personnelle : une relation dépend avant tout des personnes qui la vivent.</small></p>`;
   const el=document.getElementById('astro');el.dataset.mode='compat';el.innerHTML=h;el.style.display='block';
   el.scrollIntoView({behavior:'smooth'});
+}
+function compareCompat(sortKey){
+  msg.textContent='';table.innerHTML='';synth.style.display='none';prof.style.display='none';document.getElementById('cal').style.display='none';
+  const list=profGet().filter(p=>p.kind==='compat'&&p.mine&&p.data&&p.mine.birth&&p.data.birth);
+  const el=document.getElementById('astro');el.dataset.mode='compare';el.style.display='block';
+  if(!list.length){el.innerHTML=`<h2>👥 Comparer mes compatibilités</h2><p>Aucune compatibilité enregistrée pour le moment. Calculez une compatibilité, puis cliquez sur « Enregistrer cette compatibilité » : vous pourrez ensuite les comparer ici.</p>`;el.scrollIntoView({behavior:'smooth'});return}
+  const rows=list.map(p=>{
+    const A=chartFrom(p.mine.birth,p.mine.btime,p.mine.lat,p.mine.lon,p.mine.tz,p.minePlace),B=chartFrom(p.data.birth,p.data.btime,p.data.lat,p.data.lon,p.data.tz,p.place);
+    const S=synastry(A,B),best=S.items.filter(x=>!x.caution).sort((a,b)=>b.sc-a.sc)[0];
+    return {nA:esc((p.mine.name||'').trim())||'Moi',nB:esc((p.data.name||'').trim())||p.data.birth,v:{amour:S.tot,amitie:S.types.amitie.v,famille:S.types.famille.v,travail:S.types.travail.v},best};
+  });
+  const key=['amour','amitie','famille','travail'].includes(sortKey)?sortKey:'amour';
+  rows.sort((a,b)=>b.v[key]-a.v[key]);
+  let h=`<h2>👥 Comparer mes compatibilités</h2><p><label>Classer par <select id="cmpSort" onchange="compareCompat(this.value)">${TYPES.map(t=>`<option value="${t.id}"${t.id===key?' selected':''}>${t.icon} ${t.n}</option>`).join('')}</select></label></p>`;
+  h+=`<table><tr><th>Lien</th>${TYPES.map(t=>`<th>${t.icon} ${t.n}</th>`).join('')}</tr>`;
+  rows.forEach((r,i)=>{h+=`<tr${i===0?' class="hl"':''}><td><b>${r.nB}</b><br><small>avec ${r.nA}</small></td>${TYPES.map(t=>`<td>${r.v[t.id]} %${t.id===key?' ★':''}</td>`).join('')}</tr>`});
+  h+=`</table>`;
+  const top=rows[0];
+  h+=`<p>Le lien le plus porteur pour « ${TYPES.find(t=>t.id===key).n.toLowerCase()} » est <b>${top.nB}</b> (${top.v[key]} %).</p>`;
+  const low=rows[rows.length-1];
+  if(rows.length>1)h+=`<p>Le plus exigeant est <b>${low.nB}</b> (${low.v[key]} %) : ce n'est pas un mauvais signe, simplement un lien qui demande plus de dialogue.</p>`;
+  h+=`<p><small>Ces scores viennent de la comparaison des thèmes (synastrie simplifiée) et restent indicatifs : ils décrivent des tendances, pas la valeur d'une relation.</small></p>`;
+  el.innerHTML=h;el.scrollIntoView({behavior:'smooth'});
 }
 
 const GL={soleil:"☉",lune:"☽",mercure:"☿",venus:"♀",mars:"♂",jupiter:"♃",saturne:"♄",uranus:"♅",neptune:"♆",pluton:"♇",noeud:"☊",asc:"↗",dsc:"↙",mc:"⬆"};
@@ -1530,6 +1731,87 @@ function slotHTML(sp,c,fav){
       <div class="face front"><div class="ico">${c.i}</div><h3>${c.t}</h3><p>${c.m}</p></div></div></div>
       <div class="interp">${txt(c,sp.r)}</div>`;
 }
+
+const RIT_PH=["Notez trois intentions simples pour le cycle qui commence, puis rangez la feuille dans un endroit que vous verrez souvent.","Faites un premier geste concret vers votre intention, même minuscule, et notez-le.","Prenez une décision que vous remettiez à plus tard et passez à l'action.","Relisez votre intention, ajustez-la si besoin, et remerciez ce qui avance déjà.","Écrivez ce que vous avez obtenu et ce qui vous pèse encore ; offrez-vous un moment de calme et de gratitude.","Partagez ce que vous avez appris ou donnez quelque chose (temps, écoute, objet) à quelqu'un.","Faites le tri : une chose matérielle ou une habitude dont vous vous libérez ce soir.","Reposez-vous, dormez bien, évitez les décisions lourdes ; laissez le cycle se refermer doucement."];
+function monthLabel(d){return d.toLocaleDateString('fr-FR',{month:'long',year:'numeric'})}
+function yearSpread(){
+  const n=new Date(),out=[];
+  for(let i=0;i<12;i++){const d=new Date(n.getFullYear(),n.getMonth()+i,1);out.push({p:monthLabel(d),h:"Le climat de ce mois",r:"jour",ym:d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')})}
+  return out;
+}
+function decisionSpread(){
+  const a=esc((document.getElementById('optA')||{value:''}).value.trim())||'Option A',b=esc((document.getElementById('optB')||{value:''}).value.trim())||'Option B';
+  return [
+    {p:a+" : atouts",h:"Ce que cette option apporte",r:"g",dec:1},
+    {p:a+" : risques",h:"Ce qui peut compliquer cette option",r:"o"},
+    {p:b+" : atouts",h:"Ce que cette option apporte",r:"g"},
+    {p:b+" : risques",h:"Ce qui peut compliquer cette option",r:"o"},
+    {p:"Conseil",h:"L'attitude à adopter pour choisir",r:"c"},
+    {p:"Si vous allez au bout",h:"Là où votre choix peut mener",r:"f"}];
+}
+function moonSpread(){
+  return [
+    {p:"Ce que la Lune éclaire",h:"Ce qui demande votre attention",r:"g",moonr:1},
+    {p:"À laisser derrière",h:"Ce dont vous pouvez vous libérer",r:"p"},
+    {p:"Obstacle",h:"Ce qui peut freiner votre intention",r:"o"},
+    {p:"Votre intention",h:"Ce que vous choisissez de cultiver",r:"c"},
+    {p:"Ce qui grandit",h:"Ce qui se développe d'ici le prochain cycle",r:"f"}];
+}
+function getSpread(type){
+  if(type==='annee')return yearSpread();
+  if(type==='decision')return decisionSpread();
+  if(type==='lune')return moonSpread();
+  return curSpreads()[type];
+}
+function nextMoons(){
+  const now=Date.now(),res={};
+  let prev=null;
+  for(let h=0;h<=24*35&&(!res.nouvelle||!res.pleine);h+=3){
+    const ms=now+h*36e5,s=skyAt(toJD(ms)),e=mod(s.lune-s.soleil);
+    if(prev!==null){
+      if(prev>270&&e<90&&!res.nouvelle)res.nouvelle=new Date(ms);
+      if(prev<180&&e>=180&&!res.pleine)res.pleine=new Date(ms);
+    }
+    prev=e;
+  }
+  return res;
+}
+function saveYearDraw(picks,spread){
+  const months=picks.map((c,k)=>({ym:spread[k].ym,i:c.i,t:c.t,m:c.m,g:c.g,c:c.c}));
+  const a=profGet().filter(p=>p.kind!=='year'||false);
+  const old=profGet().filter(p=>p.kind==='year');
+  const label='🗓️ Tirage de l\'année · '+new Date().toLocaleDateString('fr-FR')+' · jeu '+DECKS[CURDECK].name.replace('&amp;','&');
+  old.push({kind:'year',label,months});
+  profSet(a.concat(old.slice(-3)));
+}
+function yearHTML(picks,spread){
+  let h=`<h2>Votre année en 12 cartes</h2><p>Chaque carte donne le climat d'un mois. Retrouvez-la dans le <b>calendrier du mois</b> (Astrologie), où elle s'affiche en haut de page.</p><table><tr><th>Mois</th><th>Carte</th><th>Thème</th></tr>`;
+  picks.forEach((c,k)=>{h+=`<tr><td>${spread[k].p}</td><td>${c.i} ${c.t}</td><td>${c.k}</td></tr>`});
+  h+=`</table>`;
+  const first=picks[0],last=picks[picks.length-1],mid=picks[5];
+  h+=`<p>L'année commence sous le signe de <b>${first.k}</b>, passe par <b>${mid.k}</b> en milieu de parcours et se termine sur <b>${last.k}</b>.</p>`;
+  h+=`<details open><summary>🧭 Conseil de chaque mois</summary><ul>`+picks.map((c,k)=>`<li><b>${spread[k].p}</b> · ${c.t} : ${c.c}</li>`).join('')+`</ul></details>`;
+  h+=`<details><summary>⚠️ Mois de vigilance</summary><ul>`+picks.map((c,k)=>`<li><b>${spread[k].p}</b> · ${c.t} : ${c.o}</li>`).join('')+`</ul></details>`;
+  return h;
+}
+function decisionHTML(picks,spread){
+  const r=(i,k)=>picks[i][k];
+  let h=`<h2>Votre décision</h2><table><tr><th></th><th>${spread[0].p.replace(' : atouts','')}</th><th>${spread[2].p.replace(' : atouts','')}</th></tr>`;
+  h+=`<tr><td>Atouts</td><td>${picks[0].i} <b>${picks[0].t}</b><br><small>${picks[0].g}</small></td><td>${picks[2].i} <b>${picks[2].t}</b><br><small>${picks[2].g}</small></td></tr>`;
+  h+=`<tr><td>Risques</td><td>${picks[1].i} <b>${picks[1].t}</b><br><small>${picks[1].o}</small></td><td>${picks[3].i} <b>${picks[3].t}</b><br><small>${picks[3].o}</small></td></tr></table>`;
+  h+=`<p><b>Conseil : ${picks[4].t}</b><br>${picks[4].c}</p><p><b>Si vous allez au bout : ${picks[5].t}</b><br>${picks[5].f}</p>`;
+  h+=`<p><small>Le tirage éclaire chaque option sans décider à votre place : relisez les risques, puis demandez-vous laquelle vous laisse le plus de paix.</small></p>`;
+  return h;
+}
+function moonRitualHTML(picks){
+  const s=skyAt(toJD(Date.now())),e=mod(s.lune-s.soleil),ph=Math.floor(mod(e+22.5)/45)%8,nm=nextMoons();
+  const fm=d=>d?d.toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'}):'—';
+  let h=`<h2>🌙 Intention de Lune</h2><p>${MPH[ph]} Aujourd'hui : <b>${PHN[ph]}</b> en ${SIGNES[sg(s.lune)]}.<br>${PHASE_TXT[ph]}</p>`;
+  h+=`<p>Prochaine Nouvelle Lune : <b>${fm(nm.nouvelle)}</b> · Prochaine Pleine Lune : <b>${fm(nm.pleine)}</b>.</p>`;
+  h+=`<p>🕯️ <b>Mini-rituel conseillé</b> : ${RIT_PH[ph]}</p>`;
+  h+=`<p>Votre intention du moment : <b>${picks[3].t}</b> — ${picks[3].c}</p>`;
+  return h;
+}
 const poolOf=(cat,rnd,excl)=>{
   const ex=DECKS[CURDECK].extra;let L=cat&&ex?ex[cat]:curDeck();
   if(excl)L=L.filter(c=>!excl.includes(c));
@@ -1573,6 +1855,10 @@ function deepHTML(picks,spread){
 function synthHTML(picks,sign,lp,name,fav,spread){
   const first=picks[0],last=picks[picks.length-1],who=name||"vous";
   const por=spread&&spread.some(s=>s.cat)?portraitHTML(picks,spread):'';
+  let custom='',deep=deepHTML(picks,spread);
+  if(spread&&spread[0].ym){custom=yearHTML(picks,spread);deep='';saveYearDraw(picks,spread)}
+  else if(spread&&spread[0].dec){custom=decisionHTML(picks,spread);deep=deepHTML(picks,spread)}
+  else if(spread&&spread[0].moonr){custom=moonRitualHTML(picks);deep=deepHTML(picks,spread)}
   return `<h2>Synthèse pour ${who}</h2>
       <p><small>${DECKS[CURDECK].icon} Jeu ${DECKS[CURDECK].name}</small></p>
       ${por}
@@ -1580,11 +1866,12 @@ function synthHTML(picks,sign,lp,name,fav,spread){
       <p>Ce tirage met en avant <b>${picks.map(c=>c.t).join(', ')}</b>.
       ${picks.length>1?`Il part ${/^le /.test(first.k)?'du '+first.k.slice(3):/^les /.test(first.k)?'des '+first.k.slice(4):'de '+first.k} pour aller vers ${last.k}.`:`Le thème du jour est ${first.k}.`}</p>
       <p>${elText[sign.e]}</p>
-      ${deepHTML(picks,spread)}
+      ${custom}
+      ${deep}
       <p><small>Tirage proposé pour le divertissement et la réflexion personnelle.</small></p>`;
 }
 function pickDraw(type,ctx){
-  const spread=curSpreads()[type],n=spread.length,{sign,lp,name,fav,rnd}=ctx;
+  const spread=getSpread(type),n=spread.length,{sign,lp,name,fav,rnd}=ctx;
   const stepped=spread.some(s=>s.cat),picks=[];
   const order=stepped?null:shuffle(curDeck(),rnd);
   const info=document.createElement('div');info.className='pickinfo';
@@ -1640,7 +1927,7 @@ function draw(type){
   const today=new Date().toISOString().slice(0,10);
   const daily=document.getElementById('daily').checked;
   const rnd=daily?seedFrom(b+today+type):Math.random;
-  const spread=curSpreads()[type],fav=new Set();
+  const spread=getSpread(type),fav=new Set();
   if(!spread)return;
   table.innerHTML='';synth.style.display='none';document.getElementById('astro').style.display='none';document.getElementById('cal').style.display='none';
   if(document.getElementById('pmM').checked){pickDraw(type,{sign,lp,name,fav,rnd});return}
@@ -1686,7 +1973,7 @@ function savePDF(){
   msg.textContent='';
   const nm=(document.getElementById('name').value.trim()||'profil').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^\w\-]+/g,'_');
   const old=document.title;
-  document.title=(vis==='cal'?'Calendrier-astral':({transit:'Transits',compat:'Compatibilite'}[document.getElementById('astro').dataset.mode]||'Theme-astral'))+'-'+nm+'-'+new Date().toISOString().slice(0,10);
+  document.title=(vis==='cal'?'Calendrier-astral':({transit:'Transits',compat:'Compatibilite',rev:'Revolution-solaire',week:'Horoscope-semaine',compare:'Comparaison'}[document.getElementById('astro').dataset.mode]||'Theme-astral'))+'-'+nm+'-'+new Date().toISOString().slice(0,10);
   const restore=()=>{document.title=old};
   if(window.addEventListener)window.addEventListener('afterprint',restore,{once:true});
   document.getElementById('shareMsg').textContent="Dans la fenêtre d'impression, choisissez « Enregistrer au format PDF » (ou « Enregistrer dans Fichiers » sur téléphone).";
@@ -1753,6 +2040,8 @@ function calendar(){
   const isToday=d=>today.getFullYear()===Y&&today.getMonth()===M-1&&today.getDate()===d;
   const monthName=first.toLocaleDateString('fr-FR',{month:'long',year:'numeric'});
   let h=`<div class="noprint"><button onclick="savePDF()">📄 Télécharger en PDF</button></div><div class="calhead"><button onclick="calShift(-1)">◀</button><h2>${monthName}</h2><button onclick="calShift(1)">▶</button></div>`;
+  {const ymk=Y+'-'+String(M).padStart(2,'0');const yc=profGet().filter(p=>p.kind==='year').flatMap(p=>p.months||[]).filter(m=>m.ym===ymk).pop();
+   if(yc)h+=`<div class="pl">🃏 <b>Votre carte du mois</b> (tirage de l'année) : ${yc.i} <b>${yc.t}</b> · ${yc.m}<br><small>${yc.g} ${yc.c}</small></div>`}
   h+='<div class="calgrid">'+['lun','mar','mer','jeu','ven','sam','dim'].map(x=>`<div class="dow">${x}</div>`).join('');
   for(let i=0;i<lead;i++)h+='<div class="cell empty"></div>';
   for(let dd=1;dd<=N;dd++){
@@ -1949,7 +2238,7 @@ async function initAuth(){
 function profMsg(t){document.getElementById('profMsg').textContent=t}
 function profRefresh(sel){
   const a=profGet(),s=document.getElementById('profSel');
-  s.innerHTML='<option value="">— profils enregistrés ('+a.filter(p=>p.kind!=='compat').length+') —</option>'+a.map((p,i)=>p.kind==='compat'?'':`<option value="${i}">${esc(p.label)}</option>`).join('');
+  s.innerHTML='<option value="">— profils enregistrés ('+a.filter(p=>!p.kind).length+') —</option>'+a.map((p,i)=>p.kind?'':`<option value="${i}">${esc(p.label)}</option>`).join('');
   if(sel!==undefined&&sel!==null)s.value=String(sel);
   compRefresh();
 }
